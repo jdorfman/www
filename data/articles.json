@@ -1,5 +1,21 @@
 [
   {
+    "slug": "find-and-migrate-rsa-across-your-codebase",
+    "url": "https://sourcegraph.com/blog/find-and-migrate-rsa-across-your-codebase",
+    "title": "Where is RSA hiding in your codebase? A guide to finding it and moving off it",
+    "category": "Sourcegraph",
+    "image": "assets/articles/find-and-migrate-rsa-across-your-codebase.png",
+    "publishedAt": "2026-11-30"
+  },
+  {
+    "slug": "ruby2shell-cve-2026-132825-find-vulnerable-ruby",
+    "url": "https://sourcegraph.com/blog/ruby2shell-cve-2026-132825-find-vulnerable-ruby",
+    "title": "Ruby2Shell (CVE-2026-132825): find vulnerable Ruby across your repos",
+    "category": "Sourcegraph",
+    "image": "assets/articles/ruby2shell-cve-2026-132825-find-vulnerable-ruby.png",
+    "publishedAt": "2026-11-20"
+  },
+  {
     "slug": "php2shell-patching-php-is-easy-finding-it-is-the-hard-part",
     "url": "https://sourcegraph.com/blog/php2shell-patching-php-is-easy-finding-it-is-the-hard-part",
     "title": "php2shell: patching PHP is easy, finding it is the hard part",
