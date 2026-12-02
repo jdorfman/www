@@ -3,6 +3,7 @@
 ## Build/Test Commands
 - Preview site locally: `npx --yes live-server --port=8080 --host=127.0.0.1 --no-browser` — or user command `/start-local-server`
 - Validation: Check HTML validity with W3C validator
+- Pre-deploy check (also runs in CI): `node scripts/check.mjs`
 
 ## Code Style Guidelines
 
