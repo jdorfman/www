@@ -138,9 +138,9 @@ function replaceMarkedSection(html, startMarker, endMarker, content) {
   return before + body + after;
 }
 
-export function updateIndexHtml() {
+// Returns html with the video sections regenerated from videos.json
+export function renderIndexHtml(html) {
   const videos = readVideos();
-  let html = fs.readFileSync(INDEX_HTML, 'utf8');
   html = replaceMarkedSection(
     html,
     START_MARKER,
@@ -153,5 +153,9 @@ export function updateIndexHtml() {
     MORE_END_MARKER,
     renderMoreVideosHtml(videos)
   );
-  fs.writeFileSync(INDEX_HTML, html);
+  return html;
+}
+
+export function updateIndexHtml() {
+  fs.writeFileSync(INDEX_HTML, renderIndexHtml(fs.readFileSync(INDEX_HTML, 'utf8')));
 }
