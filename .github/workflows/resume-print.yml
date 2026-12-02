@@ -1,0 +1,32 @@
+name: Resume print check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - resume.html
+      - scripts/check-resume-print.mjs
+      - .github/workflows/resume-print.yml
+  pull_request:
+    paths:
+      - resume.html
+      - scripts/check-resume-print.mjs
+      - .github/workflows/resume-print.yml
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright@1.65.2
+          npx playwright install --with-deps chromium
+
+      - name: Check resume print colors
+        run: node scripts/check-resume-print.mjs

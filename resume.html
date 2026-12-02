@@ -489,6 +489,22 @@
 
     /* Print Styles */
     @media print {
+      /* Swap the dark theme colors for ink-on-paper colors */
+      :root {
+        color-scheme: light;
+        --background: #fff;
+        --foreground: #111;
+        --card: #fff;
+        --muted: #fff;
+        --muted-foreground: #444;
+        --border: #ccc;
+        --accent: #1f4e8c;
+      }
+
+      html {
+        background-color: white;
+      }
+
       .nav,
       .footer,
       .download-button {
@@ -514,6 +530,11 @@
 
       a {
         color: black;
+      }
+
+      /* Avoid splitting a bullet across pages */
+      .experience-description li {
+        break-inside: avoid;
       }
     }
   </style>
