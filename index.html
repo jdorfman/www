@@ -41,6 +41,17 @@
       padding: 0;
     }
 
+    /* Keep in-page anchor targets below the fixed nav and glide to them */
+    html {
+      scroll-padding-top: 4rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+    }
+
     body {
       font-family: var(--font-sans);
       background-color: var(--background);
@@ -150,6 +161,14 @@
       margin-left: auto;
       margin-right: auto;
       text-wrap: pretty;
+    }
+
+    .hero-subtitle-link {
+      color: var(--accent);
+    }
+
+    .hero-subtitle-link:hover {
+      text-decoration: underline;
     }
 
     .hero-buttons {
@@ -548,7 +567,7 @@
     <section class="hero">
       <div class="hero-inner">
         <h1 class="hero-title">I show how dev tools work.</h1>
-        <p class="hero-subtitle">Technical video demos and writing.</p>
+        <p class="hero-subtitle">Technical <a class="hero-subtitle-link" href="#videos" data-medium="videos">video demos</a> and <a class="hero-subtitle-link" href="#articles" data-medium="articles">writing</a>.</p>
         <div class="hero-buttons">
           <a href="/resume.html" class="btn btn-outline">
             <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1265,8 +1284,32 @@
           }
 
           collapseMoreSections();
+          // Keep the URL shareable: #videos or #articles reopens this tab
+          history.replaceState(null, '', '#' + medium);
         });
       });
+
+      // For #videos or #articles, select that tab and scroll to the work section
+      function selectTabFromHash(behavior) {
+        const pill = document.querySelector('.work-filter-pill[data-medium="' + location.hash.slice(1) + '"]');
+        if (!pill) return;
+        pill.click();
+        document.getElementById('work').scrollIntoView({ behavior: behavior });
+      }
+
+      // Hero links handle their own scroll so clicking the current hash again still works
+      document.querySelectorAll('.hero-subtitle-link').forEach(function(link) {
+        link.addEventListener('click', function(event) {
+          event.preventDefault();
+          history.pushState(null, '', link.getAttribute('href'));
+          selectTabFromHash('smooth');
+        });
+      });
+
+      window.addEventListener('hashchange', function() {
+        selectTabFromHash('smooth');
+      });
+      selectTabFromHash('instant');
 
       document.querySelectorAll('.more-toggle').forEach(function(button) {
         button.addEventListener('click', function() {
