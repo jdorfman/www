@@ -9,13 +9,39 @@
   <meta property="og:title" content="Justin Dorfman | DevRel & Video Strategist">
   <meta property="og:description" content="Helping developers ship faster through storytelling and high-impact video content.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://www.justindorfman.com">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:url" content="https://www.justindorfman.com/">
+  <meta property="og:image" content="https://www.justindorfman.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Justin Dorfman, Senior Developer Advocate at Sourcegraph">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.justindorfman.com/assets/og-image.jpg">
   <meta name="twitter:site" content="@jdorfman">
   <meta name="twitter:creator" content="@jdorfman">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Justin Dorfman",
+    "url": "https://www.justindorfman.com/",
+    "image": "https://www.justindorfman.com/assets/headshot.jpg",
+    "jobTitle": "Senior Developer Advocate",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Sourcegraph",
+      "url": "https://sourcegraph.com/"
+    },
+    "sameAs": [
+      "https://x.com/jdorfman",
+      "https://github.com/jdorfman",
+      "https://www.linkedin.com/in/justindorfman/",
+      "https://www.youtube.com/@justindorfman"
+    ]
+  }
+  </script>
   <style>
     /* CSS Variables - Dark mode only */
     :root {
@@ -223,6 +249,51 @@
     .btn-icon {
       width: 1rem;
       height: 1rem;
+    }
+
+    /* About Section */
+    .about {
+      padding: 3rem 0 1rem;
+    }
+
+    .about-inner {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .about-inner {
+        flex-direction: row;
+        align-items: center;
+        gap: 2rem;
+        text-align: left;
+      }
+    }
+
+    .about-photo {
+      width: 8rem;
+      height: 8rem;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+
+    .about-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .about-text {
+      margin-top: 0.5rem;
+      color: var(--muted-foreground);
+      text-wrap: pretty;
     }
 
     /* Work Section */
@@ -579,6 +650,17 @@
             </svg>
             View Resume
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about" aria-labelledby="about-title">
+      <div class="about-inner">
+        <img class="about-photo" src="/assets/headshot.jpg" width="480" height="480" alt="Justin Dorfman smiling, wearing a black flat cap, dark-rimmed glasses, and a blue T-shirt">
+        <div>
+          <h2 id="about-title" class="about-title">About</h2>
+          <p class="about-text">I'm Justin Dorfman, a Senior Developer Advocate at Sourcegraph. I make video demos and write guides on code search, AI coding agents, and security fixes across many repositories. I'm also an Open Source Collective board member and SustainOSS co-founder.</p>
         </div>
       </div>
     </section>
