@@ -5,12 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Resume | Justin Dorfman</title>
   <meta name="description" content="Resume of Justin Dorfman - Senior Developer Advocate | Video demos and guides on code search, AI coding agents, and security fixes">
-  <meta name="keywords" content="Justin Dorfman, Resume, Developer Relations, DevRel, Video Strategy, Open Source, Sourcegraph">
+  <meta name="keywords" content="Justin Dorfman, Resume, Developer Advocate, Developer Relations, DevRel, Open Source, Sourcegraph">
   <meta property="og:title" content="Resume | Justin Dorfman">
   <meta property="og:description" content="Senior Developer Advocate | Video demos and guides on code search, AI coding agents, and security fixes">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.justindorfman.com/resume">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://www.justindorfman.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Justin Dorfman, Senior Developer Advocate at Sourcegraph">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.justindorfman.com/assets/og-image.jpg">
   <meta name="twitter:site" content="@jdorfman">
   <meta name="twitter:creator" content="@jdorfman">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -539,6 +544,127 @@
       .experience-description li {
         break-inside: avoid;
       }
+
+      /* Compact layout so the PDF fits on two pages */
+      @page {
+        margin: 0.5in;
+      }
+
+      body {
+        font-size: 10pt;
+        line-height: 1.35;
+      }
+
+      .resume {
+        max-width: none;
+        padding: 0;
+      }
+
+      .resume-header {
+        margin-bottom: 0.75rem;
+        padding-bottom: 0.5rem;
+      }
+
+      .resume-name {
+        font-size: 20pt;
+        margin-bottom: 0.125rem;
+      }
+
+      .resume-title {
+        font-size: 11pt;
+        margin-bottom: 0.25rem;
+      }
+
+      .contact-info {
+        font-size: 9pt;
+      }
+
+      .section {
+        margin-bottom: 0.75rem;
+      }
+
+      .section-title {
+        font-size: 11pt;
+        margin-bottom: 0.375rem;
+        padding-bottom: 0.125rem;
+        border-bottom-width: 1px;
+      }
+
+      .summary-text {
+        line-height: 1.35;
+      }
+
+      .summary-text p,
+      .summary-list {
+        margin: 0 0 0.25rem;
+      }
+
+      .summary-list li {
+        margin-bottom: 0;
+      }
+
+      .experience-item {
+        border: none;
+        padding: 0;
+        margin-bottom: 0.5rem;
+      }
+
+      .experience-header {
+        flex-direction: row;
+        justify-content: space-between;
+        margin-bottom: 0.125rem;
+        break-after: avoid;
+      }
+
+      .experience-company,
+      .experience-role {
+        font-size: 10.5pt;
+        margin-top: 0;
+      }
+
+      .experience-meta {
+        font-size: 9pt;
+        text-align: right;
+      }
+
+      .experience-description {
+        font-size: 10pt;
+        line-height: 1.35;
+      }
+
+      .experience-description p {
+        margin-bottom: 0.125rem;
+      }
+
+      .experience-description ul {
+        margin-top: 0.125rem;
+      }
+
+      .experience-description li {
+        margin-bottom: 0.0625rem;
+      }
+
+      .experience-subunit {
+        margin-top: 0.25rem;
+        padding-top: 0;
+        border-top: none;
+      }
+
+      .experience-subunit-title {
+        font-size: 10pt;
+        margin-bottom: 0;
+      }
+
+      .experience-subunit-date {
+        font-size: 9pt;
+        margin-bottom: 0;
+      }
+
+      .last-updated {
+        margin-top: 0.5rem;
+        padding-top: 0.25rem;
+        font-size: 8pt;
+      }
     }
   </style>
 </head>
@@ -626,21 +752,17 @@
             <h4 class="experience-subunit-title">Senior Developer Advocate</h4>
             <p class="experience-subunit-date">February 2026 - Present</p>
             <ul>
-              <li><strong>Organic Search Growth:</strong> Grew organic search traffic share 11.9x, increasing site contribution from 1.8% in FY26-Q4 to 21.5% in FY27-Q3.</li>
-              <li><strong>Video Production & Strategy:</strong> Scripted, filmed, and edited technical demos for Sourcegraph's code understanding platform.</li>
+              <li>Script, film, and edit video demos of Sourcegraph code search, Deep Search, and Batch Changes.</li>
             </ul>
           </div>
           <div class="experience-subunit">
             <h4 class="experience-subunit-title">Open Source Program Manager</h4>
             <p class="experience-subunit-date">February 2022 - January 2026</p>
             <ul>
-              <li><strong>Launched SCIP-code.org:</strong> We launched the next phase of the SCIP Code Intelligence Protocol. Relying on the broader community instead of just Sourcegraph makes developing SCIP indexers more sustainable.
-                To guide this effort, we formed a steering committee with leaders from Meta and Uber. We also secured our first outside contributions. Finally, we migrated the documentation and set up clear community governance, which includes a Code of Conduct and the SCIP Enhancement Proposal (SEP) process.</li>
-              <li><strong>Video Production & Strategy:</strong> Scripted, filmed, and edited technical demos for Sourcegraph's AI tools.</li>
-              <li><strong>Strategic DevRel:</strong> Represented Sourcegraph at major conferences (All Things Open, AI Dev Tools Night), converting technical conversations into qualified leads through live demos and storytelling.</li>
-              <li><strong>Community Architecture:</strong> Architected a support strategy that reduced response times by 75% across GitHub, Discord, and Reddit, significantly improving developer sentiment and retention.</li>
-              <li><strong>Ecosystem Growth:</strong> Hosted high-impact meetups in SF, securing partnerships with engineering teams at Google, Netlify, ElevenLabs, and PlanetScale.</li>
-              <li><strong>Open Source Leadership:</strong> Established the Open Source Program Office (OSPO) to formalize support for key dependencies and maintainers.</li>
+              <li>Launched <a href="https://scip-code.org">scip-code.org</a> to move SCIP indexer development from Sourcegraph to the community. Formed a steering committee with engineers from Meta and Uber, merged the first outside contributions, moved the docs, and set up a Code of Conduct and the SCIP Enhancement Proposal (SEP) process.</li>
+              <li>Started the Open Source Program Office (OSPO) to support the dependencies and maintainers Sourcegraph relies on.</li>
+              <li>Scripted, filmed, and edited technical demos of Sourcegraph's AI tools.</li>
+              <li>Gave live demos at All Things Open and AI Dev Tools Night. Ran Sourcegraph meetups in San Francisco, co-hosted with Google, Netlify, ElevenLabs, and PlanetScale.</li>
             </ul>
           </div>
         </div>
@@ -658,10 +780,7 @@
           </div>
         </div>
         <div class="experience-description">
-          <p>As a founding member of the Open Source Collective's Board of Directors, I am committed to creating a sustainable and equitable future for the open source ecosystem. Since joining the inaugural board in early 2018, my efforts have centered on governance, operational efficiency, and data-driven community advocacy.</p>
-          <ul>
-            <li><strong>Foundational Leadership:</strong> Served as one of the first board members, helping to define the organization's mission and strategic direction from the ground up to support thousands of open source projects.</li>
-          </ul>
+          <p>Member of the first board, starting with its first meeting in January 2018. Open Source Collective is the nonprofit fiscal host that holds and pays out funds for open source projects on Open Collective.</p>
         </div>
       </article>
 
@@ -677,7 +796,7 @@
           </div>
         </div>
         <div class="experience-description">
-          <p>Open Source Policy Network, a network of OSS developers, maintainers, and stakeholders convened by the Atlantic Council's Cyber Statecraft Initiative to develop community-led strategy and policy recommendations for OSS.</p>
+          <p>Advised the Cyber Statecraft Initiative's Open Source Policy Network, a group of open source developers and maintainers that writes policy recommendations for open source.</p>
         </div>
       </article>
 
@@ -693,12 +812,10 @@
           </div>
         </div>
         <div class="experience-description">
-          <p>Co-founded SustainOSS to support the long-term health of open source software. Grew the organization from a single event into a year-round community resource.</p>
           <ul>
-            <li><strong>Launched the Sustain Podcast:</strong> Created a space for essential conversations about funding and maintaining open source.</li>
-            <li><strong>Organized Major Summits:</strong> Led flagship conferences in San Francisco (2017), London (2018), and Brussels (2020).</li>
-            <li><strong>Expanded Reach:</strong> Established satellite events in new regions, including Lagos and Colorado.</li>
-            <li><strong>Built Community:</strong> Moved beyond just conferences to create ongoing initiatives and podcasts that support open source maintainers.</li>
+            <li>Co-founded Sustain with Pia Mancini and Chad Whitaker. The first event ran in June 2017 at GitHub HQ in San Francisco.</li>
+            <li>Organized Sustain summits in San Francisco (2017), London (2018), and Brussels (2020).</li>
+            <li>Launched and produced the <a href="https://podcast.sustainoss.org">Sustain podcast</a> about funding and maintaining open source.</li>
           </ul>
         </div>
       </article>
@@ -716,13 +833,11 @@
           </div>
         </div>
         <div class="experience-description">
-          <p>Managed developer relations and community growth for Curiefense, an open-source cloud-native security project in the CNCF ecosystem.</p>
+          <p>Ran the community for Curiefense, an open source, cloud-native security project.</p>
           <ul>
-            <li>Built and managed the community engagement strategy across Slack, GitHub, and Twitter, which directly increased project adoption and participation.</li>
-            <li>Started and hosted the "Committing to Cloud Native" podcast, interviewing industry leaders like Kelsey Hightower (Google), Brian J. Fox (Bash creator), and William Morgan (Buoyant CEO).</li>
-            <li>Reached the top 80 on Chartable's Global Technology Podcasts list, building the project's reputation in the cloud-native space.</li>
-            <li>Managed the release process for versions 1.3.0 and 1.4.0 to improve project stability and add new features.</li>
-            <li>Wrote and distributed technical blog posts, monthly newsletters, and social media content while hosting regular community meetings to support collaboration.</li>
+            <li>Started and hosted the "Committing to Cloud Native" podcast. Guests included Kelsey Hightower (Google), Brian J. Fox (creator of Bash), and William Morgan (CEO of Buoyant).</li>
+            <li>Managed the 1.3.0 and 1.4.0 releases.</li>
+            <li>Wrote blog posts and the monthly newsletter, and hosted community meetings.</li>
           </ul>
         </div>
       </article>
@@ -740,17 +855,10 @@
           </div>
         </div>
         <div class="experience-description">
-          <p>Managed growth initiatives for two distinct business units, Gitcoin and CodeFund, under the ConsenSys umbrella. These roles focused on scaling open source funding platforms through strategic community engagement and operational optimization.</p>
-          <div class="experience-subunit">
-            <h4 class="experience-subunit-title">Gitcoin Business Unit</h4>
-            <p class="experience-subunit-date">July 2020 - December 2020</p>
-            <p>Managed growth and community engagement for the open source funding platform. Ran marketing operations for developer hackathons and established "The Weekly Mint" newsletter, which consistently reached a 45% link click-through rate. Created and distributed content strategies and social media campaigns to increase community participation.</p>
-          </div>
-          <div class="experience-subunit">
-            <h4 class="experience-subunit-title">CodeFund Business Unit</h4>
-            <p class="experience-subunit-date">October 2019 - June 2020</p>
-            <p>Focused on growth and optimization for the open source funding platform. Improved publisher click-through rates by 65% (raising the average from 0.17% to 0.28%) and maintained relationships with open source publishers and maintainers. Oversaw content distribution across a newsletter, social channels, and a five-show podcast network while building out new channels for funding initiatives.</p>
-          </div>
+          <ul>
+            <li><strong>Gitcoin (July 2020 - December 2020):</strong> Ran marketing for Gitcoin hackathons and started "The Weekly Mint" newsletter.</li>
+            <li><strong>CodeFund (October 2019 - June 2020):</strong> Raised the average publisher click-through rate 65%, from 0.17% to 0.28%. Ran the newsletter, social channels, and a five-show podcast network.</li>
+          </ul>
         </div>
       </article>
 
@@ -767,11 +875,9 @@
           </div>
         </div>
         <div class="experience-description">
-          <p>Managed developer relations and community engagement at StackShare, where I connected developers with the platform.</p>
           <ul>
-            <li>Built outreach programs for the developer and open-source communities to increase platform adoption and connect with technical audiences.</li>
-            <li>Wrote and sent weekly newsletters to keep the community updated on technology trends and stack decisions.</li>
-            <li>Managed content across several channels, including technical blog posts on best practices, social media for community discussion, and educational guides for developers.</li>
+            <li>Wrote and sent the weekly StackShare newsletter.</li>
+            <li>Wrote technical blog posts and developer guides, and ran StackShare's social media.</li>
           </ul>
         </div>
       </article>
@@ -789,13 +895,12 @@
           </div>
         </div>
         <div class="experience-description">
-          <p>Managed developer relations and open source initiatives at Sticker Mule, focusing on community engagement, strategic partnerships, and open source sustainability.</p>
           <ul>
-            <li>Built the company's Open Source program from the ground up and established partnerships with industry leaders, including Adobe, GitHub, the Linux Foundation, CNCF, Python Software Foundation, and W3C.</li>
-            <li>Coordinated sponsorships and involvement with major conferences like DockerCon, GopherCon, KotlinConf, and GitHub Universe, as well as community organizations like Django Girls and Dev.to.</li>
-            <li>Delivered talks at industry events, including a featured session at DevRel Summit 2017 and a presentation at js.la 2017.</li>
-            <li>Directed open source sustainability efforts through SustainOSS.org and managed the OpenCollective sponsorship program to fund five critical open source projects.</li>
-            <li>Launched the Unixsticker Limited Edition Stickers program to support the developer community.</li>
+            <li>Started the open source program, which earned links back to Sticker Mule for SEO by giving hackathons and schools $100 to $200 in sticker credit.</li>
+            <li>Worked with the GitHub events team on a GitHub Universe sponsorship worth thousands of dollars in stickers, in return for promotion on the Universe website.</li>
+            <li>Ran sponsorships with DockerCon, GopherCon, KotlinConf, Django Girls, and DEV.</li>
+            <li>Sponsored five open source projects through Open Collective.</li>
+            <li>Spoke at DevRel Summit 2017 and js.la 2017.</li>
           </ul>
         </div>
       </article>
@@ -814,26 +919,11 @@
         </div>
         <div class="experience-description">
           <p>NetDNA renamed itself MaxCDN in 2013. StackPath later acquired the company.</p>
-          <div class="experience-subunit">
-            <h4 class="experience-subunit-title">Director of Developer Relations</h4>
-            <p class="experience-subunit-date">September 2013 - March 2016 (2 years 7 months)</p>
-            <p>Promoted MaxCDN technologies to the wider community and represented developer requirements within the company. Built and managed the Open Source program.</p>
-            <ul>
-              <li>Secured partnerships with organizations including Twitter (Twemoji & Bootstrap), Nginx, Datadog, and the Google Page Speed Team.</li>
-              <li>Managed integrations and collaborations with GitHub, WebPageTest.org, Yoast, and Docker.</li>
-            </ul>
-          </div>
-          <div class="experience-subunit">
-            <h4 class="experience-subunit-title">Developer Advocate (NetDNA)</h4>
-            <p class="experience-subunit-date">August 2012 - September 2013 (1 year 2 months)</p>
-            <p>Evangelized NetDNA technologies and passionately advocated for developers' needs.</p>
-          </div>
-          <div class="experience-subunit">
-            <h4 class="experience-subunit-title">Support Engineer (NetDNA)</h4>
-            <p class="experience-subunit-date">March 2011 - August 2012 (1 year 6 months)</p>
-            <p>Responsible for providing high-quality technical support for a diverse customer base. Worked with Senior Engineers on resolving Enterprise support tickets. Created tutorial videos, Jira/Confluence Documentation and contributed to the Support Knowledge Base.</p>
-            <p>Assisted Senior Engineers with System Administration tasks such as upgrading Nginx, installing SSL Certificates, removing inactive storage, rebuilding caching disk filesystems, MySQL, PowerDNS, Rsync troubleshooting and creating custom Nginx vhost configurations.</p>
-          </div>
+          <ul>
+            <li><strong>Director of Developer Relations (September 2013 - March 2016):</strong> Ran the open source program, which hosted BootstrapCDN, the jQuery CDN, and Twemoji for free.</li>
+            <li><strong>Developer Advocate (August 2012 - September 2013):</strong> Promoted NetDNA's CDN to developers and brought their needs back to the company.</li>
+            <li><strong>Support Engineer (March 2011 - August 2012):</strong> Resolved enterprise support tickets and worked with senior engineers on Nginx, SSL, MySQL, and PowerDNS.</li>
+          </ul>
         </div>
       </article>
 
@@ -849,11 +939,7 @@
           </div>
         </div>
         <div class="experience-description">
-          <ul>
-            <li>Administered FreeBSD servers and maintained technical documentation.</li>
-            <li>Monitored system infrastructure using Nagios.</li>
-            <li>Provided desktop support for staff and managed hardware inventory.</li>
-          </ul>
+          <p>Administered FreeBSD servers, monitored them with Nagios, and handled desktop support.</p>
         </div>
       </article>
     </section>
