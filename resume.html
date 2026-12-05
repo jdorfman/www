@@ -594,14 +594,15 @@
     <section class="section">
       <h2 class="section-title">Summary</h2>
       <div class="summary-text">
-        <p>I am a DevRel strategist and video creator with 14 years of experience in the open source ecosystem. Currently at Sourcegraph, I focus on driving the adoption of context-aware AI and agentic coding tools.</p>
-        <p>While my official background includes establishing Open Source Program Offices (OSPO), my passion is the intersection of media and code. I translate complex engineering paradigms into compelling video narratives that help developers ship faster.</p>
-        <p><strong>My Background:</strong></p>
+        <p>I'm a Senior Developer Advocate at Sourcegraph. I make videos and write guides that show engineering leaders, platform and DevEx teams, and security teams how to find and change code across all their repositories.</p>
+        <p>Recent work:</p>
         <ul class="summary-list">
-          <li><strong>Video & AI Strategy:</strong> Leading video content for Sourcegraph, demonstrating how AI agents integrate with the modern dev stack.</li>
-          <li><strong>Community Stewardship:</strong> Board member of the Open Source Collective (8+ years), helping support the financial health of thousands of open source projects.</li>
-          <li><strong>Open Source Veteran:</strong> Contributing to the following projects: Bootstrap, GNU Bash, Zsh, jQuery, and many more.</li>
+          <li>Deep Search and MCP demos that give AI coding agents context from across the codebase</li>
+          <li>Agentic Batch Changes for large migrations and security patching</li>
+          <li>Guides to finding RSA, php2shell, and other exposures across codebases</li>
         </ul>
+        <p>I also manage the Sourcegraph website, from SEO to infrastructure.</p>
+        <p>Open source: Open Source Collective board member since 2018 and co-founder of SustainOSS. I maintained BootstrapCDN from 2012 to 2020: 4.3 trillion requests and 108 PB served, hosted free by MaxCDN and later StackPath, worth an estimated $5.4 million. I also championed free jQuery CDN hosting at MaxCDN, and I art-directed and raised the funding for the official <a href="https://github.com/odb/official-bash-logo">GNU Bash</a> and <a href="https://github.com/Zsh-art/logo">Zsh</a> logos.</p>
       </div>
     </section>
 
@@ -616,7 +617,7 @@
             <h3 class="experience-company">Sourcegraph</h3>
           </div>
           <div class="experience-meta">
-            <span class="experience-duration" data-start-date="2022-02" data-start-text="February 2022">February 2022 - Present</span>
+            <span class="experience-duration">February 2022 - Present</span>
             <span class="experience-location">Los Angeles, California, United States</span>
           </div>
         </div>
@@ -635,7 +636,7 @@
             <ul>
               <li><strong>Launched SCIP-code.org:</strong> We launched the next phase of the SCIP Code Intelligence Protocol. Relying on the broader community instead of just Sourcegraph makes developing SCIP indexers more sustainable.
                 To guide this effort, we formed a steering committee with leaders from Meta and Uber. We also secured our first outside contributions. Finally, we migrated the documentation and set up clear community governance, which includes a Code of Conduct and the SCIP Enhancement Proposal (SEP) process.</li>
-              <li><strong>Video Production & Strategy:</strong> Scripted, filmed, and edited technical demos for Sourcegraph's AI tools. Achieved an industry-leading 71% average watch time, directly driving developer interest and product understanding.</li>
+              <li><strong>Video Production & Strategy:</strong> Scripted, filmed, and edited technical demos for Sourcegraph's AI tools.</li>
               <li><strong>Strategic DevRel:</strong> Represented Sourcegraph at major conferences (All Things Open, AI Dev Tools Night), converting technical conversations into qualified leads through live demos and storytelling.</li>
               <li><strong>Community Architecture:</strong> Architected a support strategy that reduced response times by 75% across GitHub, Discord, and Reddit, significantly improving developer sentiment and retention.</li>
               <li><strong>Ecosystem Growth:</strong> Hosted high-impact meetups in SF, securing partnerships with engineering teams at Google, Netlify, ElevenLabs, and PlanetScale.</li>
@@ -653,7 +654,7 @@
             <p class="experience-role">Board Member</p>
           </div>
           <div class="experience-meta">
-            <span class="experience-duration" data-start-date="2018-01" data-start-text="January 2018">January 2018 - Present</span>
+            <span class="experience-duration">January 2018 - Present</span>
           </div>
         </div>
         <div class="experience-description">
@@ -884,74 +885,5 @@
     </div>
   </footer>
 
-  <script>
-    (function() {
-      /**
-       * Calculate duration between a start date and now
-       * @param {string} startDate - Format: "YYYY-MM"
-       * @returns {object} - { years: number, months: number }
-       */
-      function calculateDuration(startDate) {
-        const now = new Date();
-        const [startYear, startMonth] = startDate.split('-').map(Number);
-        
-        const currentYear = now.getFullYear();
-        const currentMonth = now.getMonth() + 1; // getMonth() is 0-indexed
-        
-        let totalMonths = (currentYear - startYear) * 12 + (currentMonth - startMonth);
-        
-        const years = Math.floor(totalMonths / 12);
-        const months = totalMonths % 12;
-        
-        return { years, months };
-      }
-
-      /**
-       * Format duration as human-readable string
-       * @param {number} years
-       * @param {number} months
-       * @returns {string}
-       */
-      function formatDuration(years, months) {
-        const parts = [];
-        
-        if (years > 0) {
-          parts.push(years === 1 ? '1 year' : `${years} years`);
-        }
-        
-        if (months > 0) {
-          parts.push(months === 1 ? '1 month' : `${months} months`);
-        }
-        
-        // Handle edge case of less than 1 month
-        if (parts.length === 0) {
-          return 'Less than 1 month';
-        }
-        
-        return parts.join(' ');
-      }
-
-      /**
-       * Update all duration elements with data-start-date attribute
-       */
-      function updateDurations() {
-        const elements = document.querySelectorAll('[data-start-date]');
-        
-        elements.forEach(function(el) {
-          const startDate = el.getAttribute('data-start-date');
-          const startText = el.getAttribute('data-start-text');
-          
-          if (startDate && startText) {
-            const duration = calculateDuration(startDate);
-            const formattedDuration = formatDuration(duration.years, duration.months);
-            el.textContent = `${startText} - Present (${formattedDuration})`;
-          }
-        });
-      }
-
-      // Run on page load
-      updateDurations();
-    })();
-  </script>
 </body>
 </html>
