@@ -48,3 +48,9 @@ Always use `npx live-server` to serve the site locally (`/start-local-server` sk
 - **OG images** saved to `assets/articles/`; script requires `og:image` (no placeholder)
 - **Duplicate URL** updates metadata/image in place without changing list position
 - **Do not** edit the generated blocks between `<!-- ARTICLES:START -->` / `<!-- ARTICLES:END -->` or `<!-- MORE_ARTICLES:START -->` / `<!-- MORE_ARTICLES:END -->` in `index.html` by hand
+
+## Newsletter archive (/tncc)
+
+- **Source of truth:** `data/tncc.json` (newest-first `{ slug, title, publishedAt, description?, image? }`) and `data/tncc/<slug>.html` (original Ghost post bodies; images in `assets/tncc/`)
+- **Re-render:** `node scripts/render-tncc.mjs` writes `tncc/index.html`, `tncc/<slug>/index.html`, and `data/tncc-redirects.csv` (Cloudflare Bulk Redirects list for tncc-newsletter.com)
+- **Do not** edit files under `tncc/` by hand; change `scripts/tncc-lib.mjs` or `assets/tncc.css` and re-render
