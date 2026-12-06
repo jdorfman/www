@@ -129,6 +129,17 @@ a {
   text-wrap: balance;
 }
 
+.tncc-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.tncc-logo img {
+  width: min(20rem, 80%);
+  height: auto;
+}
+
 .tncc-intro {
   margin-top: 1rem;
   font-size: 1.125rem;

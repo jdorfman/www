@@ -144,7 +144,7 @@ function renderIndex(issues) {
     description: `${NAME}: ${INTRO} Archive of all ${issues.length} issues, 2021–2025.`,
     url: '/tncc/',
     type: 'website',
-    main: `    <h1 class="tncc-title">${NAME}</h1>
+    main: `    <h1 class="tncc-logo"><img src="/assets/tncc/2023/10/Group.png" width="1840" height="569" alt="${NAME}"></h1>
     <p class="tncc-intro">${INTRO}</p>
     <p class="tncc-intro">I wrote ${issues.length} issues between ${formatDate(issues.at(-1).publishedAt)} and ${formatDate(issues[0].publishedAt)}. They're archived here.</p>
     <ol class="tncc-list" reversed>
