@@ -1,0 +1,5 @@
+# Cloudflare prepends its managed AI crawler rules to this file.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.justindorfman.com/sitemap.xml

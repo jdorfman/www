@@ -6,6 +6,7 @@ export const TNCC_JSON = path.join(ROOT, 'data', 'tncc.json');
 export const TNCC_BODIES = path.join(ROOT, 'data', 'tncc');
 export const TNCC_DIR = path.join(ROOT, 'tncc');
 export const REDIRECTS_CSV = path.join(ROOT, 'data', 'tncc-redirects.csv');
+export const SITEMAP_XML = path.join(ROOT, 'sitemap.xml');
 
 const SITE = 'https://www.justindorfman.com';
 const NAME = 'The Non-Code Contributor';
@@ -91,8 +92,12 @@ function footer() {
   </footer>`;
 }
 
-function page({ title, description, url, image, type, main, script = '' }) {
+function page({ title, description, url, image, type, main, jsonLd, script = '' }) {
   const imageUrl = SITE + (image || '/assets/og-image.jpg');
+  // "<\/" keeps a title containing "</script>" from closing the JSON-LD block early
+  const structuredData = jsonLd
+    ? `\n  <script type="application/ld+json">\n  ${JSON.stringify(jsonLd).replace(/<\//g, '<\\/')}\n  </script>`
+    : '';
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -113,7 +118,7 @@ function page({ title, description, url, image, type, main, script = '' }) {
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/tncc.css">
+  <link rel="stylesheet" href="/assets/tncc.css">${structuredData}
 </head>
 <body>
 ${nav()}
@@ -167,6 +172,17 @@ function renderIssue(issue, newer, older) {
     url: `/tncc/${issue.slug}/`,
     image: issue.image,
     type: 'article',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: issue.title,
+      description: issue.description || `${issue.title} of ${NAME}. ${INTRO}`,
+      datePublished: issue.publishedAt,
+      url: `${SITE}/tncc/${issue.slug}/`,
+      image: SITE + (issue.image || '/assets/og-image.jpg'),
+      author: { '@type': 'Person', name: 'Justin Dorfman', url: `${SITE}/` },
+      isPartOf: { '@type': 'Blog', name: NAME, url: `${SITE}/tncc/` },
+    },
     main: `    <a class="tncc-back" href="/tncc/">← ${NAME}</a>
     <article>
       <h1 class="tncc-title">${escapeHtml(issue.title)}</h1>
@@ -209,12 +225,30 @@ function renderRedirects(issues) {
   return [row('', '/tncc/'), ...issues.map((issue) => row(issue.slug, `/tncc/${issue.slug}/`))].join('\n') + '\n';
 }
 
+// Site-wide sitemap for search and answer engines; lives here because the newsletter issues are most of its URLs
+function renderSitemap(issues) {
+  const entry = (url, lastmod) =>
+    `  <url><loc>${SITE}${url}</loc>${lastmod ? `<lastmod>${lastmod.slice(0, 10)}</lastmod>` : ''}</url>`;
+  const urls = [
+    entry('/'),
+    entry('/resume'),
+    entry('/tncc/', issues[0].publishedAt),
+    ...issues.map((issue) => entry(`/tncc/${issue.slug}/`, issue.publishedAt)),
+  ];
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join('\n')}
+</urlset>
+`;
+}
+
 // Every generated file, keyed by absolute path
 export function renderAll() {
   const issues = readIssues();
   const files = new Map([
     [path.join(TNCC_DIR, 'index.html'), renderIndex(issues)],
     [REDIRECTS_CSV, renderRedirects(issues)],
+    [SITEMAP_XML, renderSitemap(issues)],
   ]);
   issues.forEach((issue, i) => {
     files.set(path.join(TNCC_DIR, issue.slug, 'index.html'), renderIssue(issue, issues[i - 1], issues[i + 1]));

@@ -52,5 +52,5 @@ Always use `npx live-server` to serve the site locally (`/start-local-server` sk
 ## Newsletter archive (/tncc)
 
 - **Source of truth:** `data/tncc.json` (newest-first `{ slug, title, publishedAt, description?, image? }`) and `data/tncc/<slug>.html` (original Ghost post bodies; images in `assets/tncc/`)
-- **Re-render:** `node scripts/render-tncc.mjs` writes `tncc/index.html`, `tncc/<slug>/index.html`, and `data/tncc-redirects.csv` (Cloudflare Bulk Redirects list for tncc-newsletter.com)
+- **Re-render:** `node scripts/render-tncc.mjs` writes `tncc/index.html`, `tncc/<slug>/index.html`, `data/tncc-redirects.csv` (Cloudflare Bulk Redirects list for tncc-newsletter.com), and the site-wide `sitemap.xml` (add new top-level pages to `renderSitemap` in `scripts/tncc-lib.mjs`)
 - **Do not** edit files under `tncc/` by hand; change `scripts/tncc-lib.mjs` or `assets/tncc.css` and re-render
