@@ -73,7 +73,8 @@ Register for “The Future of Open Source: The State of Sustainability”, on Oc
           </svg>
         </a>
       </div>
-      <p class="copyright">© 2026 Justin Dorfman. All rights reserved.</p>
+      <p class="copyright">© <span class="copyright-year">2026</span> Justin Dorfman. All rights reserved.</p>
+      <script>document.querySelector('.copyright-year').textContent = new Date().getFullYear();</script>
     </div>
   </footer>
   <script>

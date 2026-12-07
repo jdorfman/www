@@ -1315,7 +1315,8 @@
         </a>
       </div>
       <a href="/tncc/" class="footer-link">The Non-Code Contributor newsletter archive</a>
-      <p class="copyright">© 2026 Justin Dorfman. All rights reserved.</p>
+      <p class="copyright">© <span class="copyright-year">2026</span> Justin Dorfman. All rights reserved.</p>
+      <script>document.querySelector('.copyright-year').textContent = new Date().getFullYear();</script>
     </div>
   </footer>
 
