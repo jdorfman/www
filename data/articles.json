@@ -1,5 +1,13 @@
 [
   {
+    "slug": "dotnet-framework-aspnet-cve-2026-142748-find-affected-apps",
+    "url": "https://sourcegraph.com/blog/dotnet-framework-aspnet-cve-2026-142748-find-affected-apps",
+    "title": "NemesIIS (CVE-2026-142748): Which ASP.NET apps should you check first?",
+    "category": "Sourcegraph",
+    "image": "assets/articles/dotnet-framework-aspnet-cve-2026-142748-find-affected-apps.png",
+    "publishedAt": "2026-12-08"
+  },
+  {
     "slug": "find-and-migrate-rsa-across-your-codebase",
     "url": "https://sourcegraph.com/blog/find-and-migrate-rsa-across-your-codebase",
     "title": "Where is RSA hiding in your codebase? A guide to finding it and moving off it",
