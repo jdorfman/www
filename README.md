@@ -155,7 +155,7 @@ The resume is static HTML with no build process. To update:
 
 ## Deployment
 
-This site is deployed on [Cloudflare Pages](https://pages.cloudflare.com/). The `wrangler.jsonc` file configures the deployment settings for Cloudflare's Wrangler CLI.
+This site is deployed on [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) as static assets. Every push to `main` triggers Workers Builds, which runs `wrangler deploy` for the `www` Worker. `wrangler.jsonc` publishes the repo folder, and `.assetsignore` leaves out `.git`. Cloudflare rejects any single file over 25 MiB. See [How the site works](docs/how-the-site-works.md) for details.
 
 ## To-do
 
