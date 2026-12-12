@@ -184,7 +184,7 @@ npx live-server
 │   ├── add-article.mjs             # Add article + download OG image + render index.html
 │   ├── render-articles.mjs         # Regenerate article HTML from articles.json
 │   └── generate-resume-pdf.sh      # Generates resume.pdf from resume.html
-├── wrangler.jsonc                  # Cloudflare Pages deployment config
+├── wrangler.jsonc                  # Cloudflare Workers deployment config
 ├── AGENTS.md                       # AI agent instructions
 └── .cursor/
     └── skills/
