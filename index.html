@@ -488,6 +488,48 @@
       font-weight: 500;
     }
 
+    /* Podcast cards */
+    .podcast-guest a {
+      color: inherit;
+    }
+
+    .podcast-guest a:hover {
+      color: var(--accent);
+    }
+
+    .podcast-topic {
+      margin-top: 0.25rem;
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+      text-wrap: pretty;
+    }
+
+    .podcast-credit {
+      margin-top: 0.25rem;
+      font-size: 0.6875rem;
+      color: var(--muted-foreground);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Keep players aligned along the bottom of each row */
+    .podcast-card .video-info {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .podcast-card .video-info > :nth-last-child(2) {
+      margin-bottom: 0.75rem;
+    }
+
+    .podcast-audio {
+      display: block;
+      width: 100%;
+      margin-top: auto;
+      color-scheme: dark;
+    }
+
     /* Footer */
     .footer {
       padding: 4rem 0;
@@ -690,6 +732,7 @@
           <div class="work-filter" role="tablist" aria-label="Filter featured work by medium">
             <button class="work-filter-pill active" role="tab" aria-selected="true" data-medium="videos" type="button">Videos</button>
             <button class="work-filter-pill" role="tab" aria-selected="false" data-medium="articles" type="button">Articles</button>
+            <button class="work-filter-pill" role="tab" aria-selected="false" data-medium="podcasts" type="button">Podcasts</button>
           </div>
         </div>
         <div id="work-grid" class="video-grid">
@@ -938,6 +981,122 @@
             </a>
           </article>
           <!-- ARTICLES:END -->
+          </div>
+
+          <div id="work-panel-podcasts" class="work-panel" data-medium="podcasts" hidden>
+          <article class="video-card video-card-small podcast-card">
+            <div class="video-info">
+              <span class="video-category">Committing to Cloud Native · Ep. 8</span>
+              <h3 class="video-card-title podcast-guest"><a href="https://web.archive.org/web/20211208102520/https://podcast.curiefense.io/8" target="_blank" rel="noopener noreferrer">Kelsey Hightower</a></h3>
+              <p class="podcast-topic">Learning in public, from Google Cloud's Principal Engineer</p>
+              <audio class="podcast-audio" controls preload="none" src="/assets/podcasts/ctcn-08-kelsey-hightower.mp3" aria-label="Play episode with Kelsey Hightower"></audio>
+            </div>
+          </article>
+          <article class="video-card video-card-small podcast-card">
+            <div class="video-info">
+              <span class="video-category">Committing to Cloud Native · Ep. 22</span>
+              <h3 class="video-card-title podcast-guest"><a href="https://web.archive.org/web/20211208103455/https://podcast.curiefense.io/22" target="_blank" rel="noopener noreferrer">Brian J. Fox</a></h3>
+              <p class="podcast-topic">The creator of Bash and first FSF employee on Bash going interplanetary</p>
+              <audio class="podcast-audio" controls preload="none" src="/assets/podcasts/ctcn-22-brian-j-fox.mp3" aria-label="Play episode with Brian J. Fox"></audio>
+            </div>
+          </article>
+          <article class="video-card video-card-small podcast-card">
+            <div class="video-info">
+              <span class="video-category">Sustain · Ep. 203</span>
+              <h3 class="video-card-title podcast-guest"><a href="https://podcast.sustainoss.org/203" target="_blank" rel="noopener noreferrer">Daniel Stenberg</a></h3>
+              <p class="podcast-topic">The creator of curl on what's wrong with CVEs, with Dan Lorenc</p>
+              <p class="podcast-credit">Producer</p>
+              <audio class="podcast-audio" controls preload="none" src="/assets/podcasts/sustain-203-daniel-stenberg.mp3" aria-label="Play episode with Daniel Stenberg"></audio>
+            </div>
+          </article>
+          <article class="video-card video-card-small podcast-card">
+            <div class="video-info">
+              <span class="video-category">Sustain · Ep. 64</span>
+              <h3 class="video-card-title podcast-guest"><a href="https://podcast.sustainoss.org/64" target="_blank" rel="noopener noreferrer">Travis Oliphant</a></h3>
+              <p class="podcast-topic">The founder of NumPy, SciPy, and Anaconda on giving back to maintainers</p>
+              <audio class="podcast-audio" controls preload="none" src="/assets/podcasts/sustain-064-travis-oliphant.mp3" aria-label="Play episode with Travis Oliphant"></audio>
+            </div>
+          </article>
+          <article class="video-card video-card-small podcast-card">
+            <div class="video-info">
+              <span class="video-category">Sustain · Ep. 51</span>
+              <h3 class="video-card-title podcast-guest"><a href="https://podcast.sustainoss.org/51" target="_blank" rel="noopener noreferrer">Nadia Eghbal</a></h3>
+              <p class="podcast-topic">The author of Roads and Bridges on her book Working in Public</p>
+              <audio class="podcast-audio" controls preload="none" src="/assets/podcasts/sustain-051-nadia-eghbal.mp3" aria-label="Play episode with Nadia Eghbal"></audio>
+            </div>
+          </article>
+          <article class="video-card video-card-small podcast-card">
+            <div class="video-info">
+              <span class="video-category">Sustain · Ep. 142</span>
+              <h3 class="video-card-title podcast-guest"><a href="https://podcast.sustainoss.org/142" target="_blank" rel="noopener noreferrer">Nicholas Zakas</a></h3>
+              <p class="podcast-topic">ESLint's creator on passing funding down to your dependencies</p>
+              <audio class="podcast-audio" controls preload="none" src="/assets/podcasts/sustain-142-nicholas-zakas.mp3" aria-label="Play episode with Nicholas Zakas"></audio>
+            </div>
+          </article>
+          <article class="video-card video-card-small podcast-card">
+            <div class="video-info">
+              <span class="video-category">Sustain · Ep. 33</span>
+              <h3 class="video-card-title podcast-guest"><a href="https://podcast.sustainoss.org/33" target="_blank" rel="noopener noreferrer">Dave Gandy</a></h3>
+              <p class="podcast-topic">The founder of Font Awesome on getting paid for open source icons</p>
+              <audio class="podcast-audio" controls preload="none" src="/assets/podcasts/sustain-033-dave-gandy.mp3" aria-label="Play episode with Dave Gandy"></audio>
+            </div>
+          </article>
+          <article class="video-card video-card-small podcast-card">
+            <div class="video-info">
+              <span class="video-category">Sustain · Ep. 27</span>
+              <h3 class="video-card-title podcast-guest"><a href="https://podcast.sustainoss.org/27" target="_blank" rel="noopener noreferrer">Zeno Rocha</a></h3>
+              <p class="podcast-topic">The creator of the Dracula theme on building Dracula PRO</p>
+              <audio class="podcast-audio" controls preload="none" src="/assets/podcasts/sustain-027-zeno-rocha.mp3" aria-label="Play episode with Zeno Rocha"></audio>
+            </div>
+          </article>
+          <article class="video-card video-card-small podcast-card">
+            <div class="video-info">
+              <span class="video-category">Committing to Cloud Native · Ep. 5</span>
+              <h3 class="video-card-title podcast-guest"><a href="https://web.archive.org/web/20211208095326/https://podcast.curiefense.io/5" target="_blank" rel="noopener noreferrer">William Morgan</a></h3>
+              <p class="podcast-topic">The Buoyant CEO on running Linkerd as a CNCF project</p>
+              <audio class="podcast-audio" controls preload="none" src="/assets/podcasts/ctcn-05-william-morgan.mp3" aria-label="Play episode with William Morgan"></audio>
+            </div>
+          </article>
+          <article class="video-card video-card-small podcast-card">
+            <div class="video-info">
+              <span class="video-category">Sustain · Ep. 108</span>
+              <h3 class="video-card-title podcast-guest"><a href="https://podcast.sustainoss.org/108" target="_blank" rel="noopener noreferrer">Josh Aas &amp; Sarah Gran</a></h3>
+              <p class="podcast-topic">ISRG, the nonprofit behind Let's Encrypt, on memory-safe infrastructure</p>
+              <audio class="podcast-audio" controls preload="none" src="/assets/podcasts/sustain-108-josh-aas-sarah-gran.mp3" aria-label="Play episode with Josh Aas &amp; Sarah Gran"></audio>
+            </div>
+          </article>
+          <article class="video-card video-card-small podcast-card">
+            <div class="video-info">
+              <span class="video-category">Sustain · Ep. 57</span>
+              <h3 class="video-card-title podcast-guest"><a href="https://podcast.sustainoss.org/57" target="_blank" rel="noopener noreferrer">Mikeal Rogers</a></h3>
+              <p class="podcast-topic">The early days of Node.js and the io.js fork</p>
+              <audio class="podcast-audio" controls preload="none" src="/assets/podcasts/sustain-057-mikeal-rogers.mp3" aria-label="Play episode with Mikeal Rogers"></audio>
+            </div>
+          </article>
+          <article class="video-card video-card-small podcast-card">
+            <div class="video-info">
+              <span class="video-category">Committing to Cloud Native · Ep. 17</span>
+              <h3 class="video-card-title podcast-guest"><a href="https://web.archive.org/web/20211208093917/https://podcast.curiefense.io/17" target="_blank" rel="noopener noreferrer">Anna Berenberg</a></h3>
+              <p class="podcast-topic">A Google Distinguished Engineer on five-nines uptime and Envoy</p>
+              <audio class="podcast-audio" controls preload="none" src="/assets/podcasts/ctcn-17-anna-berenberg.mp3" aria-label="Play episode with Anna Berenberg"></audio>
+            </div>
+          </article>
+          <article class="video-card video-card-small podcast-card">
+            <div class="video-info">
+              <span class="video-category">Committing to Cloud Native · Ep. 20</span>
+              <h3 class="video-card-title podcast-guest"><a href="https://web.archive.org/web/20220122121626/https://podcast.curiefense.io/20" target="_blank" rel="noopener noreferrer">Dan Lorenc</a></h3>
+              <p class="podcast-topic">The Sigstore founder on open source supply chain security</p>
+              <audio class="podcast-audio" controls preload="none" src="/assets/podcasts/ctcn-20-dan-lorenc.mp3" aria-label="Play episode with Dan Lorenc"></audio>
+            </div>
+          </article>
+          <article class="video-card video-card-small podcast-card">
+            <div class="video-info">
+              <span class="video-category">Sustain · Ep. 34</span>
+              <h3 class="video-card-title podcast-guest"><a href="https://podcast.sustainoss.org/34" target="_blank" rel="noopener noreferrer">Henry Zhu</a></h3>
+              <p class="podcast-topic">How Babel is funded and maintained</p>
+              <audio class="podcast-audio" controls preload="none" src="/assets/podcasts/sustain-034-henry-zhu.mp3" aria-label="Play episode with Henry Zhu"></audio>
+            </div>
+          </article>
           </div>
         </div>
 
@@ -1382,12 +1541,12 @@
           }
 
           collapseMoreSections();
-          // Keep the URL shareable: #videos or #articles reopens this tab
+          // Keep the URL shareable: #videos, #articles, or #podcasts reopens this tab
           history.replaceState(null, '', '#' + medium);
         });
       });
 
-      // For #videos or #articles, select that tab and scroll to the work section
+      // For #videos, #articles, or #podcasts, select that tab and scroll to the work section
       function selectTabFromHash(behavior) {
         const pill = document.querySelector('.work-filter-pill[data-medium="' + location.hash.slice(1) + '"]');
         if (!pill) return;

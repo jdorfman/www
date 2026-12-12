@@ -21,6 +21,12 @@ for (const article of articles.readArticles()) {
   }
 }
 
+for (const [, src] of html.matchAll(/src="\/(assets\/podcasts\/[^"]+)"/g)) {
+  if (!fs.existsSync(path.join(articles.ROOT, src))) {
+    errors.push(`Missing podcast audio in index.html: /${src}`);
+  }
+}
+
 for (const [file, content] of tncc.renderAll()) {
   if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== content) {
     errors.push(`${path.relative(articles.ROOT, file)} is out of sync with data/tncc*. Run \`node scripts/render-tncc.mjs\` and commit the result.`);

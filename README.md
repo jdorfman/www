@@ -11,6 +11,7 @@ Personal portfolio website showcasing videos, projects, and professional work.
   - [`/git`](#git---stage-commit-push--open-a-pr)
 - [Resume](#resume)
 - [Deployment](#deployment)
+- [To-do](#to-do)
 - [Local Development](#local-development)
 - [File Structure](#file-structure)
 
@@ -155,6 +156,10 @@ The resume is static HTML with no build process. To update:
 ## Deployment
 
 This site is deployed on [Cloudflare Pages](https://pages.cloudflare.com/). The `wrangler.jsonc` file configures the deployment settings for Cloudflare's Wrangler CLI.
+
+## To-do
+
+- [ ] **Decide whether to move podcast MP3s to Cloudflare R2** (backup plan, not urgent). The episodes in `assets/podcasts/` are committed to git and served as Cloudflare static assets, re-encoded to 64 kbps mono to fit the 25 MiB per-file limit. Revisit if the repo gets too big (around 50 episodes) or GitHub stops being a good home for the audio. R2 has no per-file limit, so the full-quality originals would fit, and at this size it costs nothing: the free tier covers 10 GB of storage and 10 million reads a month, and downloads are free. It needs a payment method on the Cloudflare account. Moving means creating a bucket, uploading the files, and pointing each `<audio src>` in `index.html` at the bucket.
 
 ## Local Development
 

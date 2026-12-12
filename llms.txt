@@ -4,7 +4,7 @@
 
 ## Pages
 
-- [Home](https://www.justindorfman.com/): Bio, featured videos, and articles
+- [Home](https://www.justindorfman.com/): Bio, featured videos, articles, and podcast interviews
 - [Resume](https://www.justindorfman.com/resume): Summary and work history
 - [Resume (PDF)](https://www.justindorfman.com/resume.pdf): Printable two-page resume
 - [The Non-Code Contributor](https://www.justindorfman.com/tncc/): Archive of Justin's 2021–2025 newsletter highlighting open source contributors who don't write code
