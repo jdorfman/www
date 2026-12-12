@@ -1,0 +1,2 @@
+# Files Cloudflare must not publish from the assets directory (the repo root)
+.git
