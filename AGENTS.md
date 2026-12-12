@@ -1,5 +1,7 @@
 # Repository Memory
 
+**How the site works:** read `docs/how-the-site-works.md` before adding large files or changing deploys, assets, or any of the flows below. Cloudflare publishes the repo folder on every push to `main` and fails the deploy if any single file is over 25 MiB.
+
 ## Build/Test Commands
 - Preview site locally: `npx --yes live-server --port=8080 --host=127.0.0.1 --no-browser` — or user command `/start-local-server`
 - Validation: Check HTML validity with W3C validator
