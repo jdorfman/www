@@ -467,6 +467,49 @@
       aspect-ratio: 16 / 9;
     }
 
+    /* Thumbnail that swaps in the YouTube player on click, so the page doesn't start dozens of players at once */
+    .video-facade {
+      position: absolute;
+      inset: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    .video-facade-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 68px;
+      height: 48px;
+      transform: translate(-50%, -50%);
+      border-radius: 12px;
+      background-color: rgba(21, 21, 24, 0.8);
+      transition: background-color 0.15s ease;
+    }
+
+    .video-facade-play::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-35%, -50%);
+      border-style: solid;
+      border-width: 10px 0 10px 17px;
+      border-color: transparent transparent transparent #f0f0f0;
+    }
+
+    .video-facade:hover .video-facade-play,
+    .video-facade:focus-visible .video-facade-play {
+      background-color: #ff0033;
+    }
+
+    .video-facade:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
     .video-thumbnail-9-16 {
       aspect-ratio: 9 / 16;
     }
@@ -835,13 +878,10 @@
           <!-- Horizontal Video Card 1 -->
           <article class="video-card video-card-horizontal">
             <div class="video-thumbnail video-thumbnail-16-9">
-              <iframe
-                src="https://www.youtube.com/embed/EozxupwKG2o"
-                title="Connecting Linear to Agentic Batch Changes for Safe Codebase Migrations"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                allowfullscreen>
-              </iframe>
+              <button type="button" class="video-facade" data-video-id="EozxupwKG2o" data-title="Connecting Linear to Agentic Batch Changes for Safe Codebase Migrations" aria-label="Play Connecting Linear to Agentic Batch Changes for Safe Codebase Migrations">
+                <img src="https://i.ytimg.com/vi/EozxupwKG2o/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                <span class="video-facade-play" aria-hidden="true"></span>
+              </button>
             </div>
             <div class="video-info">
               <span class="video-category">Demos</span>
@@ -851,13 +891,10 @@
           <!-- Horizontal Video Card 2 -->
           <article class="video-card video-card-horizontal">
             <div class="video-thumbnail video-thumbnail-16-9">
-              <iframe
-                src="https://www.youtube.com/embed/p0Fjrj09DSk"
-                title="The Sourcegraph changelog: what shipped in October 2026"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                allowfullscreen>
-              </iframe>
+              <button type="button" class="video-facade" data-video-id="p0Fjrj09DSk" data-title="The Sourcegraph changelog: what shipped in October 2026" aria-label="Play The Sourcegraph changelog: what shipped in October 2026">
+                <img src="https://i.ytimg.com/vi/p0Fjrj09DSk/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                <span class="video-facade-play" aria-hidden="true"></span>
+              </button>
             </div>
             <div class="video-info">
               <span class="video-category">Demos</span>
@@ -867,13 +904,10 @@
           <!-- Small Video Card 1 -->
           <article class="video-card video-card-small">
             <div class="video-thumbnail video-thumbnail-16-9">
-              <iframe
-                src="https://www.youtube.com/embed/a25w5gKZsjw"
-                title="GitLab Orbit vs. Sourcegraph MCP: which context layer finds more code your agent needs?"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                allowfullscreen>
-              </iframe>
+              <button type="button" class="video-facade" data-video-id="a25w5gKZsjw" data-title="GitLab Orbit vs. Sourcegraph MCP: which context layer finds more code your agent needs?" aria-label="Play GitLab Orbit vs. Sourcegraph MCP: which context layer finds more code your agent needs?">
+                <img src="https://i.ytimg.com/vi/a25w5gKZsjw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                <span class="video-facade-play" aria-hidden="true"></span>
+              </button>
             </div>
             <div class="video-info">
               <span class="video-category">Demos</span>
@@ -883,13 +917,10 @@
           <!-- Small Video Card 2 -->
           <article class="video-card video-card-small">
             <div class="video-thumbnail video-thumbnail-16-9">
-              <iframe
-                src="https://www.youtube.com/embed/YEHd4satFHw"
-                title="Using Sourcegraph Deep Search mod plugin in Claude Code"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                allowfullscreen>
-              </iframe>
+              <button type="button" class="video-facade" data-video-id="YEHd4satFHw" data-title="Using Sourcegraph Deep Search mod plugin in Claude Code" aria-label="Play Using Sourcegraph Deep Search mod plugin in Claude Code">
+                <img src="https://i.ytimg.com/vi/YEHd4satFHw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                <span class="video-facade-play" aria-hidden="true"></span>
+              </button>
             </div>
             <div class="video-info">
               <span class="video-category">Demos</span>
@@ -899,13 +930,10 @@
           <!-- Small Video Card 3 -->
           <article class="video-card video-card-small">
             <div class="video-thumbnail video-thumbnail-16-9">
-              <iframe
-                src="https://www.youtube.com/embed/kY0_rRtJ8BM"
-                title="Introducing Agentic Batch Changes: the frontier agent for code change at scale"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                allowfullscreen>
-              </iframe>
+              <button type="button" class="video-facade" data-video-id="kY0_rRtJ8BM" data-title="Introducing Agentic Batch Changes: the frontier agent for code change at scale" aria-label="Play Introducing Agentic Batch Changes: the frontier agent for code change at scale">
+                <img src="https://i.ytimg.com/vi/kY0_rRtJ8BM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                <span class="video-facade-play" aria-hidden="true"></span>
+              </button>
             </div>
             <div class="video-info">
               <span class="video-category">Demos</span>
@@ -1107,13 +1135,10 @@
             <!-- Archived videos appear here -->
             <article class="video-card video-card-small">
               <div class="video-thumbnail video-thumbnail-16-9">
-                <iframe
-                  src="https://www.youtube.com/embed/0q8UoN8D7og"
-                  title="Will AI replace developers? An open source veteran says this"
-                  frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                  allowfullscreen>
-                </iframe>
+                <button type="button" class="video-facade" data-video-id="0q8UoN8D7og" data-title="Will AI replace developers? An open source veteran says this" aria-label="Play Will AI replace developers? An open source veteran says this">
+                  <img src="https://i.ytimg.com/vi/0q8UoN8D7og/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                  <span class="video-facade-play" aria-hidden="true"></span>
+                </button>
               </div>
               <div class="video-info">
                 <span class="video-category">Interviews</span>
@@ -1122,13 +1147,10 @@
             </article>
             <article class="video-card video-card-small">
               <div class="video-thumbnail video-thumbnail-16-9">
-                <iframe
-                  src="https://www.youtube.com/embed/Dh-7dZuS89M"
-                  title="Complete code search results with the Search Jobs API"
-                  frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                  allowfullscreen>
-                </iframe>
+                <button type="button" class="video-facade" data-video-id="Dh-7dZuS89M" data-title="Complete code search results with the Search Jobs API" aria-label="Play Complete code search results with the Search Jobs API">
+                  <img src="https://i.ytimg.com/vi/Dh-7dZuS89M/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                  <span class="video-facade-play" aria-hidden="true"></span>
+                </button>
               </div>
               <div class="video-info">
                 <span class="video-category">Demos</span>
@@ -1137,13 +1159,10 @@
             </article>
             <article class="video-card video-card-small">
               <div class="video-thumbnail video-thumbnail-16-9">
-                <iframe
-                  src="https://www.youtube.com/embed/VR74iU4mpg0"
-                  title="Sourcegraph Changelog: Code Finder and Compare Page (July 2026)"
-                  frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                  allowfullscreen>
-                </iframe>
+                <button type="button" class="video-facade" data-video-id="VR74iU4mpg0" data-title="Sourcegraph Changelog: Code Finder and Compare Page (July 2026)" aria-label="Play Sourcegraph Changelog: Code Finder and Compare Page (July 2026)">
+                  <img src="https://i.ytimg.com/vi/VR74iU4mpg0/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                  <span class="video-facade-play" aria-hidden="true"></span>
+                </button>
               </div>
               <div class="video-info">
                 <span class="video-category">Demos</span>
@@ -1152,13 +1171,10 @@
             </article>
             <article class="video-card video-card-small">
               <div class="video-thumbnail video-thumbnail-16-9">
-                <iframe
-                  src="https://www.youtube.com/embed/8g8q8pRPCms"
-                  title="Agentic Batch Changes Beta for migrations, security patching, and dependency updates"
-                  frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                  allowfullscreen>
-                </iframe>
+                <button type="button" class="video-facade" data-video-id="8g8q8pRPCms" data-title="Agentic Batch Changes Beta for migrations, security patching, and dependency updates" aria-label="Play Agentic Batch Changes Beta for migrations, security patching, and dependency updates">
+                  <img src="https://i.ytimg.com/vi/8g8q8pRPCms/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                  <span class="video-facade-play" aria-hidden="true"></span>
+                </button>
               </div>
               <div class="video-info">
                 <span class="video-category">Demos</span>
@@ -1167,13 +1183,10 @@
             </article>
             <article class="video-card video-card-small">
               <div class="video-thumbnail video-thumbnail-16-9">
-                <iframe
-                  src="https://www.youtube.com/embed/79Yj-_juLY4"
-                  title="Make GitHub Copilot Smarter Across All Your Repositories with Deep Search MCP Server"
-                  frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                  allowfullscreen>
-                </iframe>
+                <button type="button" class="video-facade" data-video-id="79Yj-_juLY4" data-title="Make GitHub Copilot Smarter Across All Your Repositories with Deep Search MCP Server" aria-label="Play Make GitHub Copilot Smarter Across All Your Repositories with Deep Search MCP Server">
+                  <img src="https://i.ytimg.com/vi/79Yj-_juLY4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                  <span class="video-facade-play" aria-hidden="true"></span>
+                </button>
               </div>
               <div class="video-info">
                 <span class="video-category">Demos</span>
@@ -1182,13 +1195,10 @@
             </article>
             <article class="video-card video-card-small">
               <div class="video-thumbnail video-thumbnail-16-9">
-                <iframe
-                  src="https://www.youtube.com/embed/DuJKS0-sS8U"
-                  title="Connecting goose AI agent to Sourcegraph Deep Search via MCP"
-                  frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                  allowfullscreen>
-                </iframe>
+                <button type="button" class="video-facade" data-video-id="DuJKS0-sS8U" data-title="Connecting goose AI agent to Sourcegraph Deep Search via MCP" aria-label="Play Connecting goose AI agent to Sourcegraph Deep Search via MCP">
+                  <img src="https://i.ytimg.com/vi/DuJKS0-sS8U/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                  <span class="video-facade-play" aria-hidden="true"></span>
+                </button>
               </div>
               <div class="video-info">
                 <span class="video-category">Demos</span>
@@ -1197,13 +1207,10 @@
             </article>
             <article class="video-card video-card-small">
               <div class="video-thumbnail video-thumbnail-16-9">
-                <iframe
-                  src="https://www.youtube.com/embed/1NjIyrpg93o"
-                  title="Find gigabytes of hidden junk on your Mac with the mole CLI"
-                  frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                  allowfullscreen>
-                </iframe>
+                <button type="button" class="video-facade" data-video-id="1NjIyrpg93o" data-title="Find gigabytes of hidden junk on your Mac with the mole CLI" aria-label="Play Find gigabytes of hidden junk on your Mac with the mole CLI">
+                  <img src="https://i.ytimg.com/vi/1NjIyrpg93o/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                  <span class="video-facade-play" aria-hidden="true"></span>
+                </button>
               </div>
               <div class="video-info">
                 <span class="video-category">Demos</span>
@@ -1212,13 +1219,10 @@
             </article>
             <article class="video-card video-card-small">
               <div class="video-thumbnail video-thumbnail-16-9">
-                <iframe
-                  src="https://www.youtube.com/embed/g8BwfSed-8w"
-                  title="Sourcegraph Deep Search Updates (April 2026)"
-                  frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                  allowfullscreen>
-                </iframe>
+                <button type="button" class="video-facade" data-video-id="g8BwfSed-8w" data-title="Sourcegraph Deep Search Updates (April 2026)" aria-label="Play Sourcegraph Deep Search Updates (April 2026)">
+                  <img src="https://i.ytimg.com/vi/g8BwfSed-8w/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                  <span class="video-facade-play" aria-hidden="true"></span>
+                </button>
               </div>
               <div class="video-info">
                 <span class="video-category">Demos</span>
@@ -1227,13 +1231,10 @@
             </article>
             <article class="video-card video-card-small">
               <div class="video-thumbnail video-thumbnail-16-9">
-                <iframe
-                  src="https://www.youtube.com/embed/ho4g5NQ5sXk"
-                  title="Find reusable code with Sourcegraph Deep Search"
-                  frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                  allowfullscreen>
-                </iframe>
+                <button type="button" class="video-facade" data-video-id="ho4g5NQ5sXk" data-title="Find reusable code with Sourcegraph Deep Search" aria-label="Play Find reusable code with Sourcegraph Deep Search">
+                  <img src="https://i.ytimg.com/vi/ho4g5NQ5sXk/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                  <span class="video-facade-play" aria-hidden="true"></span>
+                </button>
               </div>
               <div class="video-info">
                 <span class="video-category">Demos</span>
@@ -1242,13 +1243,10 @@
             </article>
             <article class="video-card video-card-small">
               <div class="video-thumbnail video-thumbnail-16-9">
-                <iframe
-                  src="https://www.youtube.com/embed/hztOVXnoIm4"
-                  title="How to Setup Sourcegraph's MCP Server with Windsurf"
-                  frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                  allowfullscreen>
-                </iframe>
+                <button type="button" class="video-facade" data-video-id="hztOVXnoIm4" data-title="How to Setup Sourcegraph's MCP Server with Windsurf" aria-label="Play How to Setup Sourcegraph's MCP Server with Windsurf">
+                  <img src="https://i.ytimg.com/vi/hztOVXnoIm4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                  <span class="video-facade-play" aria-hidden="true"></span>
+                </button>
               </div>
               <div class="video-info">
                 <span class="video-category">Demos</span>
@@ -1257,13 +1255,10 @@
             </article>
             <article class="video-card video-card-small">
               <div class="video-thumbnail video-thumbnail-16-9">
-                <iframe
-                  src="https://www.youtube.com/embed/Xj-2rg3WDh4"
-                  title="Monitoring Critical Code Changes from AI Agents"
-                  frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                  allowfullscreen>
-                </iframe>
+                <button type="button" class="video-facade" data-video-id="Xj-2rg3WDh4" data-title="Monitoring Critical Code Changes from AI Agents" aria-label="Play Monitoring Critical Code Changes from AI Agents">
+                  <img src="https://i.ytimg.com/vi/Xj-2rg3WDh4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                  <span class="video-facade-play" aria-hidden="true"></span>
+                </button>
               </div>
               <div class="video-info">
                 <span class="video-category">Demos</span>
@@ -1272,13 +1267,10 @@
             </article>
             <article class="video-card video-card-small">
               <div class="video-thumbnail video-thumbnail-16-9">
-                <iframe
-                  src="https://www.youtube.com/embed/_OyUNs258mE"
-                  title="Why GitHub Code Search Fails at Enterprise Scale"
-                  frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                  allowfullscreen>
-                </iframe>
+                <button type="button" class="video-facade" data-video-id="_OyUNs258mE" data-title="Why GitHub Code Search Fails at Enterprise Scale" aria-label="Play Why GitHub Code Search Fails at Enterprise Scale">
+                  <img src="https://i.ytimg.com/vi/_OyUNs258mE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                  <span class="video-facade-play" aria-hidden="true"></span>
+                </button>
               </div>
               <div class="video-info">
                 <span class="video-category">Demos</span>
@@ -1287,13 +1279,10 @@
             </article>
             <article class="video-card video-card-small">
               <div class="video-thumbnail video-thumbnail-16-9">
-                <iframe
-                  src="https://www.youtube.com/embed/PaoF-qnI2HE"
-                  title="GitHub Code Search vs Sourcegraph - Quick Comparison 2026"
-                  frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                  allowfullscreen>
-                </iframe>
+                <button type="button" class="video-facade" data-video-id="PaoF-qnI2HE" data-title="GitHub Code Search vs Sourcegraph - Quick Comparison 2026" aria-label="Play GitHub Code Search vs Sourcegraph - Quick Comparison 2026">
+                  <img src="https://i.ytimg.com/vi/PaoF-qnI2HE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                  <span class="video-facade-play" aria-hidden="true"></span>
+                </button>
               </div>
               <div class="video-info">
                 <span class="video-category">Demos</span>
@@ -1302,13 +1291,10 @@
             </article>
             <article class="video-card video-card-small">
               <div class="video-thumbnail video-thumbnail-16-9">
-                <iframe
-                  src="https://www.youtube.com/embed/yeNZ-hIicgI"
-                  title="Sourcegraph Deep Search for Slack: Query Your Codebase with Natural Language"
-                  frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                  allowfullscreen>
-                </iframe>
+                <button type="button" class="video-facade" data-video-id="yeNZ-hIicgI" data-title="Sourcegraph Deep Search for Slack: Query Your Codebase with Natural Language" aria-label="Play Sourcegraph Deep Search for Slack: Query Your Codebase with Natural Language">
+                  <img src="https://i.ytimg.com/vi/yeNZ-hIicgI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                  <span class="video-facade-play" aria-hidden="true"></span>
+                </button>
               </div>
               <div class="video-info">
                 <span class="video-category">Demos</span>
@@ -1317,13 +1303,10 @@
             </article>
             <article class="video-card video-card-small">
               <div class="video-thumbnail video-thumbnail-16-9">
-                <iframe
-                  src="https://www.youtube.com/embed/u8GkvQAnM_o"
-                  title="Using Claude Code with Sourcegraph's MCP server"
-                  frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                  allowfullscreen>
-                </iframe>
+                <button type="button" class="video-facade" data-video-id="u8GkvQAnM_o" data-title="Using Claude Code with Sourcegraph's MCP server" aria-label="Play Using Claude Code with Sourcegraph's MCP server">
+                  <img src="https://i.ytimg.com/vi/u8GkvQAnM_o/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                  <span class="video-facade-play" aria-hidden="true"></span>
+                </button>
               </div>
               <div class="video-info">
                 <span class="video-category">Demos</span>
@@ -1332,13 +1315,10 @@
             </article>
             <article class="video-card video-card-small">
               <div class="video-thumbnail video-thumbnail-16-9">
-                <iframe
-                  src="https://www.youtube.com/embed/aGNUR8b2gFo"
-                  title="Getting started with Amp's TypeScript SDK"
-                  frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                  allowfullscreen>
-                </iframe>
+                <button type="button" class="video-facade" data-video-id="aGNUR8b2gFo" data-title="Getting started with Amp's TypeScript SDK" aria-label="Play Getting started with Amp's TypeScript SDK">
+                  <img src="https://i.ytimg.com/vi/aGNUR8b2gFo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                  <span class="video-facade-play" aria-hidden="true"></span>
+                </button>
               </div>
               <div class="video-info">
                 <span class="video-category">Demos</span>
@@ -1347,13 +1327,10 @@
             </article>
             <article class="video-card video-card-small">
               <div class="video-thumbnail video-thumbnail-16-9">
-                <iframe
-                  src="https://www.youtube.com/embed/xu3X6G7m-1Q"
-                  title="Using &quot;oracle&quot; with Amp"
-                  frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                  allowfullscreen>
-                </iframe>
+                <button type="button" class="video-facade" data-video-id="xu3X6G7m-1Q" data-title="Using &quot;oracle&quot; with Amp" aria-label="Play Using &quot;oracle&quot; with Amp">
+                  <img src="https://i.ytimg.com/vi/xu3X6G7m-1Q/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                  <span class="video-facade-play" aria-hidden="true"></span>
+                </button>
               </div>
               <div class="video-info">
                 <span class="video-category">Demos</span>
@@ -1362,13 +1339,10 @@
             </article>
             <article class="video-card video-card-small">
               <div class="video-thumbnail video-thumbnail-16-9">
-                <iframe
-                  src="https://www.youtube.com/embed/NNEegjonjMs"
-                  title="Meet Sourcegraph Deep Search"
-                  frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                  allowfullscreen>
-                </iframe>
+                <button type="button" class="video-facade" data-video-id="NNEegjonjMs" data-title="Meet Sourcegraph Deep Search" aria-label="Play Meet Sourcegraph Deep Search">
+                  <img src="https://i.ytimg.com/vi/NNEegjonjMs/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                  <span class="video-facade-play" aria-hidden="true"></span>
+                </button>
               </div>
               <div class="video-info">
                 <span class="video-category">Demos</span>
@@ -1576,6 +1550,23 @@
     }
 
     initWorkFilter();
+
+    // Replace a clicked video thumbnail with the YouTube player
+    function initVideoFacades() {
+      document.querySelectorAll('.video-facade').forEach(function(button) {
+        button.addEventListener('click', function() {
+          const iframe = document.createElement('iframe');
+          iframe.src = 'https://www.youtube.com/embed/' + button.dataset.videoId + '?autoplay=1';
+          iframe.title = button.dataset.title;
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure';
+          iframe.allowFullscreen = true;
+          button.replaceWith(iframe);
+          iframe.focus();
+        });
+      });
+    }
+
+    initVideoFacades();
 
     (function initShortsCarousel() {
       const carousel = document.querySelector('.shorts-carousel');

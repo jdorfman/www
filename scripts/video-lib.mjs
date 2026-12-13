@@ -12,10 +12,6 @@ export const MORE_START_MARKER = '<!-- MORE_VIDEOS:START -->';
 export const MORE_END_MARKER = '<!-- MORE_VIDEOS:END -->';
 export const DEFAULT_CATEGORY = 'Demos';
 
-// compute-pressure: YouTube's player probes it; without it Chrome logs a permissions policy violation
-const IFRAME_ALLOW =
-  'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure';
-
 export function escapeHtml(text) {
   return text
     .replace(/&/g, '&amp;')
@@ -68,13 +64,10 @@ function renderCard(video, size, comment, indent) {
 
   return `${commentLine}${pad}<article class="video-card ${cardClass}">
 ${innerPad}<div class="video-thumbnail video-thumbnail-16-9">
-${innerPad}  <iframe
-${innerPad}    src="https://www.youtube.com/embed/${video.id}"
-${innerPad}    title="${titleAttr}"
-${innerPad}    frameborder="0"
-${innerPad}    allow="${IFRAME_ALLOW}"
-${innerPad}    allowfullscreen>
-${innerPad}  </iframe>
+${innerPad}  <button type="button" class="video-facade" data-video-id="${video.id}" data-title="${titleAttr}" aria-label="Play ${titleAttr}">
+${innerPad}    <img src="https://i.ytimg.com/vi/${video.id}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+${innerPad}    <span class="video-facade-play" aria-hidden="true"></span>
+${innerPad}  </button>
 ${innerPad}</div>
 ${innerPad}<div class="video-info">
 ${innerPad}  <span class="video-category">${escapeHtml(video.category)}</span>
