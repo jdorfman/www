@@ -12,8 +12,9 @@ export const MORE_START_MARKER = '<!-- MORE_VIDEOS:START -->';
 export const MORE_END_MARKER = '<!-- MORE_VIDEOS:END -->';
 export const DEFAULT_CATEGORY = 'Demos';
 
+// compute-pressure: YouTube's player probes it; without it Chrome logs a permissions policy violation
 const IFRAME_ALLOW =
-  'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure';
 
 export function escapeHtml(text) {
   return text

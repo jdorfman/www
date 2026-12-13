@@ -49,7 +49,9 @@ function prepareBody(html) {
     })
     // Revue imports used empty paragraphs as spacers
     .replace(/<p><br><\/p>/g, '')
-    .replace(/(<blockquote class="twitter-tweet">\s*<a href="([^"]+)">)(<\/a>)/g, '$1View post on X: $2$3');
+    .replace(/(<blockquote class="twitter-tweet">\s*<a href="([^"]+)">)(<\/a>)/g, '$1View post on X: $2$3')
+    // YouTube's player probes compute-pressure; without it Chrome logs a permissions policy violation
+    .replace(/(<iframe[^>]*\sallow="[^"]*)"/g, '$1; compute-pressure"');
 }
 
 function nav() {
