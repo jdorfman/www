@@ -1,0 +1,4 @@
+# Cloudflare Workers static-asset redirects: [source] [destination] [code]
+# man.html (man-page style resume) was removed
+/man /resume 301
+/man.html /resume 301

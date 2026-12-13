@@ -14,7 +14,7 @@ The interactive version of this chart is the [How the site works](https://ampcod
 
 Alongside the deploy, GitHub runs `node scripts/check.mjs` (the "Check" workflow) and a GitHub Pages build. Neither one blocks Cloudflare's deploy. The check fails if `index.html` doesn't match the data files, if an article image or podcast MP3 the page links to is missing, or if the `/tncc` archive is out of sync.
 
-Everything in the repo folder except `.git` is public, including this file, `README.md`, and `AGENTS.md`.
+Everything in the repo folder except `.git` and `_redirects` is public, including this file, `README.md`, and `AGENTS.md`. Cloudflare reads `_redirects` instead of serving it: it sends removed pages, such as `/man`, to their replacements.
 
 ## Podcast episodes: pressing play streams the MP3 from Cloudflare
 
