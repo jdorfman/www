@@ -4,20 +4,21 @@ Personal portfolio website showcasing videos, projects, and professional work.
 
 ## Table of Contents
 
-- [Cursor AI Skills](#cursor-ai-skills)
+- [Skills](#skills)
   - [`/add-video`](#add-video---add-a-new-youtube-video)
   - [`/add-article`](#add-article---add-a-new-external-article)
   - [`/resume`](#resume---regenerate-the-resume-pdf)
+  - [`/start-local-server`](#start-local-server---preview-the-site-locally)
   - [`/git`](#git---stage-commit-push--open-a-pr)
 - [Resume](#resume)
+- [Newsletter Archive](#newsletter-archive)
 - [Deployment](#deployment)
 - [To-do](#to-do)
 - [Local Development](#local-development)
-- [File Structure](#file-structure)
 
-## Cursor AI Skills
+## Skills
 
-This repository includes custom Cursor AI skills to automate common tasks.
+This repository includes custom skills to automate common tasks.
 
 ### `/add-video` - Add a New YouTube Video
 
@@ -107,6 +108,8 @@ node scripts/render-articles.mjs   # re-render only, after editing data/articles
 | Small Card 3 | ← Previous Small Card 2 |
 | More Section | ← Previous Small Card 3 (archived) |
 
+Articles with `"archived": true` in `data/articles.json` always go to the More section.
+
 **Skill location:** `.cursor/skills/add-article/SKILL.md`
 
 ### `/resume` - Regenerate the Resume PDF
@@ -125,6 +128,17 @@ Checks whether `resume.pdf` is stale, then regenerates it from `resume.html`.
 4. Verifies the generated PDF file
 
 **Skill location:** `.cursor/skills/resume/SKILL.md`
+
+### `/start-local-server` - Preview the Site Locally
+
+Starts `live-server` on `http://127.0.0.1:8080/`, or reports that it is already running.
+
+**Usage:**
+```
+/start-local-server
+```
+
+**Skill location:** `.cursor/skills/start-local-server/SKILL.md`
 
 ### `/git` - Stage, Commit, Push & Open a PR
 
@@ -151,11 +165,23 @@ The resume is static HTML with no build process. To update:
 - **"Last updated" date:** Change the text at the bottom of the page
 - **Duration auto-calculation:** Elements with `data-start-date="YYYY-MM"` and `data-start-text="Month Year"` automatically show "Month Year - Present (X years Y months)" at runtime
 - **PDF:** Run `./scripts/generate-resume-pdf.sh` or use `/resume` to regenerate `resume.pdf`
-- **man.html:** A separate man-page style resume; update independently if you want it in sync
+- **Print check:** The "Resume print check" workflow runs `scripts/check-resume-print.mjs` when `resume.html` changes
+
+## Newsletter Archive
+
+All issues of The Non-Code Contributor live at `/tncc`. The saved posts in `data/tncc.json` and `data/tncc/<slug>.html` are the source of truth; images are in `assets/tncc/`. After changing them, `scripts/tncc-lib.mjs`, or `assets/tncc.css`, run:
+
+```bash
+node scripts/render-tncc.mjs
+```
+
+It rebuilds `tncc/`, `sitemap.xml`, and `data/tncc-redirects.csv` (the Cloudflare Bulk Redirects list for tncc-newsletter.com, re-imported by hand). Don't edit files under `tncc/` directly.
 
 ## Deployment
 
-This site is deployed on [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) as static assets. Every push to `main` triggers Workers Builds, which runs `wrangler deploy` for the `www` Worker. `wrangler.jsonc` publishes the repo folder, and `.assetsignore` leaves out `.git`. Cloudflare rejects any single file over 25 MiB. See [How the site works](docs/how-the-site-works.md) for details.
+This site is deployed on [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) as static assets. Every push to `main` triggers Workers Builds, which runs `wrangler deploy` for the `www` Worker. `wrangler.jsonc` publishes the repo folder, and `.assetsignore` leaves out `.git`. Cloudflare rejects any single file over 25 MiB. Redirects for removed pages go in `_redirects`. See [How the site works](docs/how-the-site-works.md) for details.
+
+The "Check" workflow runs `node scripts/check.mjs` on every push and pull request. It fails if `index.html` or `tncc/` is out of sync with the data files, or if a linked image or podcast MP3 is missing. Run it locally before pushing.
 
 ## To-do
 
@@ -164,39 +190,7 @@ This site is deployed on [Cloudflare Workers](https://developers.cloudflare.com/
 ## Local Development
 
 ```bash
-npx live-server
+npx --yes live-server --port=8080 --host=127.0.0.1 --no-browser
 ```
 
-## File Structure
-
-```
-├── index.html                      # Main portfolio page
-├── data/
-│   ├── videos.json                 # Long-form videos (newest first); source of truth
-│   └── articles.json               # External articles (newest first); source of truth
-├── assets/
-│   └── articles/                   # Downloaded OG images for article cards
-├── resume.html                     # Resume page
-├── man.html                        # Man page style resume
-├── scripts/
-│   ├── add-video.mjs               # Add video + render index.html
-│   ├── render-videos.mjs           # Regenerate video HTML from videos.json
-│   ├── add-article.mjs             # Add article + download OG image + render index.html
-│   ├── render-articles.mjs         # Regenerate article HTML from articles.json
-│   └── generate-resume-pdf.sh      # Generates resume.pdf from resume.html
-├── wrangler.jsonc                  # Cloudflare Workers deployment config
-├── AGENTS.md                       # AI agent instructions
-└── .cursor/
-    └── skills/
-        ├── add-video/
-        │   └── SKILL.md            # Video addition automation skill
-        ├── add-article/
-        │   └── SKILL.md            # Article addition automation skill
-        └── resume/
-            └── SKILL.md            # Resume PDF generation skill
-
-# Global Cursor skills (not in this repo)
-~/.cursor/skills/
-└── git/
-    └── SKILL.md                    # Git workflow automation skill (/git)
-```
+Or use `/start-local-server`. `live-server` doesn't apply `_redirects`; use `npx wrangler dev` to test those.
