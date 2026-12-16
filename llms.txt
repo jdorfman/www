@@ -54,7 +54,7 @@ As a Senior Developer Advocate, Justin Dorfman scripts, films, and edits video d
 
 ### What is Justin Dorfman known for?
 
-Justin Dorfman is best known for co-founding BootstrapCDN, which served 4.3 trillion requests and 108 PB of data for free from 2012 to 2020. He co-founded SustainOSS with Pia Mancini and Chad Whitaker and organized Sustain summits in San Francisco (2017), London (2018), and Brussels (2020). He also art-directed the official GNU Bash and Zsh logos.
+Justin Dorfman is best known for co-founding BootstrapCDN, which served 4.3 trillion requests and 108 PB of data for free from 2012 to 2020. He co-founded SustainOSS with Pia Mancini and Chad Whitaker and organized Sustain summits in San Francisco (2017), London (2018), and Brussels (2020). He also art-directed the official GNU Bash and Zsh logos and served on the selection committee for Mozilla's Open Source Support (MOSS) program from 2017 to 2021.
 
 ### Where is Justin Dorfman based?
 
