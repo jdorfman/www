@@ -24,12 +24,78 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "AboutPage",
-    "@id": "https://www.justindorfman.com/about/#aboutpage",
-    "url": "https://www.justindorfman.com/about/",
-    "name": "About Justin Dorfman",
-    "mainEntity": { "@id": "https://www.justindorfman.com/#person" },
-    "isPartOf": { "@id": "https://www.justindorfman.com/#profilepage" }
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": "https://www.justindorfman.com/about/#aboutpage",
+        "url": "https://www.justindorfman.com/about/",
+        "name": "About Justin Dorfman",
+        "mainEntity": {
+          "@id": "https://www.justindorfman.com/#person"
+        },
+        "isPartOf": {
+          "@id": "https://www.justindorfman.com/#profilepage"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.justindorfman.com/about/#faq",
+        "url": "https://www.justindorfman.com/about/",
+        "about": {
+          "@id": "https://www.justindorfman.com/#person"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Who is Justin Dorfman?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Justin Dorfman is a Senior Developer Advocate at Sourcegraph based in Los Angeles, California. He makes video demos and writes guides on code search, AI coding agents, and Agentic Batch Changes. He co-founded BootstrapCDN and SustainOSS, hosted 99 episodes of the Sustain podcast, and has served on the Open Source Collective board since 2018."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does Justin Dorfman do at Sourcegraph?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "As a Senior Developer Advocate, Justin Dorfman scripts, films, and edits video demos of Sourcegraph code search, Deep Search, and Batch Changes. He writes guides that show engineering, platform, and security teams how to find and change code across all their repositories. He also manages the Sourcegraph website. He joined Sourcegraph in February 2022."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is Justin Dorfman known for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Justin Dorfman is best known for co-founding BootstrapCDN, which served 4.3 trillion requests and 108 PB of data for free from 2012 to 2020. He also co-founded SustainOSS, a community for funding and maintaining open source, and art-directed and raised the funding for the official GNU Bash and Zsh logos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where is Justin Dorfman based?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Justin Dorfman is based in Los Angeles, California, where he works as a Senior Developer Advocate at Sourcegraph. He has worked from the Los Angeles area for his whole career, including developer relations and open source roles at MaxCDN, Sticker Mule, StackShare, ConsenSys, and Reblaze."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What podcasts has Justin Dorfman hosted?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Justin Dorfman hosted 99 episodes of Sustain, a podcast about funding and maintaining open source, which he launched and produced as a co-founder of SustainOSS. At Reblaze he started and hosted Committing to Cloud Native, with guests including Kelsey Hightower, Brian J. Fox, the creator of Bash, and Dan Lorenc, CEO of Chainguard."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I book Justin Dorfman to speak or appear on a podcast?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "To book Justin Dorfman for a talk, live demo, or podcast appearance, email justindorfman@gmail.com. He speaks about code search, AI coding agents, Agentic Batch Changes, developer relations, and open source sustainability, and has given talks and live demos at All Things Open, AI Dev Tools Night, DevRel Summit, and js.la."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
   <style>
@@ -160,25 +226,122 @@
       line-height: 1.1;
     }
 
-    .about-text {
+    .about-bio {
       margin-top: 2rem;
       font-size: 1.0625rem;
+    }
+
+    .about-bio p,
+    .about-section p,
+    .timeline {
       color: var(--muted-foreground);
       text-wrap: pretty;
     }
 
+    .about-bio p + p,
+    .about-section p + p {
+      margin-top: 1rem;
+    }
+
+    .about-bio a,
+    .about-section p a {
+      color: var(--accent);
+    }
+
+    .about-bio a:hover,
+    .about-section p a:hover {
+      text-decoration: underline;
+    }
+
+    .about-section {
+      margin-top: 3.5rem;
+    }
+
+    .about-section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .about-more {
+      font-size: 0.875rem;
+    }
+
+    /* Shell logos */
+    .logos {
+      display: grid;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .logos {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+    }
+
+    .logo-image {
+      display: block;
+      height: 4rem;
+      width: auto;
+      margin-bottom: 1.25rem;
+    }
+
+    .logo figcaption {
+      font-size: 0.9375rem;
+    }
+
+    .logo-links {
+      font-size: 0.8125rem;
+    }
+
+    /* Career */
+    .timeline {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .timeline li {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr;
+    }
+
+    .timeline-years {
+      color: var(--foreground);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline + .about-more {
+      margin-top: 1rem;
+    }
+
+    /* FAQ */
+    .faq h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 1.75rem;
+      margin-bottom: 0.375rem;
+    }
+
+    .faq h3:first-child {
+      margin-top: 0;
+    }
+
     .about-handles {
-      margin-top: 1.5rem;
+      margin-top: 1rem;
       font-size: 0.875rem;
       color: var(--muted-foreground);
     }
 
-    .about-handles a {
+    .about-section .about-handles a {
+      color: inherit;
       white-space: nowrap;
     }
 
-    .about-handles a:hover {
+    .about-section .about-handles a:hover {
       color: var(--foreground);
+      text-decoration: none;
     }
 
     /* Footer */
@@ -232,13 +395,102 @@
       <img class="about-photo" src="/assets/headshot.jpg" width="480" height="480" alt="Justin Dorfman smiling, wearing a black flat cap, dark-rimmed glasses, and a blue T-shirt">
       <h1 class="about-title">About Justin Dorfman</h1>
     </header>
-    <p class="about-text">I've worked in open source for 14 years. From 2012 to 2020 I co-founded and ran BootstrapCDN, which served 4.3 trillion requests and 108 PB of data. I co-founded SustainOSS, hosted 99 episodes of the Sustain podcast, and have served on the Open Source Collective board since 2018.</p>
-    <p class="about-handles">
-      <a href="https://github.com/jdorfman" target="_blank" rel="noopener noreferrer">GitHub @jdorfman</a> ·
-      <a href="https://x.com/jdorfman" target="_blank" rel="noopener noreferrer">X @jdorfman</a> ·
-      <a href="https://www.youtube.com/@jdorfman" target="_blank" rel="noopener noreferrer">YouTube @jdorfman</a> ·
-      <a href="https://www.linkedin.com/in/justindorfman/" target="_blank" rel="noopener noreferrer">LinkedIn justindorfman</a>
-    </p>
+
+    <div class="about-bio">
+      <p>I'm a Senior Developer Advocate at <a href="https://sourcegraph.com/" target="_blank" rel="noopener noreferrer">Sourcegraph</a>, based in Los Angeles. I script, film, and edit video demos and write guides that show engineering, platform, and security teams how to find and change code across all their repositories with code search, Deep Search, and Agentic Batch Changes.</p>
+      <p>I've worked in open source for 14 years. From 2012 to 2020 I co-founded and ran BootstrapCDN, which served 4.3 trillion requests and 108 PB of data. I co-founded SustainOSS, hosted 99 episodes of the Sustain podcast, and have served on the Open Source Collective board since 2018.</p>
+      <p>Before Sourcegraph I ran developer relations and open source programs at MaxCDN, Sticker Mule, StackShare, ConsenSys, and Reblaze. I also art-directed and raised the funding for the official GNU Bash and Zsh logos.</p>
+    </div>
+
+    <section class="about-section" aria-labelledby="logos-title">
+      <h2 id="logos-title" class="about-section-title">Shell logos</h2>
+      <div class="logos">
+        <figure class="logo">
+          <a href="https://github.com/odb/official-bash-logo" target="_blank" rel="noopener noreferrer"><img class="logo-image" src="/assets/logos/bash.svg" width="288" height="126" alt="The official GNU Bash logo"></a>
+          <figcaption>
+            <p>I art-directed the official GNU Bash logo, designed by ProspectOne and funded by MaxCDN. Chet Ramey put the finalists to a vote in December 2015, and 30,000 people picked the winner.</p>
+            <p class="logo-links">
+              <a href="https://lists.gnu.org/archive/html/bug-bash/2015-12/msg00116.html" target="_blank" rel="noopener noreferrer">bug-bash announcement</a> ·
+              <a href="https://opensource.com/article/16/12/bash-logo-community" target="_blank" rel="noopener noreferrer">The story</a> ·
+              <a href="https://github.com/odb/official-bash-logo" target="_blank" rel="noopener noreferrer">Logo files</a>
+            </p>
+          </figcaption>
+        </figure>
+        <figure class="logo">
+          <a href="https://github.com/Zsh-art/logo" target="_blank" rel="noopener noreferrer"><img class="logo-image" src="/assets/logos/zsh.svg" width="520" height="332" alt="The official Zsh logo"></a>
+          <figcaption>
+            <p>I art-directed the official Zsh logo, designed by Guist and funded by Reblaze. Peter Stephenson announced it to Zsh users in January 2022, and zsh.org adopted it that April.</p>
+            <p class="logo-links">
+              <a href="https://zsh.org/mla/users/2022/msg00018.html" target="_blank" rel="noopener noreferrer">zsh-users announcement</a> ·
+              <a href="https://zsh.sourceforge.io/News/" target="_blank" rel="noopener noreferrer">zsh.org news</a> ·
+              <a href="https://github.com/Zsh-art/logo" target="_blank" rel="noopener noreferrer">Logo files</a>
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="about-section" aria-labelledby="career-title">
+      <h2 id="career-title" class="about-section-title">Career</h2>
+      <ul class="timeline">
+        <li><span class="timeline-years">2022–now</span> Sourcegraph: Senior Developer Advocate, previously Open Source Program Manager</li>
+        <li><span class="timeline-years">2018–now</span> Open Source Collective: Board member</li>
+        <li><span class="timeline-years">2022–2024</span> Atlantic Council: Open Source Policy Network advisor</li>
+        <li><span class="timeline-years">2016–2024</span> SustainOSS: Co-founder and podcast producer</li>
+        <li><span class="timeline-years">2021–2022</span> Reblaze: Open Source Program Manager</li>
+        <li><span class="timeline-years">2019–2020</span> ConsenSys: Open Source Sustainability Lead</li>
+        <li><span class="timeline-years">2019</span> StackShare: Developer Evangelist</li>
+        <li><span class="timeline-years">2016–2018</span> Sticker Mule: Director of Developer Relations</li>
+        <li><span class="timeline-years">2011–2016</span> MaxCDN: Support Engineer to Director of Developer Relations</li>
+        <li><span class="timeline-years">2009–2011</span> Mahalo: Jr. Systems Engineer</li>
+      </ul>
+      <p class="about-more"><a href="/resume">Full resume</a></p>
+    </section>
+
+    <section class="about-section" aria-labelledby="podcasts-title">
+      <h2 id="podcasts-title" class="about-section-title">Podcasts</h2>
+      <p>I hosted 99 episodes of <a href="https://podcast.sustainoss.org/hosts/justin-dorfman" target="_blank" rel="noopener noreferrer">Sustain</a>, a podcast about funding and maintaining open source. At Reblaze I started Committing to Cloud Native, with guests including Kelsey Hightower, Brian J. Fox, and Dan Lorenc.</p>
+      <p class="about-more"><a href="/#podcasts">Listen to selected episodes</a></p>
+    </section>
+
+    <section class="about-section" aria-labelledby="talks-title">
+      <h2 id="talks-title" class="about-section-title">Talks</h2>
+      <p>I've given live demos at All Things Open and AI Dev Tools Night, spoken at DevRel Summit 2017 and js.la 2017, and run Sourcegraph meetups in San Francisco co-hosted with Google, Netlify, ElevenLabs, and PlanetScale.</p>
+    </section>
+
+    <section class="about-section" aria-labelledby="writing-title">
+      <h2 id="writing-title" class="about-section-title">Writing</h2>
+      <p>I write guides for the Sourcegraph blog on finding vulnerable code, migrating off RSA, and giving AI coding agents better context. From 2021 to 2025 I wrote all 62 issues of <a href="/tncc/">The Non-Code Contributor</a>, a newsletter about open source contributors you never heard of.</p>
+      <p class="about-more"><a href="/#articles">Read recent articles</a></p>
+    </section>
+
+    <section class="about-section" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="about-section-title">FAQ</h2>
+      <div class="faq">
+        <h3>Who is Justin Dorfman?</h3>
+        <p>Justin Dorfman is a Senior Developer Advocate at Sourcegraph based in Los Angeles, California. He makes video demos and writes guides on code search, AI coding agents, and Agentic Batch Changes. He co-founded BootstrapCDN and SustainOSS, hosted 99 episodes of the Sustain podcast, and has served on the Open Source Collective board since 2018.</p>
+        <h3>What does Justin Dorfman do at Sourcegraph?</h3>
+        <p>As a Senior Developer Advocate, Justin Dorfman scripts, films, and edits video demos of Sourcegraph code search, Deep Search, and Batch Changes. He writes guides that show engineering, platform, and security teams how to find and change code across all their repositories. He also manages the Sourcegraph website. He joined Sourcegraph in February 2022.</p>
+        <h3>What is Justin Dorfman known for?</h3>
+        <p>Justin Dorfman is best known for co-founding BootstrapCDN, which served 4.3 trillion requests and 108 PB of data for free from 2012 to 2020. He also co-founded SustainOSS, a community for funding and maintaining open source, and art-directed and raised the funding for the official GNU Bash and Zsh logos.</p>
+        <h3>Where is Justin Dorfman based?</h3>
+        <p>Justin Dorfman is based in Los Angeles, California, where he works as a Senior Developer Advocate at Sourcegraph. He has worked from the Los Angeles area for his whole career, including developer relations and open source roles at MaxCDN, Sticker Mule, StackShare, ConsenSys, and Reblaze.</p>
+        <h3>What podcasts has Justin Dorfman hosted?</h3>
+        <p>Justin Dorfman hosted 99 episodes of Sustain, a podcast about funding and maintaining open source, which he launched and produced as a co-founder of SustainOSS. At Reblaze he started and hosted Committing to Cloud Native, with guests including Kelsey Hightower, Brian J. Fox, the creator of Bash, and Dan Lorenc, CEO of Chainguard.</p>
+        <h3>How do I book Justin Dorfman to speak or appear on a podcast?</h3>
+        <p>To book Justin Dorfman for a talk, live demo, or podcast appearance, email justindorfman@gmail.com. He speaks about code search, AI coding agents, Agentic Batch Changes, developer relations, and open source sustainability, and has given talks and live demos at All Things Open, AI Dev Tools Night, DevRel Summit, and js.la.</p>
+      </div>
+    </section>
+
+    <section class="about-section" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="about-section-title">Contact</h2>
+      <p><a href="mailto:justindorfman@gmail.com">justindorfman@gmail.com</a></p>
+      <p class="about-handles">
+        <a href="https://github.com/jdorfman" target="_blank" rel="noopener noreferrer">GitHub @jdorfman</a> ·
+        <a href="https://x.com/jdorfman" target="_blank" rel="noopener noreferrer">X @jdorfman</a> ·
+        <a href="https://www.linkedin.com/in/justindorfman/" target="_blank" rel="noopener noreferrer">LinkedIn justindorfman</a>
+      </p>
+    </section>
   </main>
 
   <footer class="footer">
