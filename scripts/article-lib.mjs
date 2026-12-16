@@ -7,6 +7,7 @@ export const ROOT = path.resolve(__dirname, '..');
 export const ARTICLES_JSON = path.join(ROOT, 'data', 'articles.json');
 export const ARTICLES_DIR = path.join(ROOT, 'assets', 'articles');
 export const INDEX_HTML = path.join(ROOT, 'index.html');
+export const LLMS_TXT = path.join(ROOT, 'llms.txt');
 export const START_MARKER = '<!-- ARTICLES:START -->';
 export const END_MARKER = '<!-- ARTICLES:END -->';
 export const MORE_START_MARKER = '<!-- MORE_ARTICLES:START -->';
@@ -325,6 +326,20 @@ export function renderIndexHtml(html) {
   return html;
 }
 
+// Returns llms.txt with the featured articles list regenerated from articles.json
+export function renderLlmsTxt(text) {
+  const startIdx = text.indexOf(START_MARKER);
+  const endIdx = text.indexOf(END_MARKER);
+  if (startIdx === -1 || endIdx === -1) {
+    throw new Error(`Markers not found in llms.txt. Expected ${START_MARKER} and ${END_MARKER}`);
+  }
+  const list = partitionArticles(readArticles())
+    .featured.map((article) => `- [${article.title.replace(/[[\]]/g, '\\$&')}](${article.url})`)
+    .join('\n');
+  return text.slice(0, startIdx + START_MARKER.length) + `\n${list}\n` + text.slice(endIdx);
+}
+
 export function updateIndexHtml() {
   fs.writeFileSync(INDEX_HTML, renderIndexHtml(fs.readFileSync(INDEX_HTML, 'utf8')));
+  fs.writeFileSync(LLMS_TXT, renderLlmsTxt(fs.readFileSync(LLMS_TXT, 'utf8')));
 }

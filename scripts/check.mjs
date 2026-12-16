@@ -15,6 +15,21 @@ if (articles.renderIndexHtml(videos.renderIndexHtml(html)) !== html) {
   );
 }
 
+const llms = fs.readFileSync(videos.LLMS_TXT, 'utf8');
+if (articles.renderLlmsTxt(videos.renderLlmsTxt(llms)) !== llms) {
+  errors.push(
+    'llms.txt is out of sync with data/*.json. Run `node scripts/render-videos.mjs && node scripts/render-articles.mjs` and commit the result.'
+  );
+}
+
+// llms.txt repeats the /about/ FAQ word for word so answer engines quote the same text
+const aboutHtml = fs.readFileSync(path.join(articles.ROOT, 'about', 'index.html'), 'utf8');
+for (const [, question, answer] of aboutHtml.matchAll(/<h3>(.*?)<\/h3>\s*<p>(.*?)<\/p>/g)) {
+  if (!llms.includes(`### ${question}\n\n${answer}\n`)) {
+    errors.push(`llms.txt FAQ does not match /about/ for "${question}". Copy the question and answer from about/index.html.`);
+  }
+}
+
 for (const article of articles.readArticles()) {
   if (!fs.existsSync(path.join(articles.ROOT, article.image))) {
     errors.push(`Missing image for "${article.title}": ${article.image}`);
@@ -45,4 +60,4 @@ if (errors.length) {
   errors.forEach((error) => console.error(`✗ ${error}`));
   process.exit(1);
 }
-console.log('✓ index.html and /tncc in sync, all article and newsletter images present');
+console.log('✓ index.html, llms.txt, and /tncc in sync, all article and newsletter images present');

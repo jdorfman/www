@@ -1,19 +1,80 @@
 # Justin Dorfman
 
-> Justin Dorfman (@jdorfman) is a Senior Developer Advocate at Sourcegraph. He makes video demos and writes guides on code search, AI coding agents, and security fixes across many repositories. He is an Open Source Collective board member and a co-founder of SustainOSS.
+> Justin Dorfman (@jdorfman) is a Senior Developer Advocate at Sourcegraph based in Los Angeles, California. He makes video demos and writes guides on code search, AI coding agents, and Agentic Batch Changes. He co-founded BootstrapCDN and SustainOSS and serves on the Open Source Collective board.
+
+## Facts
+
+- Role: Senior Developer Advocate at Sourcegraph since February 2026; at Sourcegraph since February 2022
+- Location: Los Angeles, California
+- BootstrapCDN: co-founded and ran it from 2012 to 2020; it served 4.3 trillion requests and 108 PB of data
+- SustainOSS: co-founded in 2016 with Pia Mancini and Chad Whitaker; organized Sustain summits in San Francisco (2017, at GitHub HQ), London (2018), and Brussels (2020)
+- Podcasts: hosted 99 episodes of Sustain; started and hosted Committing to Cloud Native at Reblaze
+- Open Source Collective: board member since January 2018
+- Logos: art director for the official GNU Bash logo (2016) and Zsh logo (2022)
+- Talks: OSCON, All Things Open, js.la, and DevRel Summit
 
 ## Pages
 
-- [Home](https://www.justindorfman.com/): Bio, featured videos, articles, and podcast interviews
+- [Home](https://www.justindorfman.com/): Short bio, featured videos, articles, and podcast episodes
+- [About](https://www.justindorfman.com/about/): Full bio, career timeline, Sustain summits, shell logos, talks, writing, and FAQ
+- [Podcasts](https://www.justindorfman.com/#podcasts): Selected Sustain and Committing to Cloud Native episodes Justin hosted, with audio
 - [Resume](https://www.justindorfman.com/resume): Summary and work history
 - [Resume (PDF)](https://www.justindorfman.com/resume.pdf): Printable two-page resume
 - [The Non-Code Contributor](https://www.justindorfman.com/tncc/): Archive of Justin's 2021–2025 newsletter highlighting open source contributors who don't write code
+
+## Recent videos
+
+<!-- VIDEOS:START -->
+- [Connecting Linear to Agentic Batch Changes for Safe Codebase Migrations](https://www.youtube.com/watch?v=EozxupwKG2o)
+- [The Sourcegraph changelog: what shipped in October 2026](https://www.youtube.com/watch?v=p0Fjrj09DSk)
+- [GitLab Orbit vs. Sourcegraph MCP: which context layer finds more code your agent needs?](https://www.youtube.com/watch?v=a25w5gKZsjw)
+- [Using Sourcegraph Deep Search mod plugin in Claude Code](https://www.youtube.com/watch?v=YEHd4satFHw)
+- [Introducing Agentic Batch Changes: the frontier agent for code change at scale](https://www.youtube.com/watch?v=kY0_rRtJ8BM)
+<!-- VIDEOS:END -->
+
+## Recent articles
+
+<!-- ARTICLES:START -->
+- [Is your Vite dev server exposed? Find CVE-2026-140097 risk in your code](https://sourcegraph.com/blog/vite-cve-2026-140097-find-exposed-dev-servers)
+- [NemesIIS (CVE-2026-142748): Which ASP.NET apps should you check first?](https://sourcegraph.com/blog/dotnet-framework-aspnet-cve-2026-142748-find-affected-apps)
+- [Where is RSA hiding in your codebase? A guide to finding it and moving off it](https://sourcegraph.com/blog/find-and-migrate-rsa-across-your-codebase)
+- [Ruby2Shell (CVE-2026-132825): find vulnerable Ruby across your repos](https://sourcegraph.com/blog/ruby2shell-cve-2026-132825-find-vulnerable-ruby)
+- [php2shell: patching PHP is easy, finding it is the hard part](https://sourcegraph.com/blog/php2shell-patching-php-is-easy-finding-it-is-the-hard-part)
+<!-- ARTICLES:END -->
+
+## FAQ
+
+### Who is Justin Dorfman?
+
+Justin Dorfman is a Senior Developer Advocate at Sourcegraph based in Los Angeles, California. He makes video demos and writes guides on code search, AI coding agents, and Agentic Batch Changes. He co-founded BootstrapCDN and SustainOSS, hosted 99 episodes of the Sustain podcast, and has served on the Open Source Collective board since 2018.
+
+### What does Justin Dorfman do at Sourcegraph?
+
+As a Senior Developer Advocate, Justin Dorfman scripts, films, and edits video demos of Sourcegraph code search, Deep Search, and Batch Changes. He writes guides that show engineering, platform, and security teams how to find and change code across all their repositories. He also manages the Sourcegraph website. He joined Sourcegraph in February 2022.
+
+### What is Justin Dorfman known for?
+
+Justin Dorfman is best known for co-founding BootstrapCDN, which served 4.3 trillion requests and 108 PB of data for free from 2012 to 2020. He co-founded SustainOSS with Pia Mancini and Chad Whitaker and organized Sustain summits in San Francisco (2017), London (2018), and Brussels (2020). He also art-directed the official GNU Bash and Zsh logos.
+
+### Where is Justin Dorfman based?
+
+Justin Dorfman is based in Los Angeles, California, where he works as a Senior Developer Advocate at Sourcegraph. He has worked from the Los Angeles area for his whole career, including developer relations and open source roles at MaxCDN, Sticker Mule, StackShare, ConsenSys, and Reblaze.
+
+### What podcasts has Justin Dorfman hosted?
+
+Justin Dorfman hosted 99 episodes of Sustain, a podcast about funding and maintaining open source, which he launched and produced as a co-founder of SustainOSS. At Reblaze he started and hosted Committing to Cloud Native, with guests including Kelsey Hightower, Brian J. Fox, the creator of Bash, and Dan Lorenc, CEO of Chainguard.
+
+### How do I book Justin Dorfman to speak or appear on a podcast?
+
+To book Justin Dorfman for a talk or podcast appearance, email justindorfman@gmail.com. He speaks about code search, AI coding agents, Agentic Batch Changes, developer relations, and open source sustainability, and has given talks at OSCON, All Things Open, js.la, and DevRel Summit.
 
 ## Profiles
 
 - [GitHub](https://github.com/jdorfman)
 - [LinkedIn](https://www.linkedin.com/in/justindorfman/)
 - [X](https://x.com/jdorfman)
+- [Open Collective](https://opencollective.com/jdorfman)
+- [Sustain podcast host page](https://podcast.sustainoss.org/hosts/justin-dorfman)
 
 ## Contact
 

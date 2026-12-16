@@ -6,6 +6,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(__dirname, '..');
 export const VIDEOS_JSON = path.join(ROOT, 'data', 'videos.json');
 export const INDEX_HTML = path.join(ROOT, 'index.html');
+export const LLMS_TXT = path.join(ROOT, 'llms.txt');
 export const START_MARKER = '<!-- VIDEOS:START -->';
 export const END_MARKER = '<!-- VIDEOS:END -->';
 export const MORE_START_MARKER = '<!-- MORE_VIDEOS:START -->';
@@ -150,6 +151,21 @@ export function renderIndexHtml(html) {
   return html;
 }
 
+// Returns llms.txt with the featured videos list regenerated from videos.json
+export function renderLlmsTxt(text) {
+  const startIdx = text.indexOf(START_MARKER);
+  const endIdx = text.indexOf(END_MARKER);
+  if (startIdx === -1 || endIdx === -1) {
+    throw new Error(`Markers not found in llms.txt. Expected ${START_MARKER} and ${END_MARKER}`);
+  }
+  const list = readVideos()
+    .slice(0, 5)
+    .map((video) => `- [${video.title.replace(/[[\]]/g, '\\$&')}](https://www.youtube.com/watch?v=${video.id})`)
+    .join('\n');
+  return text.slice(0, startIdx + START_MARKER.length) + `\n${list}\n` + text.slice(endIdx);
+}
+
 export function updateIndexHtml() {
   fs.writeFileSync(INDEX_HTML, renderIndexHtml(fs.readFileSync(INDEX_HTML, 'utf8')));
+  fs.writeFileSync(LLMS_TXT, renderLlmsTxt(fs.readFileSync(LLMS_TXT, 'utf8')));
 }

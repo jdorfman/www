@@ -34,7 +34,7 @@ The Podcasts tab is hand-edited in `index.html`; there is no data file or script
 2. The script reads the post's `og:title`, `og:image` (or `twitter:image`), `og:site_name` (the category), and `article:published_time`. **With no share image, it stops and changes nothing.**
 3. It saves the image unchanged as `assets/articles/<slug>.png` or `.jpg`. Current images are 0.2–1.1 MB.
 4. It adds the article to the top of `data/articles.json`. A URL that is already listed is updated in place.
-5. It regenerates the cards between the `ARTICLES` markers in `index.html`: 5 featured, the rest under More. Push to publish.
+5. It regenerates the cards between the `ARTICLES` markers in `index.html`: 5 featured, the rest under More. It also rewrites the same 5 as links between the `ARTICLES` markers in `llms.txt`. Push to publish.
 
 ## Videos: adding one stores only its YouTube ID
 
@@ -42,7 +42,7 @@ The Podcasts tab is hand-edited in `index.html`; there is no data file or script
 2. The script pulls the 11-character ID from the URL. A video that is already listed stops here.
 3. It asks YouTube's oEmbed API for the title. If that fails, the title falls back to "Video"; fix it in `data/videos.json` and run `node scripts/render-videos.mjs`.
 4. It adds `{ id, title, category }` to the top of `data/videos.json`. No video file enters the repo.
-5. It regenerates the YouTube embeds between the `VIDEOS` markers in `index.html`. Visitors stream from YouTube.
+5. It regenerates the YouTube embeds between the `VIDEOS` markers in `index.html`, and the 5 newest as links between the `VIDEOS` markers in `llms.txt`. Visitors stream from YouTube.
 
 ## Newsletter archive: old links redirect to /tncc pages built from the saved posts
 

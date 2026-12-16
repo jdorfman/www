@@ -39,7 +39,7 @@ Always use `npx live-server` to serve the site locally (`/start-local-server` sk
 - **Source of truth:** `data/videos.json` (newest-first array of `{ id, title, category }`)
 - **Add a video:** `node scripts/add-video.mjs "<youtube-url>" ["Title"] ["Category"]` — or user command `/add-video <URL>`
 - **Re-render only:** `node scripts/render-videos.mjs` after editing `videos.json`
-- **Do not** edit the generated blocks between `<!-- VIDEOS:START -->` / `<!-- VIDEOS:END -->` or `<!-- MORE_VIDEOS:START -->` / `<!-- MORE_VIDEOS:END -->` in `index.html` by hand
+- **Do not** edit the generated blocks between `<!-- VIDEOS:START -->` / `<!-- VIDEOS:END -->` or `<!-- MORE_VIDEOS:START -->` / `<!-- MORE_VIDEOS:END -->` in `index.html`, or between the `VIDEOS` markers in `llms.txt`, by hand
 - Shorts carousel remains hand-edited in `index.html`
 
 ## Portfolio articles
@@ -49,10 +49,14 @@ Always use `npx live-server` to serve the site locally (`/start-local-server` sk
 - **Re-render only:** `node scripts/render-articles.mjs` after editing `articles.json`
 - **OG images** saved to `assets/articles/`; script requires `og:image` (no placeholder)
 - **Duplicate URL** updates metadata/image in place without changing list position
-- **Do not** edit the generated blocks between `<!-- ARTICLES:START -->` / `<!-- ARTICLES:END -->` or `<!-- MORE_ARTICLES:START -->` / `<!-- MORE_ARTICLES:END -->` in `index.html` by hand
+- **Do not** edit the generated blocks between `<!-- ARTICLES:START -->` / `<!-- ARTICLES:END -->` or `<!-- MORE_ARTICLES:START -->` / `<!-- MORE_ARTICLES:END -->` in `index.html`, or between the `ARTICLES` markers in `llms.txt`, by hand
 
 ## Newsletter archive (/tncc)
 
 - **Source of truth:** `data/tncc.json` (newest-first `{ slug, title, publishedAt, description?, image? }`) and `data/tncc/<slug>.html` (original Ghost post bodies; images in `assets/tncc/`)
 - **Re-render:** `node scripts/render-tncc.mjs` writes `tncc/index.html`, `tncc/<slug>/index.html`, `data/tncc-redirects.csv` (Cloudflare Bulk Redirects list for tncc-newsletter.com), and the site-wide `sitemap.xml` (add new top-level pages to `renderSitemap` in `scripts/tncc-lib.mjs`)
 - **Do not** edit files under `tncc/` by hand; change `scripts/tncc-lib.mjs` or `assets/tncc.css` and re-render
+
+## llms.txt
+
+- The FAQ in `llms.txt` must match the FAQ on `about/index.html` word for word; `scripts/check.mjs` fails otherwise. Edit both together.
