@@ -95,6 +95,9 @@ function footer() {
   </footer>`;
 }
 
+// Points at the Person defined in the homepage JSON-LD
+const AUTHOR = { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Justin Dorfman', url: `${SITE}/` };
+
 function page({ title, description, url, image, type, main, jsonLd, script = '' }) {
   const imageUrl = SITE + (image || '/assets/og-image.jpg');
   // "<\/" keeps a title containing "</script>" from closing the JSON-LD block early
@@ -152,6 +155,15 @@ function renderIndex(issues) {
     description: `${NAME}: ${INTRO} Archive of all ${issues.length} issues, 2021–2025.`,
     url: '/tncc/',
     type: 'website',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Blog',
+      '@id': `${SITE}/tncc/#blog`,
+      name: NAME,
+      description: INTRO,
+      url: `${SITE}/tncc/`,
+      author: AUTHOR,
+    },
     main: `    <h1 class="tncc-logo"><img src="/assets/tncc/2023/10/Group.png" width="1840" height="569" alt="${NAME}"></h1>
     <p class="tncc-intro">${INTRO}</p>
     <p class="tncc-intro">I wrote ${issues.length} issues between ${formatDate(issues.at(-1).publishedAt)} and ${formatDate(issues[0].publishedAt)}. They're archived here.</p>
@@ -183,8 +195,8 @@ function renderIssue(issue, newer, older) {
       datePublished: issue.publishedAt,
       url: `${SITE}/tncc/${issue.slug}/`,
       image: SITE + (issue.image || '/assets/og-image.jpg'),
-      author: { '@type': 'Person', name: 'Justin Dorfman', url: `${SITE}/` },
-      isPartOf: { '@type': 'Blog', name: NAME, url: `${SITE}/tncc/` },
+      author: AUTHOR,
+      isPartOf: { '@type': 'Blog', '@id': `${SITE}/tncc/#blog`, name: NAME, url: `${SITE}/tncc/` },
     },
     main: `    <a class="tncc-back" href="/tncc/">← ${NAME}</a>
     <article>
