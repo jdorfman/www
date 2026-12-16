@@ -1,5 +1,13 @@
 [
   {
+    "slug": "vite-cve-2026-140097-find-exposed-dev-servers",
+    "url": "https://sourcegraph.com/blog/vite-cve-2026-140097-find-exposed-dev-servers",
+    "title": "Is your Vite dev server exposed? Find CVE-2026-140097 risk in your code",
+    "category": "Sourcegraph",
+    "image": "assets/articles/vite-cve-2026-140097-find-exposed-dev-servers.png",
+    "publishedAt": "2026-12-13"
+  },
+  {
     "slug": "dotnet-framework-aspnet-cve-2026-142748-find-affected-apps",
     "url": "https://sourcegraph.com/blog/dotnet-framework-aspnet-cve-2026-142748-find-affected-apps",
     "title": "NemesIIS (CVE-2026-142748): Which ASP.NET apps should you check first?",
