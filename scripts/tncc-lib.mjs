@@ -234,6 +234,7 @@ function renderSitemap(issues) {
     `  <url><loc>${SITE}${url}</loc>${lastmod ? `<lastmod>${lastmod.slice(0, 10)}</lastmod>` : ''}</url>`;
   const urls = [
     entry('/'),
+    entry('/about/'),
     entry('/resume'),
     entry('/tncc/', issues[0].publishedAt),
     ...issues.map((issue) => entry(`/tncc/${issue.slug}/`, issue.publishedAt)),

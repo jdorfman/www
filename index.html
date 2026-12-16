@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Justin Dorfman | Senior Developer Advocate</title>
-  <meta name="description" content="Justin Dorfman, Senior Developer Advocate at Sourcegraph. Video demos and guides on code search, AI coding agents, and security fixes.">
+  <meta name="description" content="Justin Dorfman is a Senior Developer Advocate at Sourcegraph in Los Angeles. Video demos and guides on code search, AI coding agents, and Agentic Batch Changes.">
   <meta name="keywords" content="Justin Dorfman, Developer Advocate, Developer Relations, DevRel, Developer Videos, Sourcegraph, Open Source">
   <link rel="canonical" href="https://www.justindorfman.com/">
   <meta property="og:title" content="Justin Dorfman | Senior Developer Advocate">
-  <meta property="og:description" content="Video demos and guides on code search, AI coding agents, and security fixes.">
+  <meta property="og:description" content="Video demos and guides on code search, AI coding agents, and Agentic Batch Changes.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.justindorfman.com/">
   <meta property="og:image" content="https://www.justindorfman.com/assets/og-image.jpg">
@@ -25,28 +25,73 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "url": "https://www.justindorfman.com/",
-    "mainEntity": {
-      "@type": "Person",
-      "name": "Justin Dorfman",
-      "alternateName": "jdorfman",
-      "url": "https://www.justindorfman.com/",
-      "image": "https://www.justindorfman.com/assets/headshot.jpg",
-      "description": "Senior Developer Advocate at Sourcegraph who makes video demos and writes guides on code search, AI coding agents, and security fixes across many repositories. Open Source Collective board member and SustainOSS co-founder.",
-      "jobTitle": "Senior Developer Advocate",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Sourcegraph",
-        "url": "https://sourcegraph.com/"
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": "https://www.justindorfman.com/#profilepage",
+        "url": "https://www.justindorfman.com/",
+        "name": "Justin Dorfman | Senior Developer Advocate",
+        "mainEntity": { "@id": "https://www.justindorfman.com/#person" }
       },
-      "knowsAbout": ["Developer relations", "Code search", "AI coding agents", "Open source sustainability"],
-      "sameAs": [
-        "https://x.com/jdorfman",
-        "https://github.com/jdorfman",
-        "https://www.linkedin.com/in/justindorfman/"
-      ]
-    }
+      {
+        "@type": "Person",
+        "@id": "https://www.justindorfman.com/#person",
+        "name": "Justin Dorfman",
+        "alternateName": "jdorfman",
+        "url": "https://www.justindorfman.com/",
+        "image": "https://www.justindorfman.com/assets/headshot.jpg",
+        "description": "Justin Dorfman is a Senior Developer Advocate at Sourcegraph based in Los Angeles, California. He makes video demos and writes guides on code search, AI coding agents, and Agentic Batch Changes. He co-founded BootstrapCDN and SustainOSS and serves on the Open Source Collective board.",
+        "disambiguatingDescription": "Senior Developer Advocate at Sourcegraph and co-founder of BootstrapCDN and SustainOSS, based in Los Angeles.",
+        "jobTitle": "Senior Developer Advocate",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Sourcegraph",
+          "url": "https://sourcegraph.com/"
+        },
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Los Angeles, California",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Los Angeles",
+            "addressRegion": "CA",
+            "addressCountry": "US"
+          }
+        },
+        "memberOf": {
+          "@type": "OrganizationRole",
+          "roleName": "Board member",
+          "startDate": "2018",
+          "memberOf": {
+            "@type": "Organization",
+            "name": "Open Source Collective",
+            "url": "https://oscollective.org/"
+          }
+        },
+        "knowsAbout": ["Agentic Batch Changes", "Code search", "AI coding agents", "Developer relations", "Open source sustainability", "BootstrapCDN"],
+        "sameAs": [
+          "https://github.com/jdorfman",
+          "https://www.linkedin.com/in/justindorfman/",
+          "https://x.com/jdorfman",
+          "https://www.youtube.com/@jdorfman",
+          "https://opencollective.com/jdorfman",
+          "https://podcast.sustainoss.org/hosts/justin-dorfman"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://www.justindorfman.com/#bootstrapcdn",
+        "name": "BootstrapCDN",
+        "founder": { "@id": "https://www.justindorfman.com/#person" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://www.justindorfman.com/#sustainoss",
+        "name": "SustainOSS",
+        "url": "https://sustainoss.org/",
+        "founder": { "@id": "https://www.justindorfman.com/#person" }
+      }
+    ]
   }
   </script>
   <style>
@@ -186,6 +231,22 @@
       text-wrap: balance;
     }
 
+    .hero-photo {
+      display: block;
+      width: 8rem;
+      height: 8rem;
+      margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+
+    .hero-tagline {
+      margin-top: 0.75rem;
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+      font-weight: 500;
+    }
+
     .hero-subtitle {
       margin-top: 1.5rem;
       font-size: clamp(1rem, 2vw, 1.25rem);
@@ -256,51 +317,6 @@
     .btn-icon {
       width: 1rem;
       height: 1rem;
-    }
-
-    /* About Section */
-    .about {
-      padding: 3rem 0 1rem;
-    }
-
-    .about-inner {
-      max-width: 48rem;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.5rem;
-      text-align: center;
-    }
-
-    @media (min-width: 640px) {
-      .about-inner {
-        flex-direction: row;
-        align-items: center;
-        gap: 2rem;
-        text-align: left;
-      }
-    }
-
-    .about-photo {
-      width: 8rem;
-      height: 8rem;
-      flex-shrink: 0;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      object-fit: cover;
-    }
-
-    .about-title {
-      font-size: 1.25rem;
-      font-weight: 600;
-    }
-
-    .about-text {
-      margin-top: 0.5rem;
-      color: var(--muted-foreground);
-      text-wrap: pretty;
     }
 
     /* Work Section */
@@ -728,6 +744,7 @@
         <span class="nav-logo-bracket">{ </span><span class="nav-logo-key">"name"</span><span class="nav-logo-bracket">: </span><span class="nav-logo-value">"Justin Dorfman"</span><span class="nav-logo-bracket"> }</span>
       </a>
       <div class="nav-links">
+        <a href="/about/" class="nav-link">About</a>
         <a href="https://x.com/jdorfman" target="_blank" rel="noopener noreferrer" class="nav-link">X</a>
         <a href="https://github.com/jdorfman" target="_blank" rel="noopener noreferrer" class="nav-link">GitHub</a>
         <a href="mailto:justindorfman@gmail.com" class="nav-link">Contact</a>
@@ -739,8 +756,10 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="hero-inner">
-        <h1 class="hero-title">I show how dev tools work.</h1>
-        <p class="hero-subtitle">Technical <a class="hero-subtitle-link" href="#videos" data-medium="videos">video demos</a> and <a class="hero-subtitle-link" href="#articles" data-medium="articles">writing</a>.</p>
+        <img class="hero-photo" src="/assets/headshot.jpg" width="480" height="480" alt="Justin Dorfman smiling, wearing a black flat cap, dark-rimmed glasses, and a blue T-shirt">
+        <h1 class="hero-title">Justin Dorfman</h1>
+        <p class="hero-tagline">I show how dev tools work.</p>
+        <p class="hero-subtitle">Justin Dorfman is a Senior Developer Advocate at Sourcegraph based in Los Angeles, California. He makes <a class="hero-subtitle-link" href="#videos" data-medium="videos">video demos</a> and <a class="hero-subtitle-link" href="#articles" data-medium="articles">writes guides</a> on code search, AI coding agents, and Agentic Batch Changes. He co-founded BootstrapCDN and SustainOSS and serves on the Open Source Collective board.</p>
         <div class="hero-buttons">
           <a href="/resume.html" class="btn btn-outline">
             <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -752,17 +771,13 @@
             </svg>
             View Resume
           </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about" aria-labelledby="about-title">
-      <div class="about-inner">
-        <img class="about-photo" src="/assets/headshot.jpg" width="480" height="480" alt="Justin Dorfman smiling, wearing a black flat cap, dark-rimmed glasses, and a blue T-shirt">
-        <div>
-          <h2 id="about-title" class="about-title">About</h2>
-          <p class="about-text">I'm Justin Dorfman, a Senior Developer Advocate at Sourcegraph. I make video demos and write guides on code search, AI coding agents, and security fixes across many repositories. I'm also an Open Source Collective board member and SustainOSS co-founder.</p>
+          <a href="/about/" class="btn btn-outline">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>
+            </svg>
+            About Justin
+          </a>
         </div>
       </div>
     </section>
@@ -1471,6 +1486,7 @@
           </svg>
         </a>
       </div>
+      <a href="/about/" class="footer-link">About Justin Dorfman</a>
       <a href="/tncc/" class="footer-link">The Non-Code Contributor newsletter archive</a>
       <p class="copyright">© <span class="copyright-year">2026</span> Justin Dorfman. All rights reserved.</p>
       <script>document.querySelector('.copyright-year').textContent = new Date().getFullYear();</script>
