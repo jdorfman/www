@@ -66,7 +66,7 @@
             "name": "What is Justin Dorfman known for?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Justin Dorfman is best known for co-founding BootstrapCDN, which served 4.3 trillion requests and 108 PB of data for free from 2012 to 2020. He also co-founded SustainOSS, a community for funding and maintaining open source, and art-directed and raised the funding for the official GNU Bash and Zsh logos."
+              "text": "Justin Dorfman is best known for co-founding BootstrapCDN, which served 4.3 trillion requests and 108 PB of data for free from 2012 to 2020. He co-founded SustainOSS with Pia Mancini and Chad Whitaker and organized Sustain summits in San Francisco (2017), London (2018), and Brussels (2020). He also art-directed the official GNU Bash and Zsh logos."
             }
           },
           {
@@ -90,7 +90,7 @@
             "name": "How do I book Justin Dorfman to speak or appear on a podcast?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "To book Justin Dorfman for a talk, live demo, or podcast appearance, email justindorfman@gmail.com. He speaks about code search, AI coding agents, Agentic Batch Changes, developer relations, and open source sustainability, and has given talks and live demos at All Things Open, AI Dev Tools Night, DevRel Summit, and js.la."
+              "text": "To book Justin Dorfman for a talk or podcast appearance, email justindorfman@gmail.com. He speaks about code search, AI coding agents, Agentic Batch Changes, developer relations, and open source sustainability, and has given talks at OSCON, All Things Open, js.la, and DevRel Summit."
             }
           }
         ]
@@ -267,6 +267,38 @@
       font-size: 0.875rem;
     }
 
+    /* Sustain summits */
+    .summits {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .summits {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .summit-wide {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .summit-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .summit figcaption {
+      margin-top: 0.5rem;
+      font-size: 0.8125rem;
+      color: var(--muted-foreground);
+    }
+
     /* Shell logos */
     .logos {
       display: grid;
@@ -398,9 +430,27 @@
 
     <div class="about-bio">
       <p>I'm a Senior Developer Advocate at <a href="https://sourcegraph.com/" target="_blank" rel="noopener noreferrer">Sourcegraph</a>, based in Los Angeles. I script, film, and edit video demos and write guides that show engineering, platform, and security teams how to find and change code across all their repositories with code search, Deep Search, and Agentic Batch Changes.</p>
-      <p>I've worked in open source for 14 years. From 2012 to 2020 I co-founded and ran BootstrapCDN, which served 4.3 trillion requests and 108 PB of data. I co-founded SustainOSS, hosted 99 episodes of the Sustain podcast, and have served on the Open Source Collective board since 2018.</p>
+      <p>I've worked in open source for 14 years. From 2012 to 2020 I co-founded and ran BootstrapCDN, which served 4.3 trillion requests and 108 PB of data. In 2016 I co-founded SustainOSS with Pia Mancini and Chad Whitaker. We ran the first Sustain summit in June 2017 at GitHub HQ in San Francisco, then London in 2018 and Brussels in 2020. I also hosted 99 episodes of the Sustain podcast and have served on the Open Source Collective board since 2018.</p>
       <p>Before Sourcegraph I ran developer relations and open source programs at MaxCDN, Sticker Mule, StackShare, ConsenSys, and Reblaze. I also art-directed and raised the funding for the official GNU Bash and Zsh logos.</p>
     </div>
+
+    <section class="about-section" aria-labelledby="summits-title">
+      <h2 id="summits-title" class="about-section-title">Sustain summits</h2>
+      <div class="summits">
+        <figure class="summit summit-wide">
+          <img class="summit-photo" src="/assets/sustain/sustain-summit-san-francisco-2017.jpg" width="1024" height="683" loading="lazy" alt="Sustain Summit attendees cheering with their arms raised in front of a brick wall and a GitHub logo screen at GitHub HQ in San Francisco">
+          <figcaption>San Francisco, 2017, at GitHub HQ</figcaption>
+        </figure>
+        <figure class="summit">
+          <img class="summit-photo" src="/assets/sustain/sustain-summit-london-2018.jpg" width="1024" height="576" loading="lazy" alt="About a hundred Sustain Summit attendees cheering with their arms raised in a conference room with blue ceiling lights in London">
+          <figcaption>London, 2018</figcaption>
+        </figure>
+        <figure class="summit">
+          <img class="summit-photo" src="/assets/sustain/sustain-summit-brussels-2020.jpg" width="1024" height="576" loading="lazy" alt="About a hundred Sustain Summit attendees with their arms raised in a group photo under a red arched ceiling in Brussels">
+          <figcaption>Brussels, 2020</figcaption>
+        </figure>
+      </div>
+    </section>
 
     <section class="about-section" aria-labelledby="logos-title">
       <h2 id="logos-title" class="about-section-title">Shell logos</h2>
@@ -449,13 +499,13 @@
 
     <section class="about-section" aria-labelledby="podcasts-title">
       <h2 id="podcasts-title" class="about-section-title">Podcasts</h2>
-      <p>I hosted 99 episodes of <a href="https://podcast.sustainoss.org/hosts/justin-dorfman" target="_blank" rel="noopener noreferrer">Sustain</a>, a podcast about funding and maintaining open source. At Reblaze I started Committing to Cloud Native, with guests including Kelsey Hightower, Brian J. Fox, and Dan Lorenc.</p>
+      <p>I hosted 99 episodes of <a href="https://podcast.sustainoss.org/hosts/justin-dorfman" target="_blank" rel="noopener noreferrer">Sustain</a>, a podcast about funding and maintaining open source. At Reblaze I started Committing to Cloud Native, with guests including Kelsey Hightower, Brian J. Fox, and Dan Lorenc. In 2017 I was a guest on a <a href="https://changelog.com/podcast/bonus-sustainoss" target="_blank" rel="noopener noreferrer">bonus episode of The Changelog</a> to preview the first Sustain summit.</p>
       <p class="about-more"><a href="/#podcasts">Listen to selected episodes</a></p>
     </section>
 
     <section class="about-section" aria-labelledby="talks-title">
       <h2 id="talks-title" class="about-section-title">Talks</h2>
-      <p>I've given live demos at All Things Open and AI Dev Tools Night, spoken at DevRel Summit 2017 and js.la 2017, and run Sourcegraph meetups in San Francisco co-hosted with Google, Netlify, ElevenLabs, and PlanetScale.</p>
+      <p>I've given talks at <a href="https://www.youtube.com/watch?v=6jiIeTwDKhs" target="_blank" rel="noopener noreferrer">OSCON</a>, All Things Open, <a href="https://www.youtube.com/watch?v=ldk3-dEafVY" target="_blank" rel="noopener noreferrer">js.la</a>, and DevRel Summit, and I've run Sourcegraph meetups in San Francisco co-hosted with Google, Netlify, ElevenLabs, and PlanetScale.</p>
     </section>
 
     <section class="about-section" aria-labelledby="writing-title">
@@ -472,13 +522,13 @@
         <h3>What does Justin Dorfman do at Sourcegraph?</h3>
         <p>As a Senior Developer Advocate, Justin Dorfman scripts, films, and edits video demos of Sourcegraph code search, Deep Search, and Batch Changes. He writes guides that show engineering, platform, and security teams how to find and change code across all their repositories. He also manages the Sourcegraph website. He joined Sourcegraph in February 2022.</p>
         <h3>What is Justin Dorfman known for?</h3>
-        <p>Justin Dorfman is best known for co-founding BootstrapCDN, which served 4.3 trillion requests and 108 PB of data for free from 2012 to 2020. He also co-founded SustainOSS, a community for funding and maintaining open source, and art-directed and raised the funding for the official GNU Bash and Zsh logos.</p>
+        <p>Justin Dorfman is best known for co-founding BootstrapCDN, which served 4.3 trillion requests and 108 PB of data for free from 2012 to 2020. He co-founded SustainOSS with Pia Mancini and Chad Whitaker and organized Sustain summits in San Francisco (2017), London (2018), and Brussels (2020). He also art-directed the official GNU Bash and Zsh logos.</p>
         <h3>Where is Justin Dorfman based?</h3>
         <p>Justin Dorfman is based in Los Angeles, California, where he works as a Senior Developer Advocate at Sourcegraph. He has worked from the Los Angeles area for his whole career, including developer relations and open source roles at MaxCDN, Sticker Mule, StackShare, ConsenSys, and Reblaze.</p>
         <h3>What podcasts has Justin Dorfman hosted?</h3>
         <p>Justin Dorfman hosted 99 episodes of Sustain, a podcast about funding and maintaining open source, which he launched and produced as a co-founder of SustainOSS. At Reblaze he started and hosted Committing to Cloud Native, with guests including Kelsey Hightower, Brian J. Fox, the creator of Bash, and Dan Lorenc, CEO of Chainguard.</p>
         <h3>How do I book Justin Dorfman to speak or appear on a podcast?</h3>
-        <p>To book Justin Dorfman for a talk, live demo, or podcast appearance, email justindorfman@gmail.com. He speaks about code search, AI coding agents, Agentic Batch Changes, developer relations, and open source sustainability, and has given talks and live demos at All Things Open, AI Dev Tools Night, DevRel Summit, and js.la.</p>
+        <p>To book Justin Dorfman for a talk or podcast appearance, email justindorfman@gmail.com. He speaks about code search, AI coding agents, Agentic Batch Changes, developer relations, and open source sustainability, and has given talks at OSCON, All Things Open, js.la, and DevRel Summit.</p>
       </div>
     </section>
 
