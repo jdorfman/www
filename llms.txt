@@ -35,11 +35,11 @@
 ## Recent articles
 
 <!-- ARTICLES:START -->
+- [Does your app run Node.js 26? Find CVE-2026-143945 across your repos](https://sourcegraph.com/blog/nodejs-cve-2026-143945-find-node-26-apps)
+- [CISA says this 2025 Next.js bypass is being exploited. Find CVE-2025-29927 in your code](https://sourcegraph.com/blog/nextjs-cve-2025-29927-find-middleware-bypass)
+- [Can shell-escaped PHP input run commands? Find CVE-2026-128988 in your code](https://sourcegraph.com/blog/escape2shell-cve-2026-128988-find-php-shell-escaping)
 - [Is your Vite dev server exposed? Find CVE-2026-140097 risk in your code](https://sourcegraph.com/blog/vite-cve-2026-140097-find-exposed-dev-servers)
 - [NemesIIS (CVE-2026-142748): Which ASP.NET apps should you check first?](https://sourcegraph.com/blog/dotnet-framework-aspnet-cve-2026-142748-find-affected-apps)
-- [Where is RSA hiding in your codebase? A guide to finding it and moving off it](https://sourcegraph.com/blog/find-and-migrate-rsa-across-your-codebase)
-- [Ruby2Shell (CVE-2026-132825): find vulnerable Ruby across your repos](https://sourcegraph.com/blog/ruby2shell-cve-2026-132825-find-vulnerable-ruby)
-- [php2shell: patching PHP is easy, finding it is the hard part](https://sourcegraph.com/blog/php2shell-patching-php-is-easy-finding-it-is-the-hard-part)
 <!-- ARTICLES:END -->
 
 ## FAQ

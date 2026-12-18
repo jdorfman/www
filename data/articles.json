@@ -1,5 +1,29 @@
 [
   {
+    "slug": "nodejs-cve-2026-143945-find-node-26-apps",
+    "url": "https://sourcegraph.com/blog/nodejs-cve-2026-143945-find-node-26-apps",
+    "title": "Does your app run Node.js 26? Find CVE-2026-143945 across your repos",
+    "category": "Sourcegraph",
+    "image": "assets/articles/nodejs-cve-2026-143945-find-node-26-apps.png",
+    "publishedAt": "2026-12-17"
+  },
+  {
+    "slug": "nextjs-cve-2025-29927-find-middleware-bypass",
+    "url": "https://sourcegraph.com/blog/nextjs-cve-2025-29927-find-middleware-bypass",
+    "title": "CISA says this 2025 Next.js bypass is being exploited. Find CVE-2025-29927 in your code",
+    "category": "Sourcegraph",
+    "image": "assets/articles/nextjs-cve-2025-29927-find-middleware-bypass.png",
+    "publishedAt": "2026-12-17"
+  },
+  {
+    "slug": "escape2shell-cve-2026-128988-find-php-shell-escaping",
+    "url": "https://sourcegraph.com/blog/escape2shell-cve-2026-128988-find-php-shell-escaping",
+    "title": "Can shell-escaped PHP input run commands? Find CVE-2026-128988 in your code",
+    "category": "Sourcegraph",
+    "image": "assets/articles/escape2shell-cve-2026-128988-find-php-shell-escaping.png",
+    "publishedAt": "2026-12-17"
+  },
+  {
     "slug": "vite-cve-2026-140097-find-exposed-dev-servers",
     "url": "https://sourcegraph.com/blog/vite-cve-2026-140097-find-exposed-dev-servers",
     "title": "Is your Vite dev server exposed? Find CVE-2026-140097 risk in your code",
