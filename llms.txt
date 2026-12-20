@@ -12,6 +12,7 @@
 - Open Source Collective: board member since January 2018
 - Logos: art director for the official GNU Bash logo (2016) and Zsh logo (2022)
 - Talks: OSCON, All Things Open, js.la, and DevRel Summit
+- Patch Now: side project at https://patch-now.justindorfman.com/ that ranks critical CVEs from the last 12 months that have a fix by real-world exploitation (CISA KEV, EPSS, CVSS), with Agentic Batch Changes prompts to roll out the upgrade
 
 ## Pages
 

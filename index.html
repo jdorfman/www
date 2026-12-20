@@ -318,6 +318,58 @@
       height: 1rem;
     }
 
+    /* Project Spotlight: one wide card for a featured side project */
+    .spotlight {
+      padding: 2rem 0 0;
+    }
+
+    .spotlight-link {
+      display: grid;
+      grid-template-columns: 1fr;
+      color: inherit;
+    }
+
+    @media (min-width: 768px) {
+      .spotlight-link {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+      }
+    }
+
+    .spotlight-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .spotlight-info {
+      padding: 1.25rem 1.5rem;
+    }
+
+    .spotlight-title {
+      margin-top: 0.25rem;
+      font-size: 1.25rem;
+      font-weight: 500;
+    }
+
+    .spotlight-desc {
+      margin-top: 0.5rem;
+      font-size: 0.9375rem;
+      color: var(--muted-foreground);
+      text-wrap: pretty;
+    }
+
+    .spotlight-url {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-size: 0.875rem;
+      color: var(--accent);
+    }
+
+    .spotlight-link:hover .spotlight-url {
+      text-decoration: underline;
+    }
+
     /* Work Section */
     .work {
       padding: 1.5rem 0 3rem;
@@ -778,6 +830,25 @@
             About Justin
           </a>
         </div>
+      </div>
+    </section>
+
+    <!-- Project Spotlight -->
+    <section class="spotlight" aria-labelledby="spotlight-title">
+      <div class="work-inner">
+        <article class="video-card">
+          <a href="https://patch-now.justindorfman.com/" target="_blank" rel="noopener noreferrer" class="spotlight-link">
+            <div class="spotlight-image">
+              <img src="/assets/projects/patch-now.png" alt="Patch Now: what to patch first. Critical CVEs ranked by exploitation." width="1200" height="630">
+            </div>
+            <div class="spotlight-info">
+              <span class="video-category">New side project</span>
+              <h2 id="spotlight-title" class="spotlight-title">Patch Now: what to patch first</h2>
+              <p class="spotlight-desc">Critical CVEs from the last 12 months that have a fix, ranked by real-world exploitation, with Agentic Batch Changes prompts to roll out the upgrade.</p>
+              <span class="spotlight-url">patch-now.justindorfman.com ↗</span>
+            </div>
+          </a>
+        </article>
       </div>
     </section>
 
