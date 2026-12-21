@@ -87,9 +87,16 @@ a {
   gap: 2rem;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .nav-links {
     display: flex;
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nav-links {
+    gap: 2rem;
   }
 }
 

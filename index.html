@@ -191,9 +191,16 @@
       gap: 2rem;
     }
 
-    @media (min-width: 640px) {
+    @media (min-width: 768px) {
       .nav-links {
         display: flex;
+        gap: 1.25rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .nav-links {
+        gap: 2rem;
       }
     }
 
@@ -795,10 +802,13 @@
         <span class="nav-logo-bracket">{ </span><span class="nav-logo-key">"name"</span><span class="nav-logo-bracket">: </span><span class="nav-logo-value">"Justin Dorfman"</span><span class="nav-logo-bracket"> }</span>
       </a>
       <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
         <a href="/about/" class="nav-link">About</a>
+        <a href="/resume" class="nav-link">Resume</a>
+        <a href="mailto:justindorfman+www@gmail.com" class="nav-link">Contact</a>
         <a href="https://x.com/jdorfman" target="_blank" rel="noopener noreferrer" class="nav-link">X</a>
         <a href="https://github.com/jdorfman" target="_blank" rel="noopener noreferrer" class="nav-link">GitHub</a>
-        <a href="mailto:justindorfman@gmail.com" class="nav-link">Contact</a>
+        <a href="https://www.linkedin.com/in/justindorfman/" target="_blank" rel="noopener noreferrer" class="nav-link">LinkedIn</a>
       </div>
     </nav>
   </header>
