@@ -6,12 +6,19 @@
     "0xkernveil/BloodDB",
     "andcross-studio/blood-note",
     "arazorda/mbl-csvkit",
+    "arjaythedev/twelve-dollar-server-challenge",
     "davidpdrsn/blood-launcher",
     "dsebban/bloodcharts",
+    "evmts/guillotine",
     "FarhanH141/vice-86",
+    "lusor-ai/lusor",
     "mafshin/bob-blood",
     "magimetal/magi-tokenizer",
+    "mvanhorn/agent-tincan",
+    "mweinbach/agent-coworker",
+    "nexxeln/torrential",
     "oorestisime/slaughterhouse",
+    "OpenAgentsInc/openagents",
     "orhun/batatui",
     "rahulchhabria/sentry-blood",
     "raythurman2386/blood-landnav",
@@ -23,9 +30,9 @@
     "vincentkoc/blood-anything"
   ],
   "counts": {
-    "donors": 18,
-    "files": 1073,
-    "lines": 317320,
+    "donors": 25,
+    "files": 4736,
+    "lines": 1107281,
     "updatedAt": "2026-12-25"
   }
 }
