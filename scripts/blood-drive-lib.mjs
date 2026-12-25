@@ -92,7 +92,7 @@ function renderBag(fill) {
         </svg>`;
 }
 
-export function renderBlock({ goal, counts, donateUrl }) {
+export function renderBlock({ goal, counts, donateUrl, searchUrl }) {
   const fill = Math.min(counts.donors / goal, 1);
   const remaining = goal - counts.donors;
   const progress =
@@ -100,6 +100,8 @@ export function renderBlock({ goal, counts, donateUrl }) {
       ? `${remaining} more public Blood ${remaining === 1 ? 'repo' : 'repos'} to fill the bag.`
       : 'Goal reached. The bag is full, and the drive keeps going.';
   const n = (value) => value.toLocaleString('en-US');
+  const donorsLink = (text) =>
+    `<a class="drive-link" href="${escapeHtml(searchUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Search the ${counts.donors} donor repos on Sourcegraph">${text}</a>`;
   return `${START_MARKER}
     <section class="drive" aria-labelledby="drive-title">
       <div class="drive-head">
@@ -111,11 +113,11 @@ export function renderBlock({ goal, counts, donateUrl }) {
         <div class="drive-tube"></div>
       </div>
       <div class="drive-goal">
-        <p><span class="drive-big">${counts.donors}</span> <span class="drive-label">of ${goal} donors</span></p>
+        <p><span class="drive-big">${donorsLink(counts.donors)}</span> <span class="drive-label">of ${goal} donors</span></p>
         <p class="drive-copy">${progress}</p>
       </div>
       <dl class="drive-stats">
-        <div><dt>donors (repos)</dt><dd>${n(counts.donors)}</dd></div>
+        <div><dt>donors (repos)</dt><dd>${donorsLink(n(counts.donors))}</dd></div>
         <div><dt>units (<code>.blood</code> files)</dt><dd>${n(counts.files)}</dd></div>
         <div><dt>lines of Blood</dt><dd>${n(counts.lines)}</dd></div>
       </dl>

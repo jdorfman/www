@@ -289,6 +289,18 @@
       min-width: 0;
     }
 
+    .drive-link {
+      text-decoration: underline dotted var(--blood);
+      text-underline-offset: 0.2em;
+      text-decoration-thickness: 2px;
+      transition: color 0.2s ease;
+    }
+
+    .drive-link:hover,
+    .drive-link:focus-visible {
+      color: var(--blood);
+    }
+
     .drive-stats dd {
       font-family: var(--font-mono);
       font-size: 1.5rem;
@@ -417,11 +429,11 @@
         <div class="drive-tube"></div>
       </div>
       <div class="drive-goal">
-        <p><span class="drive-big">18</span> <span class="drive-label">of 50 donors</span></p>
+        <p><span class="drive-big"><a class="drive-link" href="https://sourcegraph.com/search?q=context:%40justin.dorfman-zcrvm/blood-bank+&amp;patternType=keyword&amp;sm=0" target="_blank" rel="noopener noreferrer" aria-label="Search the 18 donor repos on Sourcegraph">18</a></span> <span class="drive-label">of 50 donors</span></p>
         <p class="drive-copy">32 more public Blood repos to fill the bag.</p>
       </div>
       <dl class="drive-stats">
-        <div><dt>donors (repos)</dt><dd>18</dd></div>
+        <div><dt>donors (repos)</dt><dd><a class="drive-link" href="https://sourcegraph.com/search?q=context:%40justin.dorfman-zcrvm/blood-bank+&amp;patternType=keyword&amp;sm=0" target="_blank" rel="noopener noreferrer" aria-label="Search the 18 donor repos on Sourcegraph">18</a></dd></div>
         <div><dt>units (<code>.blood</code> files)</dt><dd>1,073</dd></div>
         <div><dt>lines of Blood</dt><dd>317,320</dd></div>
       </dl>
