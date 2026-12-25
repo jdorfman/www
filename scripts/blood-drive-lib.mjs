@@ -123,7 +123,7 @@ export function renderBlock({ goal, counts, donateUrl, searchUrl }) {
       </dl>
       <div class="drive-donate">
         <a class="drive-button" href="${escapeHtml(donateUrl)}" target="_blank" rel="noopener noreferrer">Donate blood</a>
-        <p class="drive-label">Built something in Blood? Add your repo. I review each one before it joins the drive.</p>
+        <p class="drive-label">Built something in Blood? <a class="drive-link" href="${escapeHtml(donateUrl)}" target="_blank" rel="noopener noreferrer">Add your repo</a>. I review each one before it joins the drive.</p>
       </div>
     </section>
     ${END_MARKER}`;

@@ -21,17 +21,26 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    /* Anton, the typeface of the Blood wordmark (SIL Open Font License, see /assets/fonts/anton-OFL.txt) */
+    @font-face {
+      font-family: 'Anton';
+      src: url('/assets/fonts/anton.woff2') format('woff2');
+      font-weight: 400;
+      font-display: block;
+    }
+
     /* CSS Variables - Dark mode only */
     :root {
       color-scheme: dark;
       --background: #151518;
       --foreground: #f0f0f0;
-      --card: #1e1e22;
+      --card: #0a0a0a;
       --muted-foreground: #8b8b8b;
       --border: #2a2a30;
       --accent: #9DCBFF;
-      --blood: #e5484d;
+      --blood: #dc1f3a;
       --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: ui-monospace, 'SF Mono', Menlo, Monaco, 'Cascadia Mono', monospace;
     }
@@ -136,11 +145,51 @@
       padding: 8rem 1.5rem 2rem;
     }
 
+    /* Blood Bank lockup: the Blood logo from blood-lang.org (drop + BLOOD in Anton), then BANK set the same way */
     .bank-title {
-      font-size: clamp(1.75rem, 5vw, 2.5rem);
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      line-height: 1.1;
+      /* cap height; the lockup is about 6.4 caps wide, so it shrinks to fit narrow phones */
+      --cap: min(3rem, calc((100vw - 3rem) / 6.4));
+      display: flex;
+      align-items: flex-start;
+      height: var(--cap);
+      margin-bottom: 0.75rem;
+      color: var(--blood);
+      font-family: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
+      font-weight: 400;
+    }
+
+    .bank-title svg {
+      display: block;
+      flex: none;
+      height: var(--cap);
+      width: auto;
+      overflow: visible;
+      filter: url(#bank-ink);
+    }
+
+    /* holds the ink filter that roughens the edges like blood-lang.org */
+    .bank-title .bank-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+    }
+
+    .bank-drop {
+      aspect-ratio: 316 / 450.54;
+      margin-right: calc(var(--cap) * 0.2);
+    }
+
+    .bank-word-bank {
+      margin-left: calc(var(--cap) * 0.3);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
 
     .bank-intro {
@@ -219,7 +268,7 @@
 
     .drive-tube {
       flex: 1;
-      width: 2px;
+      width: 4px;
       margin: 0 auto;
       background: var(--blood);
     }
@@ -247,7 +296,8 @@
 
     .bag-line {
       stroke: var(--blood);
-      stroke-width: 2;
+      stroke-width: 4;
+      vector-effect: non-scaling-stroke;
     }
 
     .drive-goal,
@@ -336,7 +386,7 @@
     }
 
     .drive-button:hover {
-      background: #ec5d61;
+      background: #f23652;
     }
 
     .drive-button:focus-visible {
@@ -364,6 +414,14 @@
         grid-template-columns: 1fr;
         gap: 0.75rem;
       }
+    }
+
+    .bank-disclaimer {
+      margin-top: 1.5rem;
+      font-size: 0.75rem;
+      line-height: 1.5;
+      color: var(--muted-foreground);
+      text-wrap: pretty;
     }
 
     /* Footer */
@@ -407,7 +465,13 @@
   </header>
 
   <main class="bank">
-    <h1 class="bank-title">Blood Bank</h1>
+    <h1 class="bank-title">
+      <span class="sr-only">Blood Bank</span>
+      <svg class="bank-defs" aria-hidden="true"><filter id="bank-ink" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.025 0.0325" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+      <svg class="bank-drop" viewBox="354 297.48 316 450.54" fill="currentColor" aria-hidden="true"><path d="M 494.75 307.36 A 20 20 0 0 1 529.25 307.36 L 648.24 510 A 158 158 0 1 1 375.76 510 Z"/></svg>
+      <svg viewBox="16.267 0 969.971 347.19" style="aspect-ratio: 969.971 / 347.19" preserveAspectRatio="none" aria-hidden="true"><text x="0" y="347.19" textLength="1000" lengthAdjust="spacingAndGlyphs" font-size="404" fill="currentColor">BLOOD</text></svg>
+      <svg class="bank-word-bank" viewBox="16.267 0 814.838 347.19" style="aspect-ratio: 814.838 / 347.19" preserveAspectRatio="none" aria-hidden="true"><text x="0" y="347.19" textLength="825.893" lengthAdjust="spacingAndGlyphs" font-size="404" fill="currentColor">BANK</text></svg>
+    </h1>
     <p class="bank-intro"><a href="https://blood-lang.org/" target="_blank" rel="noopener noreferrer">Blood</a> is a new systems language from Anomaly. No model was trained on it, so the best way to learn Blood is to read real Blood code. The Blood Drive counts every public Blood repo donated to <a href="https://sourcegraph.com/search" target="_blank" rel="noopener noreferrer">Sourcegraph</a> code search.</p>
 
     <!-- BLOOD_DRIVE:START -->
@@ -439,10 +503,12 @@
       </dl>
       <div class="drive-donate">
         <a class="drive-button" href="https://forms.gle/g7jLQnAkaspzNr3o9" target="_blank" rel="noopener noreferrer">Donate blood</a>
-        <p class="drive-label">Built something in Blood? Add your repo. I review each one before it joins the drive.</p>
+        <p class="drive-label">Built something in Blood? <a class="drive-link" href="https://forms.gle/g7jLQnAkaspzNr3o9" target="_blank" rel="noopener noreferrer">Add your repo</a>. I review each one before it joins the drive.</p>
       </div>
     </section>
     <!-- BLOOD_DRIVE:END -->
+
+    <p class="bank-disclaimer">Blood Bank is an independent project by Justin Dorfman. It is not affiliated with, sponsored by, or endorsed by Anomaly, the maker of Blood. The Blood name and logo are the property of their respective owners and appear here only to identify the language.</p>
   </main>
 
   <footer class="footer">
