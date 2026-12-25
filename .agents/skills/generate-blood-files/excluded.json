@@ -1,0 +1,6 @@
+{
+  "normalityco/oil": "renamed copy of anomalyco/blood",
+  "jkindrix/blood": "a different language also named Blood",
+  "eeeebbbbrrrr/pgood": "same code as zombodb/aorta, which is a donor",
+  "kaumnen/uq": "SHA-256 repo; sourcegraph.com fails to clone it"
+}

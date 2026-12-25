@@ -60,6 +60,7 @@ Always use `npx live-server` to serve the site locally (`/start-local-server` sk
 ## Blood Drive (/blood)
 
 - **Source of truth:** `data/blood-drive.json` (`goal`, `donateUrl`, the hand-curated `donors` list of GitHub `owner/repo`, and generated `counts`)
+- **Find new donors:** user command `/generate-blood-files` (`.agents/skills/generate-blood-files`) searches GitHub and prints the Sourcegraph admin list and the search context config
 - **Add a donor:** append the repo to `donors` after Justin approves it from the Donate form, then run `node scripts/update-blood-drive.mjs`. Every donor must already be indexed on sourcegraph.com, or the script fails
 - **Counts** come from Sourcegraph's GraphQL API (`fileNames` and `totalLines`), not search, which returns partial results. The nightly "Blood Drive" workflow recounts and commits only when counts change
 - **Do not** edit the block between `<!-- BLOOD_DRIVE:START -->` / `<!-- BLOOD_DRIVE:END -->` in `blood/index.html` by hand
