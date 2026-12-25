@@ -46,7 +46,7 @@ The Podcasts tab is hand-edited in `index.html`; there is no data file or script
 
 ## Blood Drive: a nightly job recounts donor repos on Sourcegraph and pushes only when the counts change
 
-1. Visitors who click Donate blood on `/blood/` fill out a Google Form. Nothing joins the drive automatically.
+1. Visitors who click Donate .blood on `/blood/` fill out a Google Form. Nothing joins the drive automatically.
 2. After approving a repo and getting it indexed on sourcegraph.com, add it to `donors` in `data/blood-drive.json` and run `node scripts/update-blood-drive.mjs`.
 3. The script asks Sourcegraph's GraphQL API for each donor's file list, keeps the `.blood` files, and adds up their `totalLines`. **A donor missing from sourcegraph.com fails the run and changes nothing.**
 4. When the totals differ from the saved ones, it saves them with today's date and re-renders the widget between the `BLOOD_DRIVE` markers in `blood/index.html`.
