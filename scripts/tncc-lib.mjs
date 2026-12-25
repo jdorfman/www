@@ -252,6 +252,7 @@ function renderSitemap(issues) {
     entry('/'),
     entry('/about/'),
     entry('/resume'),
+    entry('/blood/'),
     entry('/tncc/', issues[0].publishedAt),
     ...issues.map((issue) => entry(`/tncc/${issue.slug}/`, issue.publishedAt)),
   ];

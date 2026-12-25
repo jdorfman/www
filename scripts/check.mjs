@@ -5,6 +5,7 @@ import path from 'path';
 import * as videos from './video-lib.mjs';
 import * as articles from './article-lib.mjs';
 import * as tncc from './tncc-lib.mjs';
+import * as bloodDrive from './blood-drive-lib.mjs';
 
 const errors = [];
 const html = fs.readFileSync(videos.INDEX_HTML, 'utf8');
@@ -56,8 +57,13 @@ for (const [file, content] of tncc.renderAll()) {
   }
 }
 
+const bloodPage = fs.readFileSync(bloodDrive.PAGE_HTML, 'utf8');
+if (bloodDrive.renderPage(bloodPage, bloodDrive.readData()) !== bloodPage) {
+  errors.push('blood/index.html is out of sync with data/blood-drive.json. Run `node scripts/update-blood-drive.mjs` and commit the result.');
+}
+
 if (errors.length) {
   errors.forEach((error) => console.error(`✗ ${error}`));
   process.exit(1);
 }
-console.log('✓ index.html, llms.txt, and /tncc in sync, all article and newsletter images present');
+console.log('✓ index.html, llms.txt, /tncc, and /blood in sync, all article and newsletter images present');

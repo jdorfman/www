@@ -44,6 +44,14 @@ The Podcasts tab is hand-edited in `index.html`; there is no data file or script
 4. It adds `{ id, title, category }` to the top of `data/videos.json`. No video file enters the repo.
 5. It regenerates the YouTube embeds between the `VIDEOS` markers in `index.html`, and the 5 newest as links between the `VIDEOS` markers in `llms.txt`. Visitors stream from YouTube.
 
+## Blood Drive: a nightly job recounts donor repos on Sourcegraph and pushes only when the counts change
+
+1. Visitors who click Donate blood on `/blood/` fill out a Google Form. Nothing joins the drive automatically.
+2. After approving a repo and getting it indexed on sourcegraph.com, add it to `donors` in `data/blood-drive.json` and run `node scripts/update-blood-drive.mjs`.
+3. The script asks Sourcegraph's GraphQL API for each donor's file list, keeps the `.blood` files, and adds up their `totalLines`. **A donor missing from sourcegraph.com fails the run and changes nothing.**
+4. When the totals differ from the saved ones, it saves them with today's date and re-renders the widget between the `BLOOD_DRIVE` markers in `blood/index.html`.
+5. The "Blood Drive" GitHub workflow runs the same script every night at 09:00 UTC and pushes a commit only when the counts change, which redeploys the site.
+
 ## Newsletter archive: old links redirect to /tncc pages built from the saved posts
 
 1. All 62 issues of The Non-Code Contributor are saved in `data/tncc.json` and `data/tncc/<slug>.html`, with images in `assets/tncc/`.

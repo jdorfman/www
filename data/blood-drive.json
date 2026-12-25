@@ -1,0 +1,30 @@
+{
+  "goal": 50,
+  "donateUrl": "https://forms.gle/g7jLQnAkaspzNr3o9",
+  "donors": [
+    "0xkernveil/BloodDB",
+    "andcross-studio/blood-note",
+    "arazorda/mbl-csvkit",
+    "davidpdrsn/blood-launcher",
+    "dsebban/bloodcharts",
+    "FarhanH141/vice-86",
+    "mafshin/bob-blood",
+    "magimetal/magi-tokenizer",
+    "oorestisime/slaughterhouse",
+    "orhun/batatui",
+    "rahulchhabria/sentry-blood",
+    "raythurman2386/blood-landnav",
+    "robzilla1738/blood-computer-use",
+    "saadel/blood-react-compiler",
+    "slb350/sanguine",
+    "spinualexandru/raylib-blood",
+    "tryalan-ai/bpip",
+    "vincentkoc/blood-anything"
+  ],
+  "counts": {
+    "donors": 18,
+    "files": 1073,
+    "lines": 317320,
+    "updatedAt": "2026-12-25"
+  }
+}

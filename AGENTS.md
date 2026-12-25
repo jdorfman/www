@@ -57,6 +57,13 @@ Always use `npx live-server` to serve the site locally (`/start-local-server` sk
 - **Re-render:** `node scripts/render-tncc.mjs` writes `tncc/index.html`, `tncc/<slug>/index.html`, `data/tncc-redirects.csv` (Cloudflare Bulk Redirects list for tncc-newsletter.com), and the site-wide `sitemap.xml` (add new top-level pages to `renderSitemap` in `scripts/tncc-lib.mjs`)
 - **Do not** edit files under `tncc/` by hand; change `scripts/tncc-lib.mjs` or `assets/tncc.css` and re-render
 
+## Blood Drive (/blood)
+
+- **Source of truth:** `data/blood-drive.json` (`goal`, `donateUrl`, the hand-curated `donors` list of GitHub `owner/repo`, and generated `counts`)
+- **Add a donor:** append the repo to `donors` after Justin approves it from the Donate form, then run `node scripts/update-blood-drive.mjs`. Every donor must already be indexed on sourcegraph.com, or the script fails
+- **Counts** come from Sourcegraph's GraphQL API (`fileNames` and `totalLines`), not search, which returns partial results. The nightly "Blood Drive" workflow recounts and commits only when counts change
+- **Do not** edit the block between `<!-- BLOOD_DRIVE:START -->` / `<!-- BLOOD_DRIVE:END -->` in `blood/index.html` by hand
+
 ## llms.txt
 
 - The FAQ in `llms.txt` must match the FAQ on `about/index.html` word for word; `scripts/check.mjs` fails otherwise. Edit both together.
