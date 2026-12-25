@@ -325,58 +325,6 @@
       height: 1rem;
     }
 
-    /* Project Spotlight: one wide card for a featured side project */
-    .spotlight {
-      padding: 2rem 0 0;
-    }
-
-    .spotlight-link {
-      display: grid;
-      grid-template-columns: 1fr;
-      color: inherit;
-    }
-
-    @media (min-width: 768px) {
-      .spotlight-link {
-        grid-template-columns: 1fr 1fr;
-        align-items: center;
-      }
-    }
-
-    .spotlight-image img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .spotlight-info {
-      padding: 1.25rem 1.5rem;
-    }
-
-    .spotlight-title {
-      margin-top: 0.25rem;
-      font-size: 1.25rem;
-      font-weight: 500;
-    }
-
-    .spotlight-desc {
-      margin-top: 0.5rem;
-      font-size: 0.9375rem;
-      color: var(--muted-foreground);
-      text-wrap: pretty;
-    }
-
-    .spotlight-url {
-      display: inline-block;
-      margin-top: 0.75rem;
-      font-size: 0.875rem;
-      color: var(--accent);
-    }
-
-    .spotlight-link:hover .spotlight-url {
-      text-decoration: underline;
-    }
-
     /* Work Section */
     .work {
       padding: 1.5rem 0 3rem;
@@ -603,6 +551,14 @@
       margin-top: 0.25rem;
       font-size: 0.875rem;
       font-weight: 500;
+    }
+
+    /* Sandbox cards: side projects that are still in progress */
+    .project-desc {
+      margin-top: 0.375rem;
+      font-size: 0.8125rem;
+      color: var(--muted-foreground);
+      text-wrap: pretty;
     }
 
     /* Podcast cards */
@@ -843,25 +799,6 @@
       </div>
     </section>
 
-    <!-- Project Spotlight -->
-    <section class="spotlight" aria-labelledby="spotlight-title">
-      <div class="work-inner">
-        <article class="video-card">
-          <a href="https://patch-now.justindorfman.com/" target="_blank" rel="noopener noreferrer" class="spotlight-link">
-            <div class="spotlight-image">
-              <img src="/assets/projects/patch-now.png" alt="Patch Now: what to patch first. Exploited and critical CVEs, ranked by risk." width="1200" height="630">
-            </div>
-            <div class="spotlight-info">
-              <span class="video-category">New side project</span>
-              <h2 id="spotlight-title" class="spotlight-title">Patch Now: what to patch first</h2>
-              <p class="spotlight-desc">Critical CVEs from the last 12 months that have a fix, ranked by real-world exploitation, with Agentic Batch Changes prompts to roll out the upgrade.</p>
-              <span class="spotlight-url">patch-now.justindorfman.com ↗</span>
-            </div>
-          </a>
-        </article>
-      </div>
-    </section>
-
     <!-- Featured Work Section -->
     <section id="work" class="work">
       <div class="work-inner">
@@ -871,6 +808,7 @@
             <button class="work-filter-pill active" role="tab" aria-selected="true" data-medium="videos" type="button">Videos</button>
             <button class="work-filter-pill" role="tab" aria-selected="false" data-medium="articles" type="button">Articles</button>
             <button class="work-filter-pill" role="tab" aria-selected="false" data-medium="podcasts" type="button">Podcasts</button>
+            <button class="work-filter-pill" role="tab" aria-selected="false" data-medium="sandbox" type="button">Sandbox</button>
           </div>
         </div>
         <div id="work-grid" class="video-grid">
@@ -1221,6 +1159,33 @@
               <p class="podcast-topic">How Babel is funded and maintained</p>
               <audio class="podcast-audio" controls preload="none" src="/assets/podcasts/sustain-034-henry-zhu.mp3" aria-label="Play episode with Henry Zhu"></audio>
             </div>
+          </article>
+          </div>
+
+          <div id="work-panel-sandbox" class="work-panel" data-medium="sandbox" hidden>
+          <article class="video-card video-card-horizontal">
+            <a href="https://patch-now.justindorfman.com/" target="_blank" rel="noopener noreferrer" class="work-card-link">
+              <div class="video-thumbnail video-thumbnail-16-9">
+                <img src="/assets/projects/patch-now.png" alt="Patch Now: what to patch first. Exploited and critical CVEs, ranked by risk." loading="lazy" width="1200" height="630">
+              </div>
+              <div class="video-info">
+                <span class="video-category">Work in progress</span>
+                <h3 class="video-card-title">Patch Now: what to patch first</h3>
+                <p class="project-desc">Critical CVEs from the last 12 months that have a fix, ranked by real-world exploitation, with Agentic Batch Changes prompts to roll out the upgrade.</p>
+              </div>
+            </a>
+          </article>
+          <article class="video-card video-card-horizontal">
+            <a href="/blood/" class="work-card-link">
+              <div class="video-thumbnail video-thumbnail-16-9">
+                <img src="/assets/projects/blood-bank.png" alt="Blood Bank: the Blood Drive counts every public repo written in Blood" loading="lazy" width="1200" height="675">
+              </div>
+              <div class="video-info">
+                <span class="video-category">Work in progress</span>
+                <h3 class="video-card-title">Blood Bank: the Blood Drive</h3>
+                <p class="project-desc">Counting every public repo written in Blood, the new systems language from Anomaly, with Sourcegraph. Built something in Blood? Donate your repo.</p>
+              </div>
+            </a>
           </article>
           </div>
         </div>
@@ -1655,16 +1620,16 @@
           });
 
           if (grid) {
-            grid.classList.toggle('video-grid--articles', medium === 'articles');
+            grid.classList.toggle('video-grid--articles', medium === 'articles' || medium === 'sandbox');
           }
 
           collapseMoreSections();
-          // Keep the URL shareable: #videos, #articles, or #podcasts reopens this tab
+          // Keep the URL shareable: #videos, #articles, #podcasts, or #sandbox reopens this tab
           history.replaceState(null, '', '#' + medium);
         });
       });
 
-      // For #videos, #articles, or #podcasts, select that tab and scroll to the work section
+      // For #videos, #articles, #podcasts, or #sandbox, select that tab and scroll to the work section
       function selectTabFromHash(behavior) {
         const pill = document.querySelector('.work-filter-pill[data-medium="' + location.hash.slice(1) + '"]');
         if (!pill) return;
