@@ -1,5 +1,5 @@
 {
-  "goal": 50,
+  "goal": 300,
   "donateUrl": "https://forms.gle/g7jLQnAkaspzNr3o9",
   "searchUrl": "https://sourcegraph.com/search?q=context:%40justin.dorfman-zcrvm/blood-bank+&patternType=keyword&sm=0",
   "donors": [
