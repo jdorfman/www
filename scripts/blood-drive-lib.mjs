@@ -18,12 +18,15 @@ export function writeData(data) {
   fs.writeFileSync(DATA_JSON, JSON.stringify(data, null, 2) + '\n');
 }
 
-// Run one GraphQL query against sourcegraph.com and fail loudly on any error
-async function graphql(query) {
+// Run one GraphQL query against sourcegraph.com and fail loudly on any error.
+// Sends SOURCEGRAPH_TOKEN when it is set; reads work anonymously, search context edits need it.
+async function graphql(query, variables) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (process.env.SOURCEGRAPH_TOKEN) headers.Authorization = `token ${process.env.SOURCEGRAPH_TOKEN}`;
   const response = await fetch(GRAPHQL_URL, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ query }),
+    headers,
+    body: JSON.stringify({ query, variables }),
   });
   if (!response.ok) throw new Error(`Sourcegraph GraphQL request failed (${response.status})`);
   const body = await response.json();
@@ -63,6 +66,47 @@ export async function fetchCounts(donors) {
     lines += counts.lines;
   }
   return { donors: donors.length, files, lines };
+}
+
+const SEARCH_CONTEXT = '@justin.dorfman-zcrvm/blood-bank';
+
+// Make the blood-bank search context hold exactly the donors, keeping its name, description, visibility, and query.
+// Returns the repos added and removed; with dryRun it only reports them.
+export async function syncSearchContext(donors, { dryRun = false } = {}) {
+  const { searchContextBySpec: context } = await graphql(
+    `query ($spec: String!) { searchContextBySpec(spec: $spec) { id name description public query viewerCanManage repositories { repository { name } } } }`,
+    { spec: SEARCH_CONTEXT },
+  );
+  if (!context) throw new Error(`Search context ${SEARCH_CONTEXT} not found`);
+
+  const key = (name) => name.toLowerCase();
+  const wanted = new Map(donors.map((repo) => [key(`github.com/${repo}`), `github.com/${repo}`]));
+  const current = new Map(context.repositories.map((r) => [key(r.repository.name), r.repository.name]));
+  const added = [...wanted].filter(([k]) => !current.has(k)).map(([, name]) => name);
+  const removed = [...current].filter(([k]) => !wanted.has(k)).map(([, name]) => name);
+  if (dryRun || (added.length === 0 && removed.length === 0)) return { added, removed };
+  if (!context.viewerCanManage) throw new Error(`Set SOURCEGRAPH_TOKEN to a token that can edit ${SEARCH_CONTEXT}`);
+
+  // The mutation takes repository IDs and replaces the whole list
+  const names = [...wanted.values()];
+  const ids = [];
+  for (let i = 0; i < names.length; i += BLOBS_PER_QUERY) {
+    const batch = names.slice(i, i + BLOBS_PER_QUERY);
+    const data = await graphql(`{ ${batch.map((name, j) => `r${j}: repository(name: ${JSON.stringify(name)}) { id }`).join(' ')} }`);
+    batch.forEach((name, j) => {
+      if (!data[`r${j}`]) throw new Error(`${name} is not on sourcegraph.com`);
+      ids.push(data[`r${j}`].id);
+    });
+  }
+  await graphql(
+    `mutation ($id: ID!, $context: SearchContextEditInput!, $repos: [SearchContextRepositoryRevisionsInput!]!) { updateSearchContext(id: $id, searchContext: $context, repositories: $repos) { id } }`,
+    {
+      id: context.id,
+      context: { name: context.name, description: context.description, public: context.public, query: context.query },
+      repos: ids.map((repositoryID) => ({ repositoryID, revisions: ['HEAD'] })),
+    },
+  );
+  return { added, removed };
 }
 
 function formatDate(isoDate) {

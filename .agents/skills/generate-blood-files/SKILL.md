@@ -66,6 +66,7 @@ When Justin says the repos are indexed:
    ```
 
 5. Look at the rendered `/blood/` page and the new preview image, run `node scripts/check.mjs`, and commit.
-6. Ask Justin before pushing to main; a push redeploys the site.
+6. Run `node scripts/sync-blood-bank-context.mjs --dry-run` and show Justin what it would add and remove. With his OK, run it without `--dry-run` so the blood-bank search context matches the donors; it needs `SOURCEGRAPH_TOKEN`. The nightly workflow also runs it.
+7. Ask Justin before pushing to main; a push redeploys the site.
 
 When Justin rejects a repo, add it to `excluded.json` with the reason so later runs skip it.
