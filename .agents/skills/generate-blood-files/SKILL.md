@@ -30,8 +30,8 @@ Put the script's ADMIN output and SEARCH CONTEXT output in two copyable code blo
 Here's the admin list: **12 repos** that need indexing on sourcegraph.com.
 
 ```text copy Copy Admin List
-"owner/repo",
-"owner/other-repo",
+    "owner/repo",
+    "owner/other-repo",
 ```
 
 Here's the search context config: **175 repos**, every donor plus the new ones. It replaces the whole config.

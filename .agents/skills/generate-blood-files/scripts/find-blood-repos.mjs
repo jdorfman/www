@@ -168,7 +168,7 @@ for (const row of passing) {
 fresh.sort((a, b) => b.stars - a.stars);
 
 const indexed = await indexedOnSourcegraph(fresh.map((r) => r.repo));
-const admin = fresh.filter((r) => !indexed.has(r.repo)).map((r) => `"${r.repo}",`);
+const admin = fresh.filter((r) => !indexed.has(r.repo)).map((r) => `    "${r.repo}",`);
 const context = [...donors, ...fresh.map((r) => r.repo)]
   .sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()))
   .map((r) => ({ repository: `github.com/${r}`, revisions: ['HEAD'] }));
