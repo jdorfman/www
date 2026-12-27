@@ -56,7 +56,7 @@ When Justin says the repos are indexed:
 
 1. Check each new repo on sourcegraph.com: a GraphQL `repository(name: "github.com/owner/repo") { commit(rev: "HEAD") { oid } }` query must return a commit. Leave out any that do not, read their `mirrorInfo { cloned lastError }`, and tell Justin why.
 2. Append the indexed repos to `donors` in `data/blood-drive.json`, keeping the list sorted case-insensitively.
-3. Run `node scripts/update-blood-drive.mjs`. It fails and changes nothing if any donor is missing from sourcegraph.com. When the donor count passes the `goal` in `data/blood-drive.json`, ask Justin for a new goal.
+3. Run `node scripts/update-blood-drive.mjs`. It fails and changes nothing if any donor is missing from sourcegraph.com. Every 300 donors (`bagSize`) it closes a bag on its own; nothing else to do.
 4. Refresh the Sandbox preview image with the site served on port 8080 (`amp orb services ensure` starts it):
 
    ```bash

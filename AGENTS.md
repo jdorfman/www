@@ -59,11 +59,13 @@ Always use `npx live-server` to serve the site locally (`/start-local-server` sk
 
 ## Blood Drive (/blood)
 
-- **Source of truth:** `data/blood-drive.json` (`goal`, `donateUrl`, the hand-curated `donors` list of GitHub `owner/repo`, and generated `counts`)
+- **Source of truth:** `data/blood-drive.json` (`bagSize`, `donateUrl`, the hand-curated `donors` list of GitHub `owner/repo`, and the generated `joined` dates, filled `bags`, and `counts`)
 - **Find new donors:** user command `/generate-blood-files` (`.agents/skills/generate-blood-files`) searches GitHub and prints the Sourcegraph admin list and the search context config
 - **Add a donor:** append the repo to `donors` after Justin approves it from the Donate form, then run `node scripts/update-blood-drive.mjs`. Every donor must already be indexed on sourcegraph.com, or the script fails
 - **Search context:** `node scripts/sync-blood-bank-context.mjs` makes the blood-bank search context match `donors` (needs `SOURCEGRAPH_TOKEN`; `--dry-run` only lists changes). The nightly workflow runs it after the recount
 - **Counts** come from Sourcegraph's GraphQL API (`fileNames` and `totalLines`), not search, which returns partial results. The nightly "Blood Drive" workflow recounts and opens a self-merging pull request only when counts change
+- **Bags:** every `bagSize` (300) donors fill a bag. `update-blood-drive.mjs` dates new donors in `joined` and closes a bag in `bags` as soon as enough donors are waiting, oldest first and alphabetical within a day; filled bags sit on the widget's shelf and open their stats. Do not edit `joined` or `bags` by hand
+- **Look:** the widget follows blood-lang.org (OpenMono Kinky and OpenMono Cond from `assets/fonts/`, one red, halftone bags); the rest of `/blood/` keeps the site's look
 - **Share cards:** `assets/blood-drive-card.png` (the page's og:image, `renderCardSvg`) `assets/blood-drive-top.png` (top 10 donors, og:image of the generated `blood/top/` share page, `renderTopCardSvg`), and `assets/blood-drive-drops.png` (every-donor treemap, og:image of `blood/drops/`, `renderDropsCardSvg`) are rendered by headless Chrome from `scripts/blood-drive-lib.mjs` whenever counts change; after editing their design run `node scripts/update-blood-drive.mjs --card`. Do not edit `blood/top/` or `blood/drops/` by hand
 - **Do not** edit the block between `<!-- BLOOD_DRIVE:START -->` / `<!-- BLOOD_DRIVE:END -->` in `blood/index.html` by hand, or the og:image / twitter:image tags, which `renderPage` also writes
 
