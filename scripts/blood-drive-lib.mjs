@@ -52,9 +52,10 @@ async function graphql(query, variables) {
 // Count one donor's .blood files and their lines at the default branch on sourcegraph.com
 async function countRepo(repo) {
   const name = `github.com/${repo}`;
-  const listing = await graphql(`{ repository(name: ${JSON.stringify(name)}) { commit(rev: "HEAD") { oid fileNames } } }`);
+  const listing = await graphql(`{ repository(name: ${JSON.stringify(name)}) { isFork commit(rev: "HEAD") { oid fileNames } } }`);
   const commit = listing.repository?.commit;
   if (!commit) throw new Error(`${repo} is not on sourcegraph.com yet. Get it indexed or remove it from data/blood-drive.json.`);
+  if (listing.repository.isFork) throw new Error(`${repo} is a fork, and forks don't count. Remove it from data/blood-drive.json.`);
 
   const files = commit.fileNames.filter((file) => file.endsWith('.blood'));
   let lines = 0;
