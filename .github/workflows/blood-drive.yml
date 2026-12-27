@@ -19,6 +19,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+      # Also re-renders the share cards (assets/blood-drive-card.png, -top.png, -drops.png) with the runner's Chrome when the counts change
       - run: node scripts/update-blood-drive.mjs
         env:
           SOURCEGRAPH_TOKEN: ${{ secrets.SOURCEGRAPH_TOKEN }}
@@ -43,10 +44,15 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/$BRANCH" -f sha="$GITHUB_SHA" > /dev/null
           jq -n --arg repo "$GITHUB_REPOSITORY" --arg branch "$BRANCH" --arg head "$GITHUB_SHA" \
             --arg data "$(base64 -w0 data/blood-drive.json)" --arg page "$(base64 -w0 blood/index.html)" \
+            --arg card "$(base64 -w0 assets/blood-drive-card.png)" \
+            --arg top "$(base64 -w0 assets/blood-drive-top.png)" --arg toppage "$(base64 -w0 blood/top/index.html)" \
+            --arg drops "$(base64 -w0 assets/blood-drive-drops.png)" --arg dropspage "$(base64 -w0 blood/drops/index.html)" \
             '{query: "mutation ($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }",
               variables: {input: {branch: {repositoryNameWithOwner: $repo, branchName: $branch}, expectedHeadOid: $head,
                 message: {headline: "Update Blood Drive counts"},
-                fileChanges: {additions: [{path: "data/blood-drive.json", contents: $data}, {path: "blood/index.html", contents: $page}]}}}}' \
+                fileChanges: {additions: [{path: "data/blood-drive.json", contents: $data}, {path: "blood/index.html", contents: $page}, {path: "assets/blood-drive-card.png", contents: $card},
+                  {path: "assets/blood-drive-top.png", contents: $top}, {path: "blood/top/index.html", contents: $toppage},
+                  {path: "assets/blood-drive-drops.png", contents: $drops}, {path: "blood/drops/index.html", contents: $dropspage}]}}}}' \
             | gh api graphql --input - --jq .data.createCommitOnBranch.commit.oid > /tmp/oid
           gh api "repos/$GITHUB_REPOSITORY/statuses/$(cat /tmp/oid)" -f state=success -f context=check \
             -f description="scripts/check.mjs passed in the Blood Drive run" \

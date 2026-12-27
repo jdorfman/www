@@ -64,7 +64,8 @@ Always use `npx live-server` to serve the site locally (`/start-local-server` sk
 - **Add a donor:** append the repo to `donors` after Justin approves it from the Donate form, then run `node scripts/update-blood-drive.mjs`. Every donor must already be indexed on sourcegraph.com, or the script fails
 - **Search context:** `node scripts/sync-blood-bank-context.mjs` makes the blood-bank search context match `donors` (needs `SOURCEGRAPH_TOKEN`; `--dry-run` only lists changes). The nightly workflow runs it after the recount
 - **Counts** come from Sourcegraph's GraphQL API (`fileNames` and `totalLines`), not search, which returns partial results. The nightly "Blood Drive" workflow recounts and opens a self-merging pull request only when counts change
-- **Do not** edit the block between `<!-- BLOOD_DRIVE:START -->` / `<!-- BLOOD_DRIVE:END -->` in `blood/index.html` by hand
+- **Share cards:** `assets/blood-drive-card.png` (the page's og:image, `renderCardSvg`) `assets/blood-drive-top.png` (top 10 donors, og:image of the generated `blood/top/` share page, `renderTopCardSvg`), and `assets/blood-drive-drops.png` (every-donor treemap, og:image of `blood/drops/`, `renderDropsCardSvg`) are rendered by headless Chrome from `scripts/blood-drive-lib.mjs` whenever counts change; after editing their design run `node scripts/update-blood-drive.mjs --card`. Do not edit `blood/top/` or `blood/drops/` by hand
+- **Do not** edit the block between `<!-- BLOOD_DRIVE:START -->` / `<!-- BLOOD_DRIVE:END -->` in `blood/index.html` by hand, or the og:image / twitter:image tags, which `renderPage` also writes
 
 ## llms.txt
 

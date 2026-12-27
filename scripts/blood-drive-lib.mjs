@@ -1,11 +1,26 @@
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
+import { execFileSync } from 'child_process';
 import { ROOT, escapeHtml } from './video-lib.mjs';
 
 export const DATA_JSON = path.join(ROOT, 'data', 'blood-drive.json');
 export const PAGE_HTML = path.join(ROOT, 'blood', 'index.html');
 export const START_MARKER = '<!-- BLOOD_DRIVE:START -->';
 export const END_MARKER = '<!-- BLOOD_DRIVE:END -->';
+export const CARD_PNG = path.join(ROOT, 'assets', 'blood-drive-card.png');
+export const TOP_PNG = path.join(ROOT, 'assets', 'blood-drive-top.png');
+export const TOP_HTML = path.join(ROOT, 'blood', 'top', 'index.html');
+export const DROPS_PNG = path.join(ROOT, 'assets', 'blood-drive-drops.png');
+export const DROPS_HTML = path.join(ROOT, 'blood', 'drops', 'index.html');
+const TOP_SIZE = 10;
+const PAGE_URL = 'https://www.justindorfman.com/blood/';
+const TOP_URL = 'https://www.justindorfman.com/blood/top/';
+const CARD_URL = 'https://www.justindorfman.com/assets/blood-drive-card.png';
+const TOP_CARD_URL = 'https://www.justindorfman.com/assets/blood-drive-top.png';
+const DROPS_URL = 'https://www.justindorfman.com/blood/drops/';
+const DROPS_CARD_URL = 'https://www.justindorfman.com/assets/blood-drive-drops.png';
+const ANTON_WOFF2 = path.join(ROOT, 'assets', 'fonts', 'anton.woff2');
 
 const GRAPHQL_URL = 'https://sourcegraph.com/.api/graphql';
 const BLOBS_PER_QUERY = 100;
@@ -56,16 +71,91 @@ async function countRepo(repo) {
   return { files: files.length, lines };
 }
 
-// Totals across every donor; throws rather than returning a partial count
+// Totals across every donor, plus each donor's counts from biggest to smallest; throws rather than returning a partial count
 export async function fetchCounts(donors) {
   let files = 0;
   let lines = 0;
+  const repos = [];
   for (const repo of donors) {
     const counts = await countRepo(repo);
     files += counts.files;
     lines += counts.lines;
+    repos.push({ repo, ...counts });
   }
-  return { donors: donors.length, files, lines };
+  repos.sort((a, b) => b.lines - a.lines || a.repo.localeCompare(b.repo));
+  return { donors: donors.length, files, lines, repos };
+}
+
+// The biggest donors by lines
+function topDonors(counts) {
+  return counts.repos.slice(0, TOP_SIZE);
+}
+
+// Share of all counted lines held by the top donors, as a whole percent
+function topShare(counts) {
+  return Math.round((topDonors(counts).reduce((sum, r) => sum + r.lines, 0) / counts.lines) * 100);
+}
+
+// Squarified treemap: lays out items (biggest first, each with .lines) in the rectangle, keeping cells close to square
+function squarify(items, x, y, w, h) {
+  const total = items.reduce((sum, r) => sum + r.lines, 0);
+  const cells = items.map((r) => ({ ...r, area: (r.lines / total) * w * h }));
+  const worst = (row, side) => {
+    const sum = row.reduce((t, r) => t + r.area, 0);
+    return Math.max((side * side * row[0].area) / (sum * sum), (sum * sum) / (side * side * row[row.length - 1].area));
+  };
+  const out = [];
+  let rest = cells;
+  while (rest.length) {
+    const side = Math.min(w, h);
+    let i = 1;
+    while (i < rest.length && worst(rest.slice(0, i + 1), side) <= worst(rest.slice(0, i), side)) i++;
+    const row = rest.slice(0, i);
+    rest = rest.slice(i);
+    const sum = row.reduce((t, r) => t + r.area, 0);
+    if (w >= h) {
+      const cw = sum / h;
+      let cy = y;
+      for (const r of row) { out.push({ ...r, x, y: cy, w: cw, h: r.area / cw }); cy += r.area / cw; }
+      x += cw; w -= cw;
+    } else {
+      const ch = sum / w;
+      let cx = x;
+      for (const r of row) { out.push({ ...r, x: cx, y, w: r.area / ch, h: ch }); cx += r.area / ch; }
+      y += ch; h -= ch;
+    }
+  }
+  return out;
+}
+
+// A donor repo's page on Sourcegraph
+function repoUrl(repo) {
+  return `https://sourcegraph.com/r/github.com/${repo}`;
+}
+
+// Every donor with Blood code as one block sized by lines; top donors in bright red. links adds a Sourcegraph link and tooltip text (data-tip, shown by the page's script) per block.
+function renderTreemap(counts, { x = 0, y = 0, w, h, font, links = false }) {
+  const live = counts.repos.filter((r) => r.lines > 0);
+  const f = (v) => +v.toFixed(1);
+  return squarify(live, x, y, w, h).map((c, i) => {
+    const name = c.repo.split('/')[1];
+    const fits = Math.floor((c.w - 10) / (font * 0.62));
+    const label = c.w > font * 6 && c.h > font * 2.8
+      ? `<text x="${f(c.x + 6)}" y="${f(c.y + font + 4)}" font-size="${font}" font-weight="600" fill="#fff">${escapeHtml(name.length > fits ? `${name.slice(0, Math.max(1, fits - 1))}…` : name)}</text><text x="${f(c.x + 6)}" y="${f(c.y + font * 2.2 + 4)}" font-size="${font * 0.85}" fill="#ffd6dc">${shortCount(c.lines)}</text>`
+      : '';
+    const opacity = i < TOP_SIZE ? 1 : (0.35 + 0.5 * (1 - i / live.length)).toFixed(2);
+    const rect = `<rect x="${f(c.x)}" y="${f(c.y)}" width="${f(c.w)}" height="${f(c.h)}" fill="${i < TOP_SIZE ? '#dc1f3a' : '#7a1424'}" fill-opacity="${opacity}" stroke="#0a0a0a" stroke-width="1"/>`;
+    return links
+      ? `<a href="${escapeHtml(repoUrl(c.repo))}" target="_blank" rel="noopener noreferrer" tabindex="-1" data-tip="${escapeHtml(c.repo)} · ${c.lines.toLocaleString('en-US')} lines">${rect}${label}</a>`
+      : rect + label;
+  }).join('');
+}
+
+// 2945717 -> 2.95M, 748053 -> 748K
+function shortCount(value) {
+  if (value >= 1e6) return `${(value / 1e6).toFixed(value >= 1e7 ? 1 : 2).replace(/\.?0+$/, '')}M`;
+  if (value >= 1e3) return `${Math.round(value / 1e3)}K`;
+  return String(value);
 }
 
 const SEARCH_CONTEXT = '@justin.dorfman-zcrvm/blood-bank';
@@ -118,14 +208,15 @@ function formatDate(isoDate) {
   });
 }
 
-function renderBag(fill) {
+// The IV bag; attrs places it when it is nested inside the share card
+function renderBag(fill, attrs = '') {
   const top = 28;
   const height = 96;
   const level = top + height * (1 - fill);
   const ticks = [0.25, 0.5, 0.75]
     .map((t) => `<line x1="62" x2="74" y1="${top + height * t}" y2="${top + height * t}" class="bag-tick"/>`)
     .join('');
-  return `<svg class="drive-bag" viewBox="0 0 88 150">
+  return `<svg class="drive-bag" viewBox="0 0 88 150"${attrs}>
           <defs><clipPath id="bag-clip"><rect x="10" y="${top}" width="68" height="${height}" rx="14"/></clipPath></defs>
           <rect x="36" y="2" width="16" height="14" rx="3" class="bag-port"/>
           <line x1="44" y1="16" x2="44" y2="${top}" class="bag-port"/>
@@ -134,6 +225,174 @@ function renderBag(fill) {
           ${ticks}
           <line x1="44" y1="${top + height}" x2="44" y2="150" class="bag-line"/>
         </svg>`;
+}
+
+// Text for the Share on X button; X unfurls the page URL into the share card
+function shareText({ goal, counts }) {
+  const remaining = goal - counts.donors;
+  const rest = remaining > 0 ? `${remaining} more ${remaining === 1 ? 'repo fills' : 'repos fill'} the bag 🩸` : 'The bag is full 🩸';
+  return `${counts.donors} of ${goal} donors and ${counts.lines.toLocaleString('en-US')} lines of Blood so far, counted with @sourcegraph. ${rest}`;
+}
+
+// Text for the top donors' Share on X button; X unfurls /blood/top/ into the leaderboard card
+function topShareText({ counts }) {
+  const lines = topDonors(counts).slice(0, 3).map((r, i) => `${i + 1}. ${r.repo}, ${shortCount(r.lines)} lines`);
+  return `The biggest Blood repos in the Blood Drive:\n\n${lines.join('\n')}\n\nIs yours on it? 🩸`;
+}
+
+// Text for the Every drop Share on X button; X unfurls /blood/drops/ into the treemap card
+function dropsShareText({ counts }) {
+  return `${TOP_SIZE} repos hold ${topShare(counts)}% of all the Blood in the Blood Drive. The other ${counts.donors - TOP_SIZE} hold the rest.\n\nEvery block is a public Blood repo. Add yours 🩸`;
+}
+
+// The 1200×630 share card frame: fonts, styles, background, and the Blood Bank footer around body
+function renderCardFrame(body) {
+  const anton = fs.readFileSync(ANTON_WOFF2).toString('base64');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <style>
+    @font-face { font-family: 'Anton'; src: url(data:font/woff2;base64,${anton}) format('woff2'); }
+    .anton { font-family: 'Anton', Impact, sans-serif; }
+    .bag-port { fill: none; stroke: #2a2a30; stroke-width: 2; }
+    .bag-body { fill: #151518; stroke: #3a3a42; stroke-width: 2; }
+    .bag-blood { fill: #dc1f3a; }
+    .bag-tick { stroke: #8b8b8b; stroke-width: 1; }
+    .bag-line { stroke: #dc1f3a; stroke-width: 4; vector-effect: non-scaling-stroke; }
+  </style>
+  <filter id="ink" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.025 0.0325" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <rect width="1200" height="630" fill="#151518"/>
+  ${body}
+  <line x1="60" x2="1140" y1="528" y2="528" stroke="#2a2a30"/>
+  <g fill="#dc1f3a" filter="url(#ink)">
+    <path d="M 494.75 307.36 A 20 20 0 0 1 529.25 307.36 L 648.24 510 A 158 158 0 1 1 375.76 510 Z" transform="translate(60 549) scale(${44 / 450.54}) translate(-354 -297.48)"/>
+    <text x="102" y="593" class="anton" font-size="51" letter-spacing="1">BLOOD BANK</text>
+  </g>
+  <text x="1140" y="590" text-anchor="end" font-size="22" fill="#8b8b8b">justindorfman.com/blood · counted with Sourcegraph</text>
+</svg>
+`;
+}
+
+// The bag card, the /blood og:image
+export function renderCardSvg({ goal, counts }) {
+  const n = (value) => value.toLocaleString('en-US');
+  const stat = (x, value, label) =>
+    `<text x="${x}" y="405" class="anton" font-size="46" fill="#f0f0f0">${value}</text><text x="${x}" y="437" font-size="20" fill="#8b8b8b">${label}</text>`;
+  return renderCardFrame(`<text x="60" y="124" class="anton" font-size="64" fill="#f0f0f0" letter-spacing="0.5">${(counts.lines / 1e6).toFixed(1)}M LINES OF BLOOD</text>
+  ${renderBag(Math.min(counts.donors / goal, 1), ' x="96" y="152" width="211" height="360"')}
+  <text x="400" y="300" class="anton" font-size="150" fill="#dc1f3a">${counts.donors}</text>
+  <text x="${412 + String(counts.donors).length * 76}" y="300" class="anton" font-size="56" fill="#f0f0f0">/ ${goal} DONORS</text>
+  ${stat(400, n(counts.lines), 'lines of Blood')}${stat(700, n(counts.files), '.blood files')}`);
+}
+
+// The top donors leaderboard card, the /blood/top/ og:image
+export function renderTopCardSvg({ counts }) {
+  const top = topDonors(counts);
+  const max = top[0].lines;
+  const rows = top.map((r, i) => {
+    const y = 196 + i * 32;
+    const width = Math.max(4, (r.lines / max) * 600);
+    const first = i === 0;
+    return `<text x="60" y="${y + 22}" font-size="19" fill="#8b8b8b">${i + 1}</text>
+  <text x="92" y="${y + 22}" font-family="ui-monospace, Menlo, monospace" font-size="20" fill="${first ? '#f0f0f0' : '#c9c9c9'}">${escapeHtml(r.repo)}</text>
+  <rect x="440" y="${y + 6}" width="${width.toFixed(1)}" height="21" rx="3" fill="#dc1f3a" fill-opacity="${first ? 1 : 0.55}"/>
+  <text x="${(452 + width).toFixed(1)}" y="${y + 23}" font-size="20" fill="#f0f0f0" font-weight="${first ? 600 : 400}">${shortCount(r.lines)}</text>`;
+  }).join('\n  ');
+  return renderCardFrame(`<text x="60" y="124" class="anton" font-size="64" fill="#f0f0f0" letter-spacing="0.5">THE BIGGEST BLOOD REPO: ${shortCount(max)} LINES</text>
+  <text x="60" y="166" font-size="24" fill="#8b8b8b">Top ${top.length} of ${counts.donors} Blood Drive donors by lines of .blood code</text>
+  ${rows}`);
+}
+
+// The Every drop treemap card, the /blood/drops/ og:image
+export function renderDropsCardSvg({ counts }) {
+  const live = counts.repos.filter((r) => r.lines > 0).length;
+  return renderCardFrame(`<text x="60" y="124" class="anton" font-size="64" fill="#f0f0f0" letter-spacing="0.5">${TOP_SIZE} REPOS HOLD ${topShare(counts)}% OF ALL BLOOD</text>
+  <text x="60" y="166" font-size="24" fill="#8b8b8b">Each block is one of ${live} donor repos, sized by lines of .blood code</text>
+  ${renderTreemap(counts, { x: 60, y: 190, w: 1080, h: 320, font: 17 })}`);
+}
+
+// A share URL whose preview is one of the cards; visitors go straight to that section of /blood/
+function renderSharePage({ url, anchor, image, title, description, alt, linkText }) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${title} | Blood Bank</title>
+  <meta name="description" content="${description}">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="${PAGE_URL}">
+  <meta http-equiv="refresh" content="0; url=/blood/#${anchor}">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${description}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="${url}">
+  <meta property="og:image" content="${image}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${escapeHtml(alt)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="${image}">
+  <meta name="twitter:site" content="@jdorfman">
+  <meta name="twitter:creator" content="@jdorfman">
+  <style>:root { color-scheme: dark; } body { margin: 0; padding: 2rem; background: #151518; color: #f0f0f0; font-family: system-ui, sans-serif; } a { color: #9DCBFF; }</style>
+</head>
+<body>
+  <p><a href="/blood/#${anchor}">${linkText}</a></p>
+</body>
+</html>
+`;
+}
+
+// /blood/top/, previewed by the leaderboard card
+export function renderTopPage({ counts }) {
+  const top = topDonors(counts)[0];
+  return renderSharePage({
+    url: TOP_URL,
+    anchor: 'top-donors',
+    image: `${TOP_CARD_URL}?v=${counts.donors}-${counts.lines}`,
+    title: 'Top Blood Drive donors',
+    description: `The biggest of the ${counts.donors} public Blood repos in the Blood Drive, by lines of .blood code.`,
+    alt: `Top Blood Drive donor: ${top.repo}, ${top.lines.toLocaleString('en-US')} lines of Blood`,
+    linkText: 'See the top Blood Drive donors',
+  });
+}
+
+// /blood/drops/, previewed by the treemap card
+export function renderDropsPage({ counts }) {
+  return renderSharePage({
+    url: DROPS_URL,
+    anchor: 'every-drop',
+    image: `${DROPS_CARD_URL}?v=${counts.donors}-${counts.lines}`,
+    title: 'Every drop in the Blood Drive',
+    description: `Every public Blood repo in the Blood Drive, sized by lines of .blood code. ${TOP_SIZE} repos hold ${topShare(counts)}% of it.`,
+    alt: `Treemap of the ${counts.donors} Blood Drive donors: ${TOP_SIZE} repos hold ${topShare(counts)}% of all lines of Blood`,
+    linkText: 'See every drop in the Blood Drive',
+  });
+}
+
+// Find Chrome for rendering the share card: $CHROME_PATH, else the first browser on PATH
+function findChrome() {
+  if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
+  for (const name of ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser']) {
+    try {
+      return execFileSync('which', [name], { encoding: 'utf8' }).trim();
+    } catch {}
+  }
+  throw new Error('Rendering the Blood Drive share card needs Chrome. Install it or set CHROME_PATH.');
+}
+
+// Screenshot the share cards with headless Chrome into assets/blood-drive-{card,top,drops}.png
+export function renderCards(data = readData()) {
+  const chrome = findChrome();
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blood-card-'));
+  for (const [svgText, png] of [[renderCardSvg(data), CARD_PNG], [renderTopCardSvg(data), TOP_PNG], [renderDropsCardSvg(data), DROPS_PNG]]) {
+    const svg = path.join(dir, 'card.svg');
+    fs.writeFileSync(svg, svgText);
+    execFileSync(chrome, [
+      '--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+      '--window-size=1200,630', `--screenshot=${png}`, `file://${svg}`,
+    ], { stdio: 'ignore' });
+  }
+  fs.rmSync(dir, { recursive: true, force: true });
 }
 
 export function renderBlock({ goal, counts, donateUrl, searchUrl }) {
@@ -165,6 +424,27 @@ export function renderBlock({ goal, counts, donateUrl, searchUrl }) {
         <div><dt>units (<code>.blood</code> files)</dt><dd>${n(counts.files)}</dd></div>
         <div><dt>lines of Blood</dt><dd>${n(counts.lines)}</dd></div>
       </dl>
+      <section class="drive-top" id="top-donors" aria-labelledby="top-donors-title">
+        <div class="drive-top-head">
+          <h3 id="top-donors-title" class="drive-rules-title">Top donors</h3>
+          <a class="drive-share" href="https://x.com/intent/post?text=${encodeURIComponent(topShareText({ counts }))}&amp;url=${encodeURIComponent(TOP_URL)}" target="_blank" rel="noopener noreferrer">Share top ${TOP_SIZE}</a>
+        </div>
+        <ol class="drive-top-list">
+          ${topDonors(counts).map((r) => `<li><a class="drive-top-repo" href="${escapeHtml(repoUrl(r.repo))}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.repo)}</a><span class="drive-top-lines">${n(r.lines)}</span></li>`).join('\n          ')}
+        </ol>
+        <p class="drive-label">Ranked by lines of Blood. Updated with the nightly count.</p>
+      </section>
+      <section class="drive-top" id="every-drop" aria-labelledby="every-drop-title">
+        <div class="drive-top-head">
+          <h3 id="every-drop-title" class="drive-rules-title">Every drop</h3>
+          <a class="drive-share" href="https://x.com/intent/post?text=${encodeURIComponent(dropsShareText({ counts }))}&amp;url=${encodeURIComponent(DROPS_URL)}" target="_blank" rel="noopener noreferrer">Share</a>
+        </div>
+        <figure class="drive-drops" role="img" aria-label="Treemap of every donor repo sized by lines of Blood. The top ${TOP_SIZE} hold ${topShare(counts)}% of all lines.">
+          <svg class="drive-drops-wide" viewBox="0 0 480 260" aria-hidden="true" font-family="system-ui, sans-serif">${renderTreemap(counts, { w: 480, h: 260, font: 11, links: true })}</svg>
+          <svg class="drive-drops-narrow" viewBox="0 0 230 260" aria-hidden="true" font-family="system-ui, sans-serif">${renderTreemap(counts, { w: 230, h: 260, font: 10, links: true })}</svg>
+        </figure>
+        <p class="drive-label">Each block is a donor repo, sized by lines of Blood. The top ${TOP_SIZE} hold ${topShare(counts)}%. Click or tap a block to open the repo on Sourcegraph.</p>
+      </section>
       <div class="drive-rules">
         <h3 class="drive-rules-title">What counts</h3>
         <ul class="drive-rules-list">
@@ -177,19 +457,37 @@ export function renderBlock({ goal, counts, donateUrl, searchUrl }) {
       <div class="drive-donate">
         <a class="drive-button" href="${escapeHtml(donateUrl)}" target="_blank" rel="noopener noreferrer">Donate .blood</a>
         <p class="drive-label">Built something in Blood? <a class="drive-link" href="${escapeHtml(donateUrl)}" target="_blank" rel="noopener noreferrer">Add your repo</a>.</p>
+        <a class="drive-share" href="https://x.com/intent/post?text=${encodeURIComponent(shareText({ goal, counts }))}&amp;url=${encodeURIComponent(PAGE_URL)}" target="_blank" rel="noopener noreferrer">Share on X</a>
       </div>
     </section>
     ${END_MARKER}`;
+}
+
+// Point the share tags at the card; the counts in its URL make X fetch a new image when they change
+function renderShareMeta(html, { goal, counts }) {
+  const image = `${CARD_URL}?v=${counts.donors}-${counts.lines}`;
+  const alt = escapeHtml(`Blood Drive: ${counts.donors} of ${goal} donors, ${counts.lines.toLocaleString('en-US')} lines of Blood`);
+  const set = (text, pattern, tag) => {
+    if (!pattern.test(text)) throw new Error(`Missing ${tag} in blood/index.html`);
+    return text.replace(pattern, tag);
+  };
+  html = set(html, /<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${image}">`);
+  html = set(html, /<meta property="og:image:alt" content="[^"]*">/, `<meta property="og:image:alt" content="${alt}">`);
+  return set(html, /<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${image}">`);
 }
 
 export function renderPage(html, data) {
   const start = html.indexOf(START_MARKER);
   const end = html.indexOf(END_MARKER);
   if (start === -1 || end === -1) throw new Error(`Missing ${START_MARKER} / ${END_MARKER} in blood/index.html`);
-  return html.slice(0, start) + renderBlock(data) + html.slice(end + END_MARKER.length);
+  return renderShareMeta(html.slice(0, start) + renderBlock(data) + html.slice(end + END_MARKER.length), data);
 }
 
 export function updatePage(data = readData()) {
   const html = fs.readFileSync(PAGE_HTML, 'utf8');
   fs.writeFileSync(PAGE_HTML, renderPage(html, data));
+  for (const [file, render] of [[TOP_HTML, renderTopPage], [DROPS_HTML, renderDropsPage]]) {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, render(data));
+  }
 }

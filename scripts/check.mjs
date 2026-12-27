@@ -61,6 +61,16 @@ const bloodPage = fs.readFileSync(bloodDrive.PAGE_HTML, 'utf8');
 if (bloodDrive.renderPage(bloodPage, bloodDrive.readData()) !== bloodPage) {
   errors.push('blood/index.html is out of sync with data/blood-drive.json. Run `node scripts/update-blood-drive.mjs` and commit the result.');
 }
+for (const [file, render] of [[bloodDrive.TOP_HTML, bloodDrive.renderTopPage], [bloodDrive.DROPS_HTML, bloodDrive.renderDropsPage]]) {
+  if (!fs.existsSync(file) || render(bloodDrive.readData()) !== fs.readFileSync(file, 'utf8')) {
+    errors.push(`${path.relative(articles.ROOT, file)} is out of sync with data/blood-drive.json. Run \`node scripts/update-blood-drive.mjs\` and commit the result.`);
+  }
+}
+for (const card of [bloodDrive.CARD_PNG, bloodDrive.TOP_PNG, bloodDrive.DROPS_PNG]) {
+  if (!fs.existsSync(card)) {
+    errors.push(`Missing ${path.relative(articles.ROOT, card)}. Run \`node scripts/update-blood-drive.mjs --card\` and commit it.`);
+  }
+}
 
 if (errors.length) {
   errors.forEach((error) => console.error(`✗ ${error}`));
