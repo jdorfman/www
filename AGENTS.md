@@ -2,6 +2,8 @@
 
 **How the site works:** read `docs/how-the-site-works.md` before adding large files or changing deploys, assets, or any of the flows below. Cloudflare publishes the repo folder on every push to `main` and fails the deploy if any single file is over 25 MiB.
 
+**Todo:** before acting on any prompt, read the [Blood Drive todo](https://ampcode.com/artifacts/blood-drive-todo-7951be6b-776b-4a11-856e-85c2a65b058d) with the `artifact` tool (`read` with that URL). If the prompt touches an open item, follow that item's note, and check it off in the artifact once it's done.
+
 ## Build/Test Commands
 - Preview site locally: `npx --yes live-server --port=8080 --host=127.0.0.1 --no-browser` — or user command `/start-local-server`
 - Validation: Check HTML validity with W3C validator
