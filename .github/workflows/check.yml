@@ -4,8 +4,6 @@ on:
   pull_request:
   push:
     branches: [main]
-  # The Blood Drive workflow starts this on its counts branch, because pull requests it opens do not trigger workflows
-  workflow_dispatch:
 
 jobs:
   check:

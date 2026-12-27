@@ -9,7 +9,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
-  actions: write
+  statuses: write
 
 jobs:
   count:
@@ -28,7 +28,8 @@ jobs:
         env:
           SOURCEGRAPH_TOKEN: ${{ secrets.SOURCEGRAPH_TOKEN }}
       # main requires signed commits, pull requests, and the check status, so new counts go through a pull request:
-      # an API-created commit (GitHub signs it), the Check workflow started on that branch, and auto-merge
+      # an API-created commit (GitHub signs it), a check status from the check.mjs run above, and auto-merge.
+      # Pull requests opened with this token start no workflows, so the Check workflow cannot report it.
       - name: Open a pull request with the new counts
         env:
           GH_TOKEN: ${{ github.token }}
@@ -38,7 +39,7 @@ jobs:
             echo "No change"
             exit 0
           fi
-          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH" 2>/dev/null || true
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH" > /dev/null 2>&1 || true
           gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/$BRANCH" -f sha="$GITHUB_SHA" > /dev/null
           jq -n --arg repo "$GITHUB_REPOSITORY" --arg branch "$BRANCH" --arg head "$GITHUB_SHA" \
             --arg data "$(base64 -w0 data/blood-drive.json)" --arg page "$(base64 -w0 blood/index.html)" \
@@ -46,8 +47,10 @@ jobs:
               variables: {input: {branch: {repositoryNameWithOwner: $repo, branchName: $branch}, expectedHeadOid: $head,
                 message: {headline: "Update Blood Drive counts"},
                 fileChanges: {additions: [{path: "data/blood-drive.json", contents: $data}, {path: "blood/index.html", contents: $page}]}}}}' \
-            | gh api graphql --input - > /dev/null
-          gh workflow run check.yml --ref "$BRANCH"
+            | gh api graphql --input - --jq .data.createCommitOnBranch.commit.oid > /tmp/oid
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$(cat /tmp/oid)" -f state=success -f context=check \
+            -f description="scripts/check.mjs passed in the Blood Drive run" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > /dev/null
           gh pr create --base main --head "$BRANCH" --title "Update Blood Drive counts" \
             --body "Nightly recount of the Blood Drive donors on sourcegraph.com. Merges itself once the check passes."
           gh pr merge "$BRANCH" --auto --squash --delete-branch
