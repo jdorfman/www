@@ -20,7 +20,7 @@ node .agents/skills/generate-blood-files/scripts/find-blood-repos.mjs
 
 It needs `gh` signed in to GitHub. It caches progress under `.tmp/blood-scan/`, so a rerun after an interruption resumes. `--skip-search` reuses the last candidate list and only rescans, which takes a few minutes.
 
-The script keeps a new repo only when it has 3 or more stars, is not a fork, has at least 50 KB of its own Blood code (files from anomalyco/blood and files first seen in an older repo do not count), is not a copy of another repo, is not a dotfiles or Nix repo, has an anomalyco-style manifest (`Package {` or `Workspace {`), and is not a SHA-256 repo, which Sourcegraph cannot clone. It skips current donors and the repos in `excluded.json`.
+The script keeps a new repo only when it has 3 or more stars, is not a fork, has at least 50 KB of its own Blood code (files from anomalyco/blood and files first seen in an older repo do not count), is not a copy of another repo, is not a dotfiles or Nix repo, has an anomalyco-style manifest (`Package {` or `Workspace {`), and is not a SHA-256 repo, which Sourcegraph cannot clone. It skips current donors and the repos in `excluded.json`. The "What counts" list in the /blood/ widget (`renderBlock` in `scripts/blood-drive-lib.mjs`) states these rules for visitors; when a rule changes, update it there too and run `node scripts/update-blood-drive.mjs`.
 
 ## 2. Give Justin both lists
 

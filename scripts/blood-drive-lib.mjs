@@ -165,6 +165,15 @@ export function renderBlock({ goal, counts, donateUrl, searchUrl }) {
         <div><dt>units (<code>.blood</code> files)</dt><dd>${n(counts.files)}</dd></div>
         <div><dt>lines of Blood</dt><dd>${n(counts.lines)}</dd></div>
       </dl>
+      <div class="drive-rules">
+        <h3 class="drive-rules-title">What counts</h3>
+        <ul class="drive-rules-list">
+          <li>3+ GitHub stars</li>
+          <li>50 KB+ of its own Blood code</li>
+          <li>A <code>package.blood</code> or <code>workspace.blood</code> manifest</li>
+        </ul>
+        <p class="drive-label">Forks, copies, dotfiles, Nix configs, other languages named Blood, and SHA-256 repos don't count.</p>
+      </div>
       <div class="drive-donate">
         <a class="drive-button" href="${escapeHtml(donateUrl)}" target="_blank" rel="noopener noreferrer">Donate .blood</a>
         <p class="drive-label">Built something in Blood? <a class="drive-link" href="${escapeHtml(donateUrl)}" target="_blank" rel="noopener noreferrer">Add your repo</a>. I review each one before it joins the drive.</p>

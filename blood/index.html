@@ -254,7 +254,7 @@
     /* The IV line runs from the bag down into the Donate button */
     .drive-iv {
       grid-column: 1;
-      grid-row: 2 / span 2;
+      grid-row: 2 / span 3;
       display: flex;
       flex-direction: column;
       margin-bottom: -1.25rem;
@@ -301,7 +301,8 @@
     }
 
     .drive-goal,
-    .drive-stats {
+    .drive-stats,
+    .drive-rules {
       grid-column: 2;
     }
 
@@ -368,6 +369,51 @@
     .drive-stats code {
       font-family: var(--font-mono);
       font-size: 0.75rem;
+    }
+
+    /* What a repo needs to count as a donor; keep in sync with the generate-blood-files skill */
+    .drive-rules {
+      display: grid;
+      gap: 0.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .drive-rules-title {
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    .drive-rules-list {
+      list-style: none;
+      display: grid;
+      gap: 0.25rem;
+      font-size: 0.875rem;
+    }
+
+    .drive-rules-list li {
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .drive-rules-list li::before {
+      content: '';
+      position: absolute;
+      left: 0.125rem;
+      top: 0.55em;
+      width: 0.375rem;
+      height: 0.375rem;
+      border-radius: 50%;
+      background: var(--blood);
+    }
+
+    .drive-rules code {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .drive-rules .drive-label {
+      text-wrap: pretty;
     }
 
     .drive-donate {
@@ -503,6 +549,15 @@
         <div><dt>units (<code>.blood</code> files)</dt><dd>65,888</dd></div>
         <div><dt>lines of Blood</dt><dd>23,376,101</dd></div>
       </dl>
+      <div class="drive-rules">
+        <h3 class="drive-rules-title">What counts</h3>
+        <ul class="drive-rules-list">
+          <li>3+ GitHub stars</li>
+          <li>50 KB+ of its own Blood code</li>
+          <li>A <code>package.blood</code> or <code>workspace.blood</code> manifest</li>
+        </ul>
+        <p class="drive-label">Forks, copies, dotfiles, Nix configs, other languages named Blood, and SHA-256 repos don't count.</p>
+      </div>
       <div class="drive-donate">
         <a class="drive-button" href="https://forms.gle/g7jLQnAkaspzNr3o9" target="_blank" rel="noopener noreferrer">Donate .blood</a>
         <p class="drive-label">Built something in Blood? <a class="drive-link" href="https://forms.gle/g7jLQnAkaspzNr3o9" target="_blank" rel="noopener noreferrer">Add your repo</a>. I review each one before it joins the drive.</p>
