@@ -1,6 +1,6 @@
 name: Blood Drive
 
-# Recount the Blood Drive donors on sourcegraph.com every night and publish /blood/ when the counts change
+# Recount the Blood Drive donors on sourcegraph.com every night and merge a pull request with the new counts when they change
 on:
   schedule:
     - cron: '0 9 * * *'
@@ -8,6 +8,8 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
+  actions: write
 
 jobs:
   count:
@@ -21,17 +23,31 @@ jobs:
         env:
           SOURCEGRAPH_TOKEN: ${{ secrets.SOURCEGRAPH_TOKEN }}
       - run: node scripts/check.mjs
-      - name: Commit new counts
+      - name: Sync the blood-bank search context with the donors
+        run: node scripts/sync-blood-bank-context.mjs
+        env:
+          SOURCEGRAPH_TOKEN: ${{ secrets.SOURCEGRAPH_TOKEN }}
+      # main requires signed commits, pull requests, and the check status, so new counts go through a pull request:
+      # an API-created commit (GitHub signs it), the Check workflow started on that branch, and auto-merge
+      - name: Open a pull request with the new counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: blood-drive/counts
         run: |
           if git diff --quiet; then
             echo "No change"
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Update Blood Drive counts"
-          git push
-      - name: Sync the blood-bank search context with the donors
-        run: node scripts/sync-blood-bank-context.mjs
-        env:
-          SOURCEGRAPH_TOKEN: ${{ secrets.SOURCEGRAPH_TOKEN }}
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH" 2>/dev/null || true
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/$BRANCH" -f sha="$GITHUB_SHA" > /dev/null
+          jq -n --arg repo "$GITHUB_REPOSITORY" --arg branch "$BRANCH" --arg head "$GITHUB_SHA" \
+            --arg data "$(base64 -w0 data/blood-drive.json)" --arg page "$(base64 -w0 blood/index.html)" \
+            '{query: "mutation ($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }",
+              variables: {input: {branch: {repositoryNameWithOwner: $repo, branchName: $branch}, expectedHeadOid: $head,
+                message: {headline: "Update Blood Drive counts"},
+                fileChanges: {additions: [{path: "data/blood-drive.json", contents: $data}, {path: "blood/index.html", contents: $page}]}}}}' \
+            | gh api graphql --input - > /dev/null
+          gh workflow run check.yml --ref "$BRANCH"
+          gh pr create --base main --head "$BRANCH" --title "Update Blood Drive counts" \
+            --body "Nightly recount of the Blood Drive donors on sourcegraph.com. Merges itself once the check passes."
+          gh pr merge "$BRANCH" --auto --squash --delete-branch

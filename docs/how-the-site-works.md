@@ -50,8 +50,8 @@ The Podcasts tab is hand-edited in `index.html`; there is no data file or script
 2. After approving a repo and getting it indexed on sourcegraph.com, add it to `donors` in `data/blood-drive.json` and run `node scripts/update-blood-drive.mjs`.
 3. The script asks Sourcegraph's GraphQL API for each donor's file list, keeps the `.blood` files, and adds up their `totalLines`. **A donor missing from sourcegraph.com fails the run and changes nothing.**
 4. When the totals differ from the saved ones, it saves them with today's date and re-renders the widget between the `BLOOD_DRIVE` markers in `blood/index.html`.
-5. The "Blood Drive" GitHub workflow runs the same script every night at 09:00 UTC and pushes a commit only when the counts change, which redeploys the site.
-6. The workflow then runs `node scripts/sync-blood-bank-context.mjs`, which makes the `@justin.dorfman-zcrvm/blood-bank` search context hold exactly the donors, so the donor links on `/blood/` search every donor. It needs the `SOURCEGRAPH_TOKEN` secret (a sourcegraph.com access token that can edit the context); `--dry-run` lists the changes without making them.
+5. The "Blood Drive" GitHub workflow runs the same script every night at 09:00 UTC. When the counts change, it opens a pull request from `blood-drive/counts` with a GitHub-signed commit, starts the Check workflow on it, and turns on auto-merge, because `main` requires signed commits, pull requests, and the `check` status. The merge redeploys the site.
+6. Before it opens the pull request, the workflow also runs `node scripts/sync-blood-bank-context.mjs`, which makes the `@justin.dorfman-zcrvm/blood-bank` search context hold exactly the donors, so the donor links on `/blood/` search every donor. It needs the `SOURCEGRAPH_TOKEN` secret (a sourcegraph.com access token that can edit the context); `--dry-run` lists the changes without making them.
 
 ## Newsletter archive: old links redirect to /tncc pages built from the saved posts
 
