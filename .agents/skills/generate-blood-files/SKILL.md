@@ -18,9 +18,11 @@ From the repo root, as a background command, because GitHub code search allows 1
 node .agents/skills/generate-blood-files/scripts/find-blood-repos.mjs
 ```
 
-It needs `gh` signed in to GitHub. It caches progress under `.tmp/blood-scan/`, so a rerun after an interruption resumes. `--skip-search` reuses the last candidate list and only rescans, which takes a few minutes.
+It needs `gh` signed in to GitHub. It caches progress under `.tmp/blood-scan/`, so a rerun after an interruption resumes. `--skip-search` reuses the last candidate list and only rescans. The copy check clones every donor and new repo into `.tmp/blood-scan/clones/` (about 11 GB and 10 minutes the first time; later runs fetch).
 
-The script keeps a new repo only when it has 3 or more stars, is not a fork, has at least 50 KB of its own Blood code (files from anomalyco/blood and files first seen in an older repo do not count), is not a copy of another repo, is not a dotfiles or Nix repo, has an anomalyco-style manifest (`Package {` or `Workspace {`), and is not a SHA-256 repo, which Sourcegraph cannot clone. It skips current donors and the repos in `excluded.json`. The "What counts" list in the /blood/ widget (`renderBlock` in `scripts/blood-drive-lib.mjs`) states these rules for visitors; when a rule changes, update it there too and run `node scripts/update-blood-drive.mjs`.
+The script keeps a new repo only when it has 3 or more stars, is not a fork, is not a dotfiles or Nix repo, has an anomalyco-style manifest (`Package {` or `Workspace {`), is not a SHA-256 repo (Sourcegraph cannot clone those), and passes the copy check. It skips current donors and the repos in `excluded.json`.
+
+The copy check counts a `.blood` file as copied when it matches any version of a file in anomalyco/blood's history, shares half its text with an anomalyco/blood release (edited copies), sits in a vendor or dependency folder (`vendor/`, `third_party/`, `fork/`, `.blood/`, and so on), or was committed first by another donor or candidate. A repo fails when half or more of its Blood is copied, or when less than 50 KB of its own Blood is left. Large commits, commits whose message says vendor, import, or copy, and generated code are too common in honest ports to reject on; the script prints them as review notes for Justin. It also rechecks every donor and lists those that no longer clear the bar, such as donors that deleted their Blood; tell Justin, and drop them only with his OK. The "What counts" list in the /blood/ widget (`renderBlock` in `scripts/blood-drive-lib.mjs`) states these rules for visitors; when a rule changes, update it there too and run `node scripts/update-blood-drive.mjs`.
 
 ## 2. Give Justin both lists
 
@@ -48,7 +50,7 @@ Here's the search context config: **175 repos**, every donor plus the new ones. 
 ```
 ````
 
-Below the blocks, add a short note on the filter and name any new repos the script reports as already indexed. Leave the site unchanged at this step. When the admin list is empty, say so and still give the search context config.
+Below the blocks, add a short note on the filter, name any new repos the script reports as already indexed, and pass on its review notes and the donors that no longer clear the bar. Leave the site unchanged at this step. When the admin list is empty, say so and still give the search context config.
 
 ## 3. Add the indexed repos as donors
 

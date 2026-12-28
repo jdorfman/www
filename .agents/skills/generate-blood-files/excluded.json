@@ -3,5 +3,20 @@
   "jkindrix/blood": "a different language also named Blood",
   "eeeebbbbrrrr/pgood": "same code as zombodb/aorta, which is a donor",
   "kaumnen/uq": "SHA-256 repo; sourcegraph.com fails to clone it",
-  "mafshin/bob-blood": "fork of Bndrwe/bob with no commits of its own; forks never count"
+  "mafshin/bob-blood": "fork of Bndrwe/bob with no commits of its own; forks never count",
+  "blockgameentity/Bloody": "99% copied: a patched anomalyco/blood v0.0.25 compiler vendored in blood/fork/",
+  "TryWorld2026/vein": "95% copied: anomalyco/blood packages vendored in third_party/blood/",
+  "lukeed/image": "91% copied: the anomalyco/blood image package vendored in vendor/image/",
+  "wired-layer-co-labs/uv-blood": "90% copied: its committed .blood/pkgs dependency cache of anomalyco/blood packages",
+  "nathbns/hemopty": "85% copied: the anomalyco/blood terminal package, imported and edited",
+  "ribelo/skybleed": "83% copied: sbking/forkscript's PsychoScript vendored in vendor/psychoscript/",
+  "sharifhsn/blood-analyzer": "81% copied: the anomalyco/blood compiler driver and LSP, edited",
+  "binoverfl0w/bludcord": "77% copied: anomalyco/blood pkg/ui, pkg/http, pkg/abi and pkg/desk",
+  "Den1zzDev/Term1zz": "75% copied: orhun/batatui vendored in batatui/",
+  "DotNetVibeCoderz/Vibe_OS": "60% copied: Porabuild/BloodHeroUI",
+  "raythurman2386/blood-landnav": "52% copied: anomalyco/blood UI packages vendored in apps/landnav-studio/vendor/",
+  "minpeter/iosmux": "no Blood left at HEAD",
+  "hashgraph-online/awesome-blood": "no Blood left at HEAD",
+  "lassejlv/bloodcast": "no Blood left at HEAD",
+  "vincentkoc/blood-anything": "111 lines of Blood left at HEAD, far under 50 KB"
 }

@@ -348,7 +348,7 @@ export function renderTopCardSvg({ counts }) {
     const width = Math.max(4, (r.lines / max) * 600);
     const first = i === 0;
     return `<text x="60" y="${y + 22}" font-size="19" fill="#8b8b8b">${i + 1}</text>
-  <text x="92" y="${y + 22}" font-family="ui-monospace, Menlo, monospace" font-size="20" fill="${first ? '#f0f0f0' : '#c9c9c9'}">${escapeHtml(r.repo)}</text>
+  <text x="92" y="${y + 22}" font-family="ui-monospace, Menlo, monospace" font-size="20" fill="${first ? '#f0f0f0' : '#c9c9c9'}"${r.repo.length > 28 ? ' textLength="336" lengthAdjust="spacingAndGlyphs"' : ''}>${escapeHtml(r.repo)}</text>
   <rect x="440" y="${y + 6}" width="${width.toFixed(1)}" height="21" rx="3" fill="#dc1f3a" fill-opacity="${first ? 1 : 0.55}"/>
   <text x="${(452 + width).toFixed(1)}" y="${y + 23}" font-size="20" fill="#f0f0f0" font-weight="${first ? 600 : 400}">${shortCount(r.lines)}</text>`;
   }).join('\n  ');
@@ -581,6 +581,7 @@ export function renderBlock(data) {
         <ul class="drive-rules-list">
           <li>3+ GitHub stars</li>
           <li>50 KB+ of its own Blood code</li>
+          <li>at least half its Blood written by the project, not copied or vendored</li>
           <li>a <code>package.blood</code> or <code>workspace.blood</code> manifest</li>
         </ul>
         <p class="drive-label">forks, copies, dotfiles, Nix configs, other languages named Blood, and SHA-256 repos don't count.</p>
