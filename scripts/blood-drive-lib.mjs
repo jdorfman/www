@@ -2,6 +2,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { execFileSync } from 'child_process';
+import { createHash } from 'node:crypto';
 import { ROOT, escapeHtml } from './video-lib.mjs';
 
 export const DATA_JSON = path.join(ROOT, 'data', 'blood-drive.json');
@@ -16,10 +17,7 @@ export const DROPS_HTML = path.join(ROOT, 'blood', 'drops', 'index.html');
 const TOP_SIZE = 10;
 const PAGE_URL = 'https://www.justindorfman.com/blood/';
 const TOP_URL = 'https://www.justindorfman.com/blood/top/';
-const CARD_URL = 'https://www.justindorfman.com/assets/blood-drive-card.png';
-const TOP_CARD_URL = 'https://www.justindorfman.com/assets/blood-drive-top.png';
 const DROPS_URL = 'https://www.justindorfman.com/blood/drops/';
-const DROPS_CARD_URL = 'https://www.justindorfman.com/assets/blood-drive-drops.png';
 const ANTON_WOFF2 = path.join(ROOT, 'assets', 'fonts', 'anton.woff2');
 
 const GRAPHQL_URL = 'https://sourcegraph.com/.api/graphql';
@@ -273,6 +271,15 @@ function renderBag(fill, attrs = '') {
         </svg>`;
 }
 
+// X caches page metadata and images separately. Version both from the final PNG.
+function shareUrls(page, png) {
+  const version = createHash('sha256').update(fs.readFileSync(png)).digest('hex').slice(0, 12);
+  return {
+    url: `${page}?v=${version}`,
+    image: new URL(`/assets/${path.basename(png)}?v=${version}`, page).href,
+  };
+}
+
 // Text for the Share on X button; X unfurls the page URL into the share card
 function shareText(data) {
   const { counts } = data;
@@ -402,9 +409,8 @@ function renderSharePage({ url, anchor, image, title, description, alt, linkText
 export function renderTopPage({ counts }) {
   const top = topDonors(counts)[0];
   return renderSharePage({
-    url: TOP_URL,
+    ...shareUrls(TOP_URL, TOP_PNG),
     anchor: 'top-donors',
-    image: `${TOP_CARD_URL}?v=${counts.donors}-${counts.lines}`,
     title: 'Top Blood Drive donors',
     description: `The biggest of the ${counts.donors} public Blood repos in the Blood Drive, by lines of .blood code.`,
     alt: `Top Blood Drive donor: ${top.repo}, ${top.lines.toLocaleString('en-US')} lines of Blood`,
@@ -415,9 +421,8 @@ export function renderTopPage({ counts }) {
 // /blood/drops/, previewed by the treemap card
 export function renderDropsPage({ counts }) {
   return renderSharePage({
-    url: DROPS_URL,
+    ...shareUrls(DROPS_URL, DROPS_PNG),
     anchor: 'every-drop',
-    image: `${DROPS_CARD_URL}?v=${counts.donors}-${counts.lines}`,
     title: 'Every drop in the Blood Drive',
     description: `Every public Blood repo in the Blood Drive, sized by lines of .blood code. ${TOP_SIZE} repos hold ${topShare(counts)}% of it.`,
     alt: `Treemap of the ${counts.donors} Blood Drive donors: ${TOP_SIZE} repos hold ${topShare(counts)}% of all lines of Blood`,
@@ -499,7 +504,7 @@ function renderShelfBag(bag, open) {
 }
 
 // A filled bag's stats, shown when its shelf bag is pressed
-function renderBagStats(bag, open) {
+function renderBagStats(bag, open, shareUrl) {
   const n = (value) => value.toLocaleString('en-US');
   return `<div class="drive-bagcard" id="drive-bag-${bag.number}" role="region" aria-label="Bag ${bag.number} stats"${open ? '' : ' hidden'}>
         <div class="drive-bagcard-head"><h3 class="drive-bagcard-title"><span>bag ${bag.number}</span> · full</h3><button type="button" class="drive-bagcard-close" aria-label="Close bag ${bag.number} stats">close</button></div>
@@ -511,12 +516,13 @@ function renderBagStats(bag, open) {
           <div><dt>lines of Blood</dt><dd>${shortCount(bag.lines)}</dd></div>
         </dl>
         <p class="drive-label">biggest donor <a class="drive-repo" href="${escapeHtml(repoUrl(bag.biggest.repo))}" target="_blank" rel="noopener noreferrer">${escapeHtml(bag.biggest.repo)}</a>, ${n(bag.biggest.lines)} lines. filled by <a class="drive-repo" href="${escapeHtml(repoUrl(bag.filledBy))}" target="_blank" rel="noopener noreferrer">${escapeHtml(bag.filledBy)}</a>.</p>
-        <a class="drive-share" href="https://x.com/intent/post?text=${encodeURIComponent(bagShareText(bag))}&amp;url=${encodeURIComponent(PAGE_URL)}" target="_blank" rel="noopener noreferrer">share bag ${bag.number}</a>
+        <a class="drive-share" href="https://x.com/intent/post?text=${encodeURIComponent(bagShareText(bag))}&amp;url=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener noreferrer">share bag ${bag.number}</a>
       </div>`;
 }
 
 export function renderBlock(data) {
   const { counts, donateUrl, searchUrl } = data;
+  const { url } = shareUrls(PAGE_URL, CARD_PNG);
   const { bagSize, filled, number, inBag } = bagProgress(data);
   const remaining = bagSize - inBag;
   const done = filled.length === 0 ? '' : filled.length === 1 ? '<b>bag 1 is full.</b> ' : `<b>${filled.length} bags filled.</b> `;
@@ -552,7 +558,7 @@ export function renderBlock(data) {
       <div class="drive-goal">
         <p><span class="drive-big">${inBag}</span> <span class="drive-of">of ${bagSize} in bag ${number}</span></p>
         <p class="drive-copy">${progress}</p>
-        ${filled.map((bag) => renderBagStats(bag, bag === newest)).join('\n        ')}
+        ${filled.map((bag) => renderBagStats(bag, bag === newest, url)).join('\n        ')}
       </div>
       <dl class="drive-stats">
         <div><dt>donors (repos)</dt><dd><a class="drive-link" href="${escapeHtml(searchUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Search the ${counts.donors} donor repos on Sourcegraph">${n(counts.donors)}</a></dd></div>
@@ -562,7 +568,7 @@ export function renderBlock(data) {
       <section class="drive-top" id="top-donors" aria-labelledby="top-donors-title">
         <div class="drive-top-head">
           <h3 id="top-donors-title" class="drive-rules-title">top donors</h3>
-          <a class="drive-share" href="https://x.com/intent/post?text=${encodeURIComponent(topShareText({ counts }))}&amp;url=${encodeURIComponent(TOP_URL)}" target="_blank" rel="noopener noreferrer">share top ${TOP_SIZE}</a>
+          <a class="drive-share" href="https://x.com/intent/post?text=${encodeURIComponent(topShareText({ counts }))}&amp;url=${encodeURIComponent(shareUrls(TOP_URL, TOP_PNG).url)}" target="_blank" rel="noopener noreferrer">share top ${TOP_SIZE}</a>
         </div>
         <ol class="drive-top-list">
           ${topDonors(counts).map((r) => `<li><a class="drive-top-repo" href="${escapeHtml(repoUrl(r.repo))}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.repo)}</a><span class="drive-top-lines">${n(r.lines)}</span></li>`).join('\n          ')}
@@ -572,7 +578,7 @@ export function renderBlock(data) {
       <section class="drive-top" id="every-drop" aria-labelledby="every-drop-title">
         <div class="drive-top-head">
           <h3 id="every-drop-title" class="drive-rules-title">every drop</h3>
-          <a class="drive-share" href="https://x.com/intent/post?text=${encodeURIComponent(dropsShareText({ counts }))}&amp;url=${encodeURIComponent(DROPS_URL)}" target="_blank" rel="noopener noreferrer">share</a>
+          <a class="drive-share" href="https://x.com/intent/post?text=${encodeURIComponent(dropsShareText({ counts }))}&amp;url=${encodeURIComponent(shareUrls(DROPS_URL, DROPS_PNG).url)}" target="_blank" rel="noopener noreferrer">share</a>
         </div>
         <figure class="drive-drops" role="img" aria-label="Treemap of every donor repo sized by lines of Blood. The top ${TOP_SIZE} hold ${topShare(counts)}% of all lines.">
           <svg class="drive-drops-wide" viewBox="0 0 480 260" aria-hidden="true" font-family="'OpenMono Kinky', ui-monospace, monospace">${renderTreemap(counts, { w: 480, h: 260, font: 11, links: true })}</svg>
@@ -593,23 +599,24 @@ export function renderBlock(data) {
       <div class="drive-donate">
         <a class="drive-button" href="${escapeHtml(donateUrl)}" target="_blank" rel="noopener noreferrer">donate .blood</a>
         <p class="drive-label">built something in Blood? <a class="drive-link" href="${escapeHtml(donateUrl)}" target="_blank" rel="noopener noreferrer">add your repo</a>.</p>
-        <a class="drive-share" href="https://x.com/intent/post?text=${encodeURIComponent(shareText(data))}&amp;url=${encodeURIComponent(PAGE_URL)}" target="_blank" rel="noopener noreferrer">share on x</a>
+        <a class="drive-share" href="https://x.com/intent/post?text=${encodeURIComponent(shareText(data))}&amp;url=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer">share on x</a>
       </div>
     </section>
     ${END_MARKER}`;
 }
 
-// Point the share tags at the card; the counts in its URL make X fetch a new image when they change
+// Match the social metadata to the share button, leaving the SEO canonical URL clean.
 function renderShareMeta(html, data) {
   const { counts } = data;
   const { bagSize, filled, number, inBag } = bagProgress(data);
-  const image = `${CARD_URL}?v=${counts.donors}-${counts.lines}`;
+  const { url, image } = shareUrls(PAGE_URL, CARD_PNG);
   const progress = filled.length ? `${inBag} of ${bagSize} in bag ${number}` : `${counts.donors} of ${bagSize} donors`;
   const alt = escapeHtml(`Blood Drive: ${progress}, ${counts.lines.toLocaleString('en-US')} lines of Blood`);
   const set = (text, pattern, tag) => {
     if (!pattern.test(text)) throw new Error(`Missing ${tag} in blood/index.html`);
     return text.replace(pattern, tag);
   };
+  html = set(html, /<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`);
   html = set(html, /<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${image}">`);
   html = set(html, /<meta property="og:image:alt" content="[^"]*">/, `<meta property="og:image:alt" content="${alt}">`);
   return set(html, /<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${image}">`);

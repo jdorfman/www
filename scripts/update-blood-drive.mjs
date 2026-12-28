@@ -21,5 +21,5 @@ if (changed) {
   console.log('Blood Drive: counts unchanged');
 }
 if (changed || bagsChanged) writeData(data);
+if (changed || bagsChanged || process.argv.includes('--card') || [CARD_PNG, TOP_PNG, DROPS_PNG].some((png) => !fs.existsSync(png))) renderCards(data);
 updatePage(data);
-if (changed || process.argv.includes('--card') || [CARD_PNG, TOP_PNG, DROPS_PNG].some((png) => !fs.existsSync(png))) renderCards(data);
