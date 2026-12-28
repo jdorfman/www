@@ -2,12 +2,6 @@
   "bagSize": 300,
   "donateUrl": "https://forms.gle/g7jLQnAkaspzNr3o9",
   "searchUrl": "https://sourcegraph.com/search?q=context:%40justin.dorfman-zcrvm/blood-bank+&patternType=keyword&sm=0",
-  "searchOnly": [
-    "steveyackey/redpen",
-    "SV-stark/BloodCast",
-    "SV-stark/pageblood",
-    "tsiresymila1/vein"
-  ],
   "donors": [
     "0xCydral/blood-anything",
     "0xkernveil/BloodDB",
