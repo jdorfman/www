@@ -28,11 +28,11 @@
 ## Recent videos
 
 <!-- VIDEOS:START -->
+- [Devin vs. Sourcegraph: Who can search 5,000 repos faster?](https://www.youtube.com/watch?v=JPvBewhWhkM)
 - [Connecting Linear to Agentic Batch Changes for Safe Codebase Migrations](https://www.youtube.com/watch?v=EozxupwKG2o)
 - [The Sourcegraph changelog: what shipped in October 2026](https://www.youtube.com/watch?v=p0Fjrj09DSk)
 - [GitLab Orbit vs. Sourcegraph MCP: which context layer finds more code your agent needs?](https://www.youtube.com/watch?v=a25w5gKZsjw)
 - [Using Sourcegraph Deep Search mod plugin in Claude Code](https://www.youtube.com/watch?v=YEHd4satFHw)
-- [Introducing Agentic Batch Changes: the frontier agent for code change at scale](https://www.youtube.com/watch?v=kY0_rRtJ8BM)
 <!-- VIDEOS:END -->
 
 ## Recent articles
