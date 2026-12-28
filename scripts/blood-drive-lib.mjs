@@ -484,9 +484,9 @@ function renderHalftoneBag(fill) {
             ${fill > 0.02 ? `<rect x="10" y="${level}" width="68" height="2" fill="#ff7c83" mask="url(#drive-screen-fine)"/>` : ''}
             <ellipse cx="24" cy="${top + 26}" rx="5" ry="16" fill="#fff" opacity="0.75" mask="url(#drive-screen)"/>
           </g>
+          <line x1="44" y1="${top + height}" x2="44" y2="150" class="bag-line"/>
           <rect x="10" y="${top}" width="68" height="${height}" rx="14" class="bag-rim"/>
           ${ticks}
-          <line x1="44" y1="${top + height}" x2="44" y2="150" class="bag-line"/>
         </svg>`;
 }
 
@@ -536,6 +536,10 @@ export function renderBlock(data) {
       ${WIDGET_DEFS}
       <div class="drive-head">
         <h2 id="drive-title" class="drive-title"><span>blood</span> drive</h2>
+        <button type="button" class="drive-download" hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg>
+          download PNG
+        </button>
         <p class="drive-updated">last change ${formatDate(counts.updatedAt).toLowerCase()} · checked nightly</p>
       </div>
       <div class="drive-iv">
