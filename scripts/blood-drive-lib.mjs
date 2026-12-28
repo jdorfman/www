@@ -161,9 +161,9 @@ function shortCount(value) {
 
 const SEARCH_CONTEXT = '@justin.dorfman-zcrvm/blood-bank';
 
-// Make the blood-bank search context hold exactly the donors, keeping its name, description, visibility, and query.
+// Sync the requested repos, keeping the context's name, description, visibility, and query.
 // Returns the repos added and removed; with dryRun it only reports them.
-export async function syncSearchContext(donors, { dryRun = false } = {}) {
+export async function syncSearchContext(repos, { dryRun = false } = {}) {
   const { searchContextBySpec: context } = await graphql(
     `query ($spec: String!) { searchContextBySpec(spec: $spec) { id name description public query viewerCanManage repositories { repository { name } } } }`,
     { spec: SEARCH_CONTEXT },
@@ -171,7 +171,7 @@ export async function syncSearchContext(donors, { dryRun = false } = {}) {
   if (!context) throw new Error(`Search context ${SEARCH_CONTEXT} not found`);
 
   const key = (name) => name.toLowerCase();
-  const wanted = new Map(donors.map((repo) => [key(`github.com/${repo}`), `github.com/${repo}`]));
+  const wanted = new Map(repos.map((repo) => [key(`github.com/${repo}`), `github.com/${repo}`]));
   const current = new Map(context.repositories.map((r) => [key(r.repository.name), r.repository.name]));
   const added = [...wanted].filter(([k]) => !current.has(k)).map(([, name]) => name);
   const removed = [...current].filter(([k]) => !wanted.has(k)).map(([, name]) => name);
