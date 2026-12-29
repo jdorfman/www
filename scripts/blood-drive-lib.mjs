@@ -252,23 +252,12 @@ function bagProgress({ bagSize, bags = [], joined = {}, donors, counts }) {
   return { bagSize, filled, number: bags.length + 1, inBag: donors.filter((repo) => !bagged.has(repo)).length };
 }
 
-// The share card's IV bag; attrs places it inside the card
-function renderBag(fill, attrs = '') {
-  const top = 28;
-  const height = 96;
-  const level = top + height * (1 - fill);
-  const ticks = [0.25, 0.5, 0.75]
-    .map((t) => `<line x1="62" x2="74" y1="${top + height * t}" y2="${top + height * t}" class="bag-tick"/>`)
-    .join('');
-  return `<svg class="drive-bag" viewBox="0 0 88 150"${attrs}>
-          <defs><clipPath id="bag-clip"><rect x="10" y="${top}" width="68" height="${height}" rx="14"/></clipPath></defs>
-          <rect x="36" y="2" width="16" height="14" rx="3" class="bag-port"/>
-          <line x1="44" y1="16" x2="44" y2="${top}" class="bag-port"/>
-          <rect x="10" y="${top}" width="68" height="${height}" rx="14" class="bag-body"/>
-          <rect x="10" y="${level.toFixed(1)}" width="68" height="${(top + height - level).toFixed(1)}" class="bag-blood" clip-path="url(#bag-clip)"/>
-          ${ticks}
-          <line x1="44" y1="${top + height}" x2="44" y2="150" class="bag-line"/>
-        </svg>`;
+// Progress copy shared by the widget and the landscape social card.
+function progressText({ bagSize, inBag, number }) {
+  const remaining = bagSize - inBag;
+  return number === 1
+    ? `${remaining} more public Blood ${remaining === 1 ? 'repo' : 'repos'} to fill bag 1.`
+    : `${remaining} more to fill bag ${number}.`;
 }
 
 // X caches page metadata and images separately. Version both from the final PNG.
@@ -313,11 +302,6 @@ function renderCardFrame(body) {
   <style>
     @font-face { font-family: 'Anton'; src: url(data:font/woff2;base64,${anton}) format('woff2'); }
     .anton { font-family: 'Anton', Impact, sans-serif; }
-    .bag-port { fill: none; stroke: #2a2a30; stroke-width: 2; }
-    .bag-body { fill: #151518; stroke: #3a3a42; stroke-width: 2; }
-    .bag-blood { fill: #dc1f3a; }
-    .bag-tick { stroke: #8b8b8b; stroke-width: 1; }
-    .bag-line { stroke: #dc1f3a; stroke-width: 4; vector-effect: non-scaling-stroke; }
   </style>
   <filter id="ink" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.025 0.0325" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G"/></filter>
   <rect width="1200" height="630" fill="#151518"/>
@@ -332,18 +316,42 @@ function renderCardFrame(body) {
 `;
 }
 
-// The bag card, the /blood og:image
+// The download's landscape counterpart: one row of totals leaves room for the logo.
 export function renderCardSvg(data) {
   const { counts } = data;
-  const { bagSize, filled, number, inBag } = bagProgress(data);
-  const n = (value) => value.toLocaleString('en-US');
+  const progress = bagProgress(data);
+  const { bagSize, number, inBag } = progress;
+  const font = (file) => fs.readFileSync(path.join(ROOT, 'assets', 'fonts', file)).toString('base64');
   const stat = (x, value, label) =>
-    `<text x="${x}" y="405" class="anton" font-size="46" fill="#f0f0f0">${value}</text><text x="${x}" y="437" font-size="20" fill="#8b8b8b">${label}</text>`;
-  return renderCardFrame(`<text x="60" y="124" class="anton" font-size="64" fill="#f0f0f0" letter-spacing="0.5">${(counts.lines / 1e6).toFixed(1)}M LINES OF BLOOD</text>
-  ${renderBag(inBag / bagSize, ' x="96" y="152" width="211" height="360"')}
-  <text x="400" y="300" class="anton" font-size="150" fill="#dc1f3a">${inBag}</text>
-  <text x="${412 + String(inBag).length * 76}" y="300" class="anton" font-size="56" fill="#f0f0f0">/ ${bagSize} ${filled.length ? `IN BAG ${number}` : 'DONORS'}</text>
-  ${stat(400, n(counts.lines), 'lines of Blood')}${stat(700, n(counts.files), '.blood files')}`);
+    `<text x="${x}" y="523" class="head" font-size="54">${value.toLocaleString('en-US')}</text><text x="${x}" y="563">${label}</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Kinky" font-size="22" fill="#aaa">
+  <style>
+    @font-face { font-family: Anton; src: url(data:font/woff2;base64,${font('anton.woff2')}); }
+    @font-face { font-family: Cond; src: url(data:font/woff2;base64,${font('openmono-cond-500.woff2')}); }
+    @font-face { font-family: Kinky; src: url(data:font/woff2;base64,${font('openmono-kinky-400.woff2')}); }
+    .head { font-family: Cond; fill: #f0f0f0; }
+    .bag-rim { fill: none; stroke: #edece7; stroke-width: 1.5; }
+    .bag-body { fill: #0a0a0a; }
+    .bag-tick { stroke: white; stroke-width: 1.2; }
+    .bag-line { stroke: #dc1f3a; stroke-width: 2; }
+  </style>
+  ${WIDGET_DEFS}
+  <rect width="1200" height="630" fill="#151518"/>
+  <g fill="#dc1f3a">
+    <path d="M 494.75 307.36 A 20 20 0 0 1 529.25 307.36 L 648.24 510 A 158 158 0 1 1 375.76 510 Z" transform="translate(378 26) scale(${73 / 450.54}) translate(-354 -297.48)"/>
+    <text x="444" y="99" font-family="Anton" font-size="84">BLOOD BANK</text>
+  </g>
+  <rect x="40" y="126" width="1120" height="474" rx="18" fill="#0a0a0a" stroke="#303030" stroke-width="2"/>
+  <text x="82" y="190" class="head" font-size="46"><tspan fill="#dc1f3a">blood</tspan> drive</text>
+  <text x="1118" y="190" text-anchor="end" font-size="24">last change ${formatDate(counts.updatedAt).toLowerCase()} · checked nightly</text>
+  <path d="M82 220H1118 M318 453H1118" stroke="#303030" stroke-width="2"/>
+  ${renderHalftoneBag(inBag / bagSize, ' x="76" y="240" width="211.2" height="360"')}
+  <text x="318" y="352"><tspan class="head" font-size="128">${inBag}</tspan><tspan dx="24" font-size="36">of ${bagSize} in bag ${number}</tspan></text>
+  <text x="318" y="414" font-size="28">${progressText(progress)}</text>
+  ${stat(318, counts.donors, 'donors (repos)')}
+  ${stat(532, counts.files, 'units (.blood files)')}
+  ${stat(826, counts.lines, 'lines of Blood')}
+</svg>`;
 }
 
 // The top donors leaderboard card, the /blood/top/ og:image
@@ -472,13 +480,13 @@ const WIDGET_DEFS = `<svg class="drive-defs" aria-hidden="true" width="0" height
       </svg>`;
 
 // The widget's IV bag: halftone glass and dithered, glossy blood filled to fill (0 to 1)
-function renderHalftoneBag(fill) {
+function renderHalftoneBag(fill, attrs = '') {
   const top = 28;
   const height = 96;
   const level = (top + height * (1 - fill)).toFixed(1);
   const depth = (top + height - level).toFixed(1);
   const ticks = [0.25, 0.5, 0.75].map((t) => `<line x1="62" x2="72" y1="${top + height * t}" y2="${top + height * t}" class="bag-tick"/>`).join('');
-  return `<svg class="drive-bag" viewBox="0 0 88 150">
+  return `<svg class="drive-bag" viewBox="0 0 88 150"${attrs}>
           <rect x="36" y="2" width="16" height="14" rx="3" class="bag-rim"/>
           <line x1="44" y1="16" x2="44" y2="${top}" class="bag-rim"/>
           <rect x="10" y="${top}" width="68" height="${height}" rx="14" class="bag-body"/>
@@ -523,12 +531,10 @@ function renderBagStats(bag, open, shareUrl) {
 export function renderBlock(data) {
   const { counts, donateUrl, searchUrl } = data;
   const { url } = shareUrls(PAGE_URL, CARD_PNG);
-  const { bagSize, filled, number, inBag } = bagProgress(data);
-  const remaining = bagSize - inBag;
+  const bag = bagProgress(data);
+  const { bagSize, filled, number, inBag } = bag;
   const done = filled.length === 0 ? '' : filled.length === 1 ? '<b>bag 1 is full.</b> ' : `<b>${filled.length} bags filled.</b> `;
-  const progress = filled.length
-    ? `${done}${remaining} more to fill bag ${number}. tap a full bag for its stats.`
-    : `${remaining} more public Blood ${remaining === 1 ? 'repo' : 'repos'} to fill bag 1.`;
+  const progress = `${done}${progressText(bag)}${filled.length ? ' tap a full bag for its stats.' : ''}`;
   const n = (value) => value.toLocaleString('en-US');
   // The newest full bag starts open
   const newest = filled.at(-1);
@@ -608,10 +614,9 @@ export function renderBlock(data) {
 // Match the social metadata to the share button, leaving the SEO canonical URL clean.
 function renderShareMeta(html, data) {
   const { counts } = data;
-  const { bagSize, filled, number, inBag } = bagProgress(data);
+  const { bagSize, number, inBag } = bagProgress(data);
   const { url, image } = shareUrls(PAGE_URL, CARD_PNG);
-  const progress = filled.length ? `${inBag} of ${bagSize} in bag ${number}` : `${counts.donors} of ${bagSize} donors`;
-  const alt = escapeHtml(`Blood Drive: ${progress}, ${counts.lines.toLocaleString('en-US')} lines of Blood`);
+  const alt = escapeHtml(`Blood Drive: ${inBag} of ${bagSize} in bag ${number}. ${counts.donors} donors, ${counts.files.toLocaleString('en-US')} .blood files, ${counts.lines.toLocaleString('en-US')} lines of Blood.`);
   const set = (text, pattern, tag) => {
     if (!pattern.test(text)) throw new Error(`Missing ${tag} in blood/index.html`);
     return text.replace(pattern, tag);
