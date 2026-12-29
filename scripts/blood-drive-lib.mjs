@@ -31,6 +31,11 @@ const DONOR_EXCLUSIONS = {
   'ferdiunal/vein': ['pkg/brotli/**'],
   'lassejlv/blood-blender': ['pkg/abi/**', 'pkg/ui/**', 'pkg/ui.*/**'],
   'lordemonad/bloodsynth': ['pkg/audio/**'],
+  'mweinbach/apple-silicon-port-factory': [
+    'blood/packages/port-manifest/api_sets_data.blood',
+    'blood/packages/port-manifest/crt_forwards_data.blood',
+    'blood/packages/port-manifest/d3dx_forwards_data.blood',
+  ],
   'nicosuave/iceblood': ['pkg/arrow/**', 'pkg/bitmap/**', 'pkg/lz4/**', 'pkg/parquet/**', 'pkg/time/**', 'pkg/tls/**', 'pkg/zstd/**'],
   'ryuzcorp/bless': ['pkg/regex/**', 'pkg/rsa/**', 'pkg/brotli/**'],
   'vjeux/stlaplus': [

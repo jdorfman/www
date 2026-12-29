@@ -776,13 +776,13 @@
   },
   "counts": {
     "donors": 384,
-    "files": 101574,
-    "lines": 32005301,
+    "files": 101571,
+    "lines": 32002145,
     "repos": [
       {
         "repo": "mweinbach/apple-silicon-port-factory",
-        "files": 5753,
-        "lines": 3882669
+        "files": 5750,
+        "lines": 3879513
       },
       {
         "repo": "voidfab/bloodmagic",
