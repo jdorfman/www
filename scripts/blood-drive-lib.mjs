@@ -542,9 +542,9 @@ export function renderBlock(data) {
       ${WIDGET_DEFS}
       <div class="drive-head">
         <h2 id="drive-title" class="drive-title"><span>blood</span> drive</h2>
-        <button type="button" class="drive-download" hidden>
+        <button type="button" class="drive-download" aria-label="Download PNG" hidden>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg>
-          download PNG
+          PNG
         </button>
         <p class="drive-updated">last change ${formatDate(counts.updatedAt).toLowerCase()} · checked nightly</p>
       </div>

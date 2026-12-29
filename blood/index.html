@@ -211,7 +211,7 @@
     }
 
     .bank-intro {
-      margin-top: 1.25rem;
+      margin-block: 1.25rem;
       font-size: 1.0625rem;
       color: var(--muted-foreground);
       text-wrap: pretty;
@@ -235,7 +235,6 @@
       --drive-text: 'OpenMono Kinky', 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
       --drive-head: 'OpenMono Cond', var(--drive-text);
       position: relative;
-      margin-top: 2.5rem;
       padding: 1.5rem;
       border: 1px solid var(--rule);
       border-radius: 0.5rem;
@@ -796,7 +795,7 @@
     }
 
     .bank-disclaimer {
-      margin-top: 1.5rem;
+      margin-top: 1.25rem;
       font-size: 0.75rem;
       line-height: 1.5;
       color: var(--muted-foreground);
@@ -870,9 +869,9 @@
       </svg>
       <div class="drive-head">
         <h2 id="drive-title" class="drive-title"><span>blood</span> drive</h2>
-        <button type="button" class="drive-download" hidden>
+        <button type="button" class="drive-download" aria-label="Download PNG" hidden>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg>
-          download PNG
+          PNG
         </button>
         <p class="drive-updated">last change dec 28, 2026 · checked nightly</p>
       </div>
