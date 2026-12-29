@@ -42,17 +42,16 @@ jobs:
           fi
           gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH" > /dev/null 2>&1 || true
           gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/$BRANCH" -f sha="$GITHUB_SHA" > /dev/null
-          jq -n --arg repo "$GITHUB_REPOSITORY" --arg branch "$BRANCH" --arg head "$GITHUB_SHA" \
-            --arg data "$(base64 -w0 data/blood-drive.json)" --arg page "$(base64 -w0 blood/index.html)" \
-            --arg card "$(base64 -w0 assets/blood-drive-card.png)" \
-            --arg top "$(base64 -w0 assets/blood-drive-top.png)" --arg toppage "$(base64 -w0 blood/top/index.html)" \
-            --arg drops "$(base64 -w0 assets/blood-drive-drops.png)" --arg dropspage "$(base64 -w0 blood/drops/index.html)" \
+          # Pass file contents through stdin: the encoded page exceeds Linux's per-argument limit.
+          node -e 'console.log(JSON.stringify(process.argv.slice(1).map(path => ({
+            path, contents: require("node:fs").readFileSync(path, "base64")
+          }))))' data/blood-drive.json blood/index.html blood/top/index.html blood/drops/index.html \
+            assets/blood-drive-{card,top,drops}.png \
+          | jq --arg repo "$GITHUB_REPOSITORY" --arg branch "$BRANCH" --arg head "$GITHUB_SHA" \
             '{query: "mutation ($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }",
               variables: {input: {branch: {repositoryNameWithOwner: $repo, branchName: $branch}, expectedHeadOid: $head,
                 message: {headline: "Update Blood Drive counts"},
-                fileChanges: {additions: [{path: "data/blood-drive.json", contents: $data}, {path: "blood/index.html", contents: $page}, {path: "assets/blood-drive-card.png", contents: $card},
-                  {path: "assets/blood-drive-top.png", contents: $top}, {path: "blood/top/index.html", contents: $toppage},
-                  {path: "assets/blood-drive-drops.png", contents: $drops}, {path: "blood/drops/index.html", contents: $dropspage}]}}}}' \
+                fileChanges: {additions: .}}}}' \
             | gh api graphql --input - --jq .data.createCommitOnBranch.commit.oid > /tmp/oid
           gh api "repos/$GITHUB_REPOSITORY/statuses/$(cat /tmp/oid)" -f state=success -f context=check \
             -f description="scripts/check.mjs passed in the Blood Drive run" \
