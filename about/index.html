@@ -285,7 +285,7 @@
 
     /* About page */
     .about {
-      max-width: 40rem;
+      max-width: 44rem;
       margin: 0 auto;
       padding: 8rem 1.5rem 2rem;
     }
@@ -320,7 +320,7 @@
     .about-bio p,
     .about-section p,
     .timeline {
-      color: var(--muted-foreground);
+      color: var(--foreground);
       text-wrap: pretty;
     }
 
@@ -334,8 +334,15 @@
       color: var(--accent);
     }
 
-    .about-bio a:hover,
-    .about-section p a:hover {
+    /* Links inside sentences are underlined; link-only rows stay plain */
+    .about-bio a,
+    .about-section p:not(.about-more, .logo-links, .about-handles) a {
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .about-more a:hover,
+    .logo-links a:hover {
       text-decoration: underline;
     }
 
@@ -344,7 +351,7 @@
     }
 
     .about-section-title {
-      font-size: 1.25rem;
+      font-size: 1.5rem;
       font-weight: 600;
       margin-bottom: 1rem;
     }
@@ -450,7 +457,7 @@
       margin-top: 0;
     }
 
-    .about-handles {
+    .about-section .about-handles {
       margin-top: 1rem;
       font-size: 0.875rem;
       color: var(--muted-foreground);
