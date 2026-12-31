@@ -56,7 +56,7 @@ export function writeData(data) {
 
 // Run one GraphQL query against sourcegraph.com and fail loudly on any error.
 // Sends SOURCEGRAPH_TOKEN when it is set; reads work anonymously, search context edits need it.
-async function graphql(query, variables, recover) {
+async function graphql(query, variables, recover, attempt = 0) {
   const headers = { 'Content-Type': 'application/json' };
   if (process.env.SOURCEGRAPH_TOKEN) headers.Authorization = `token ${process.env.SOURCEGRAPH_TOKEN}`;
   const response = await fetch(GRAPHQL_URL, {
@@ -64,6 +64,15 @@ async function graphql(query, variables, recover) {
     headers,
     body: JSON.stringify({ query, variables }),
   });
+  if (response.status === 429 && !query.trimStart().startsWith('mutation')) {
+    const retry = response.headers.get('retry-after') ?? '60';
+    const ms = /^\d+$/.test(retry) ? Number(retry) * 1000 : Date.parse(retry) - Date.now();
+    if (attempt >= 2 || !Number.isFinite(ms) || ms > 60000) {
+      throw new Error(`Sourcegraph rate limit (429), Retry-After: ${retry}. Rerun to resume saved counts.`);
+    }
+    await new Promise((resolve) => setTimeout(resolve, Math.max(0, ms)));
+    return graphql(query, variables, recover, attempt + 1);
+  }
   if (!response.ok) throw new Error(`Sourcegraph GraphQL request failed (${response.status})`);
   const body = await response.json();
   if (body.errors && !body.errors.every((error) => recover?.(error))) {
@@ -108,12 +117,62 @@ async function excludedByAttributes(repo, commit, files) {
   }
 }
 
-// Count one donor's .blood files and their lines at the default branch on sourcegraph.com
-async function countRepo(repo) {
+// Check the whole list before downloading blobs. A registered mirror may still lack HEAD.
+export async function sourcegraphHeads(repos) {
+  const heads = new Map();
+  for (let i = 0; i < repos.length; i += 30) {
+    const batch = repos.slice(i, i + 30);
+    const fields = batch.map((repo, j) => `r${j}: repository(name: ${JSON.stringify(`github.com/${repo}`)}) { isFork mirrorInfo { cloned lastError } commit(rev: "HEAD") { oid } }`);
+    const data = await graphql(`{ ${fields.join(' ')} }`, undefined, error =>
+      error.path?.[1] === 'commit' && /^repository \d+ does not exist$/.test(error.message));
+    for (const [j, repo] of batch.entries()) {
+      const result = data[`r${j}`];
+      if (result === undefined) throw new Error(`Incomplete Sourcegraph response for ${repo}`);
+      const oid = result?.mirrorInfo?.cloned ? result.commit?.oid : undefined;
+      heads.set(repo, { oid, fork: result?.isFork, error: oid ? null : result?.mirrorInfo?.lastError?.slice(0, 100) || 'no HEAD' });
+    }
+  }
+  return heads;
+}
+
+// Only follow a public GitHub redirect when both paths resolve to the same repository ID.
+export async function donorHeads(data) {
+  const heads = await sourcegraphHeads(data.donors);
+  const missing = data.donors.filter(repo => !heads.get(repo).oid);
+  const lookup = (repo) => JSON.parse(execFileSync('gh', ['api', `repos/${repo}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }));
+  for (const repo of missing) {
+    let target;
+    try {
+      target = lookup(repo);
+      if (target.full_name === repo || target.private || target.fork || !target.id || lookup(target.full_name).id !== target.id) continue;
+    } catch {
+      console.warn(`Could not verify ${repo} on GitHub`);
+      continue;
+    }
+    const name = target.full_name;
+    const existing = [...data.donors, ...(data.indexOnly ?? []), ...Object.keys(data.joined), ...data.bags.flatMap(b => b.donors)];
+    if (DONOR_EXCLUSIONS[repo.toLowerCase()] || existing.some(r => r !== repo && r.toLowerCase() === name.toLowerCase())) {
+      throw new Error(`Review rename ${repo} → ${name}: existing history or counting rules`);
+    }
+    console.log(`Verified rename: ${repo} → ${name}`);
+    data.donors[data.donors.indexOf(repo)] = name;
+    if (data.joined[repo]) {
+      data.joined[name] = data.joined[repo];
+      delete data.joined[repo];
+    }
+    for (const bag of data.bags) bag.donors = bag.donors.map(r => r === repo ? name : r);
+  }
+  const renamed = data.donors.filter(repo => !heads.has(repo));
+  for (const [repo, head] of await sourcegraphHeads(renamed)) heads.set(repo, head);
+  return heads;
+}
+
+// Pin all reads to the revision checked above, even if HEAD advances mid-count.
+async function countRepo(repo, oid) {
   const name = `github.com/${repo}`;
-  const listing = await graphql(`{ repository(name: ${JSON.stringify(name)}) { isFork commit(rev: "HEAD") { oid fileNames } } }`);
+  const listing = await graphql(`{ repository(name: ${JSON.stringify(name)}) { isFork commit(rev: "${oid}") { oid fileNames } } }`);
   const commit = listing.repository?.commit;
-  if (!commit) throw new Error(`${repo} is not on sourcegraph.com yet. Get it indexed or remove it from data/blood-drive.json.`);
+  if (commit?.oid !== oid) throw new Error(`Cannot read ${repo}@${oid}`);
   if (listing.repository.isFork) throw new Error(`${repo} is a fork, and forks don't count. Remove it from data/blood-drive.json.`);
 
   const candidates = commit.fileNames.filter((file) => file.endsWith('.blood') && !EXCLUDED_DIR.test(file));
@@ -156,16 +215,36 @@ async function countRepo(repo) {
 }
 
 // Totals across every donor, plus each donor's counts from biggest to smallest; throws rather than returning a partial count
-export async function fetchCounts(donors) {
+export async function fetchCounts(donors, cacheDir, heads) {
+  heads ??= await sourcegraphHeads(donors);
+  const blocked = donors.filter(repo => !heads.get(repo)?.oid || heads.get(repo).fork);
+  if (blocked.length) throw new Error('Cannot recount: ' + blocked.map(repo => `${repo}: ${heads.get(repo)?.fork ? 'fork' : heads.get(repo)?.error}`).join('; '));
+  if (new Set(donors.map(r => r.toLowerCase())).size !== donors.length) throw new Error('Duplicate donor');
+  if (cacheDir) fs.mkdirSync(cacheDir, { recursive: true });
+  const rules = createHash('sha256').update(fs.readFileSync(new URL(import.meta.url))).digest('hex');
   let files = 0;
   let lines = 0;
   const repos = [];
   for (const repo of donors) {
-    const counts = await countRepo(repo);
+    const { oid } = heads.get(repo);
+    const file = cacheDir && path.join(cacheDir, encodeURIComponent(repo) + '.json');
+    const saved = file && fs.existsSync(file) && JSON.parse(fs.readFileSync(file, 'utf8'));
+    let counts;
+    if (saved?.oid === oid && saved.rules === rules) {
+      counts = saved.counts;
+    } else {
+      counts = await countRepo(repo, oid);
+      if (file) {
+        fs.writeFileSync(`${file}.${process.pid}`, JSON.stringify({ oid, rules, counts }));
+        fs.renameSync(`${file}.${process.pid}`, file);
+      }
+    }
     files += counts.files;
     lines += counts.lines;
     repos.push({ repo, ...counts });
   }
+  const empty = repos.filter(r => !r.files);
+  if (empty.length) throw new Error(`No countable Blood at HEAD: ${empty.map(r => r.repo).join(', ')}. Review before removing donors.`);
   repos.sort((a, b) => b.lines - a.lines || a.repo.localeCompare(b.repo));
   return { donors: donors.length, files, lines, repos };
 }

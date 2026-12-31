@@ -13,34 +13,44 @@ permissions:
 
 jobs:
   count:
+    if: github.ref == 'refs/heads/main'
+    concurrency: blood-drive-counts
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+      - run: node --test scripts/blood-drive.test.mjs
+      - uses: actions/cache/restore@v6
+        with:
+          path: .tmp/blood-counts
+          key: blood-counts-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: blood-counts-
       # Also re-renders the share cards (assets/blood-drive-card.png, -top.png, -drops.png) with the runner's Chrome when the counts change
       - run: node scripts/update-blood-drive.mjs
         env:
+          GH_TOKEN: ${{ github.token }}
           SOURCEGRAPH_TOKEN: ${{ secrets.SOURCEGRAPH_TOKEN }}
+      - uses: actions/cache/save@v6
+        if: always() && hashFiles('.tmp/blood-counts/*.json') != ''
+        with:
+          path: .tmp/blood-counts
+          key: blood-counts-${{ github.run_id }}-${{ github.run_attempt }}
       - run: node scripts/check.mjs
-      - name: Sync the blood-bank search context with the donors
-        run: node scripts/sync-blood-bank-context.mjs
-        env:
-          SOURCEGRAPH_TOKEN: ${{ secrets.SOURCEGRAPH_TOKEN }}
       # main requires signed commits, pull requests, and the check status, so new counts go through a pull request:
       # an API-created commit (GitHub signs it), a check status from the check.mjs run above, and auto-merge.
       # Pull requests opened with this token start no workflows, so the Check workflow cannot report it.
       - name: Open a pull request with the new counts
         env:
           GH_TOKEN: ${{ github.token }}
-          BRANCH: blood-drive/counts
+          BRANCH: blood-drive/counts-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
           if git diff --quiet; then
             echo "No change"
             exit 0
           fi
-          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH" > /dev/null 2>&1 || true
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
           gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/$BRANCH" -f sha="$GITHUB_SHA" > /dev/null
           # Pass file contents through stdin: the encoded page exceeds Linux's per-argument limit.
           node -e 'console.log(JSON.stringify(process.argv.slice(1).map(path => ({
@@ -58,4 +68,27 @@ jobs:
             -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > /dev/null
           gh pr create --base main --head "$BRANCH" --title "Update Blood Drive counts" \
             --body "Nightly recount of the Blood Drive donors on sourcegraph.com. Merges itself once the check passes."
-          gh pr merge "$BRANCH" --auto --squash --delete-branch
+          # GitHub rejects enabling auto-merge once a PR is already clean.
+          merge=(gh pr merge "$BRANCH" --match-head-commit "$(cat /tmp/oid)" --squash --delete-branch)
+          for attempt in {1..5}; do
+            state=$(gh pr view "$BRANCH" --json mergeStateStatus --jq .mergeStateStatus)
+            [[ "$state" == UNKNOWN ]] || break
+            sleep 2
+          done
+          case "$state" in
+            CLEAN) "${merge[@]}" ;;
+            BLOCKED)
+              if ! "${merge[@]}" --auto; then
+                # The required check may have finished between view and merge.
+                test "$(gh pr view "$BRANCH" --json mergeStateStatus --jq .mergeStateStatus)" = CLEAN
+                "${merge[@]}"
+              fi ;;
+            *) echo "Review $BRANCH: $state"; exit 1 ;;
+          esac
+      - name: Sync only donors merged into main
+        run: |
+          git fetch origin main
+          git restore --source=FETCH_HEAD data/blood-drive.json
+          node scripts/sync-blood-bank-context.mjs
+        env:
+          SOURCEGRAPH_TOKEN: ${{ secrets.SOURCEGRAPH_TOKEN }}

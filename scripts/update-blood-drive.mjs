@@ -4,10 +4,21 @@
 // Dates new donors and closes each bag of bagSize donors as it fills.
 // Re-renders the share cards when the counts change; pass --card to re-render them anyway, such as after a design change.
 import fs from 'fs';
-import { readData, writeData, fetchCounts, fillBags, updatePage, renderCards, CARD_PNG, TOP_PNG, DROPS_PNG } from './blood-drive-lib.mjs';
+import { readData, writeData, donorHeads, fetchCounts, fillBags, updatePage, renderCards, CARD_PNG, TOP_PNG, DROPS_PNG } from './blood-drive-lib.mjs';
 
 const data = readData();
-const counts = await fetchCounts(data.donors);
+const heads = await donorHeads(data);
+if (process.argv.includes('--preflight')) {
+  for (const repo of data.donors) {
+    const head = heads.get(repo);
+    if (head.oid && !head.fork) continue;
+    console.error(`${repo}: ${head.fork ? 'fork' : head.error}`);
+    process.exitCode = 1;
+  }
+  if (!process.exitCode) console.log(`Verified ${data.donors.length} non-fork Sourcegraph HEADs`);
+  process.exit(process.exitCode ?? 0);
+}
+const counts = await fetchCounts(data.donors, '.tmp/blood-counts', heads);
 const bagsChanged = fillBags(data);
 const old = data.counts;
 const { donors, files, lines } = counts;

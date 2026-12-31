@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 import { fetchCounts } from './blood-drive-lib.mjs';
 
@@ -19,6 +22,7 @@ test('count original tests and packages, excluding dependencies and generated ou
   t.mock.method(globalThis, 'fetch', async (_, options) => {
     const { query } = JSON.parse(options.body);
     const commit = { oid: 'abc', fileNames: Object.keys(files) };
+    if (query.includes('mirrorInfo')) return Response.json({ data: { r0: { mirrorInfo: { cloned: true }, commit } } });
     for (const [, alias = 'blob', file] of query.matchAll(/(?:(\w+):\s*)?blob\(path:\s*"([^"]+)"\)/g)) {
       const content = files[file];
       commit[alias] = { content, totalLines: content.split('\n').length - 1 };
@@ -27,4 +31,41 @@ test('count original tests and packages, excluding dependencies and generated ou
   });
   const counts = await fetchCounts(['owner/editor']);
   assert.deepEqual(counts.repos, [{ repo: 'owner/editor', files: 3, lines: 4 }]);
+});
+
+test('report missing, uncloned and forked donors together without returning partial totals', async t => {
+  t.mock.method(globalThis, 'fetch', async () => Response.json({
+    errors: [{ path: ['r1', 'commit'], message: 'repository 123 does not exist' }],
+    data: {
+      r0: null,
+      r1: { mirrorInfo: { cloned: false, lastError: 'clone failed' }, commit: null },
+      r2: { isFork: true, mirrorInfo: { cloned: true }, commit: { oid: 'abc' } },
+    },
+  }));
+  await assert.rejects(fetchCounts(['a/one', 'b/two', 'c/three']), /a\/one: no HEAD; b\/two: clone failed; c\/three: fork/);
+});
+
+test('resume after rate limiting, counting only changed revisions and rejecting empty donors', async t => {
+  const cache = fs.mkdtempSync(path.join(os.tmpdir(), 'counts-'));
+  t.after(() => fs.rmSync(cache, { recursive: true }));
+  const donors = ['a/one', 'b/two'];
+  let revision = 'abc';
+  let limited = true;
+  const head = oid => ({ mirrorInfo: { cloned: true }, commit: { oid } });
+  t.mock.method(globalThis, 'fetch', async (_, options) => {
+    const { query } = JSON.parse(options.body);
+    if (query.includes('mirrorInfo')) return Response.json({ data: { r0: head(revision), r1: head('def') } });
+    const oid = query.match(/commit\(rev: "(\w+)"/)[1];
+    if (limited && oid === 'def') return new Response(null, { status: 429, headers: { 'retry-after': '3587' } });
+    if (!limited && oid === 'abc') throw new Error('Unchanged commit was fetched again');
+    const commit = { oid, fileNames: oid === 'aaa' ? [] : ['file.blood'], f0: { content: 'code', totalLines: oid === 'abc' ? 3 : 8 } };
+    return Response.json({ data: { repository: { commit } } });
+  });
+  await assert.rejects(fetchCounts(donors, cache), /Retry-After: 3587/);
+  limited = false;
+  assert.equal((await fetchCounts(donors, cache)).lines, 11);
+  revision = 'bbb';
+  assert.equal((await fetchCounts(donors, cache)).lines, 16);
+  revision = 'aaa';
+  await assert.rejects(fetchCounts(donors, cache), /No countable Blood at HEAD: a\/one/);
 });
