@@ -10,12 +10,14 @@ const data = readData();
 const counts = await fetchCounts(data.donors);
 const bagsChanged = fillBags(data);
 const old = data.counts;
-const changed =
-  old.donors !== counts.donors || old.files !== counts.files || old.lines !== counts.lines ||
-  JSON.stringify(old.repos) !== JSON.stringify(counts.repos);
+const { donors, files, lines } = counts;
+const totalsChanged = old.donors !== donors || old.files !== files || old.lines !== lines;
+const changed = totalsChanged || JSON.stringify(old.repos) !== JSON.stringify(counts.repos);
 
 if (changed) {
-  data.counts = { ...counts, updatedAt: new Date().toISOString().slice(0, 10) };
+  const at = new Date().toISOString();
+  if (totalsChanged) data.history.push({ at, donors, files, lines });
+  data.counts = { ...counts, updatedAt: at.slice(0, 10) };
   console.log(`Blood Drive: ${counts.donors} donors, ${counts.files} files, ${counts.lines} lines, ${data.bags.length} bags filled`);
 } else {
   console.log('Blood Drive: counts unchanged');
