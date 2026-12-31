@@ -16,7 +16,6 @@
     "aarushvan/Aorta",
     "abdelkareemkobo/hexengine",
     "acifani/vita",
-    "acsandmann/riftborders",
     "adiabatic/abbots-morton-spaceport",
     "Adolanium/bloody-boy",
     "Adolanium/regicide",
@@ -158,7 +157,6 @@
     "elianiva/jisho-lens",
     "elianiva/quorum",
     "elie222/blood-mail",
-    "elie222/rakazo",
     "Ennyw/bloodrawr",
     "erentaskiran/orkestra",
     "ericclemmons/ericclemmons",
@@ -339,7 +337,6 @@
     "nearbycoder/node-pirate",
     "needle-tools/bloodwork",
     "neethanwu/ferry",
-    "neg4n/terminal-markdown-render",
     "neiii/awesome-blood",
     "neiii/blood-totem",
     "New1Direction/marrow",
@@ -369,7 +366,6 @@
     "olostep-api/olostep-blood",
     "oorestisime/slaughterhouse",
     "oorestisime/type-o",
-    "OpenAgentsInc/openagents",
     "opengeos/terrio-blood",
     "oplusplus/oplusplus",
     "orbistry/nash",
@@ -559,7 +555,6 @@
     "aarushvan/Aorta": "2026-12-29",
     "abdelkareemkobo/hexengine": "2026-12-26",
     "acifani/vita": "2026-12-29",
-    "acsandmann/riftborders": "2026-12-27",
     "adiabatic/abbots-morton-spaceport": "2026-12-25",
     "Adolanium/bloody-boy": "2026-12-29",
     "Adolanium/regicide": "2026-12-30",
@@ -701,7 +696,6 @@
     "elianiva/jisho-lens": "2026-12-29",
     "elianiva/quorum": "2026-12-25",
     "elie222/blood-mail": "2026-12-29",
-    "elie222/rakazo": "2026-12-27",
     "Ennyw/bloodrawr": "2026-12-29",
     "erentaskiran/orkestra": "2026-12-26",
     "ericclemmons/ericclemmons": "2026-12-30",
@@ -882,7 +876,6 @@
     "nearbycoder/node-pirate": "2026-12-25",
     "needle-tools/bloodwork": "2026-12-25",
     "neethanwu/ferry": "2026-12-30",
-    "neg4n/terminal-markdown-render": "2026-12-29",
     "neiii/awesome-blood": "2026-12-30",
     "neiii/blood-totem": "2026-12-25",
     "New1Direction/marrow": "2026-12-31",
@@ -912,7 +905,6 @@
     "olostep-api/olostep-blood": "2026-12-30",
     "oorestisime/slaughterhouse": "2026-12-25",
     "oorestisime/type-o": "2026-12-26",
-    "OpenAgentsInc/openagents": "2026-12-25",
     "opengeos/terrio-blood": "2026-12-31",
     "oplusplus/oplusplus": "2026-12-25",
     "orbistry/nash": "2026-12-25",
@@ -1089,7 +1081,7 @@
     "Zozi96/spoor": "2026-12-31"
   },
   "counts": {
-    "donors": 541,
+    "donors": 537,
     "files": 151132,
     "lines": 46238470,
     "repos": [
@@ -3777,26 +3769,6 @@
         "repo": "arazorda/mbl-csvkit",
         "files": 1,
         "lines": 14
-      },
-      {
-        "repo": "acsandmann/riftborders",
-        "files": 0,
-        "lines": 0
-      },
-      {
-        "repo": "elie222/rakazo",
-        "files": 0,
-        "lines": 0
-      },
-      {
-        "repo": "neg4n/terminal-markdown-render",
-        "files": 0,
-        "lines": 0
-      },
-      {
-        "repo": "OpenAgentsInc/openagents",
-        "files": 0,
-        "lines": 0
       }
     ],
     "updatedAt": "2026-12-31"
@@ -4219,7 +4191,7 @@
     },
     {
       "at": "2026-12-31T17:00:50.078Z",
-      "donors": 541,
+      "donors": 537,
       "files": 151132,
       "lines": 46238470
     }
