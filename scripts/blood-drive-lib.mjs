@@ -693,6 +693,14 @@ export function renderBlock(data) {
         <p class="drive-label">built something in Blood? <a class="drive-link" href="${escapeHtml(donateUrl)}" target="_blank" rel="noopener noreferrer">add your repo</a>.</p>
         <a class="drive-share" href="https://x.com/intent/post?text=${encodeURIComponent(shareText(data))}&amp;url=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer">share on x</a>
       </div>
+      <section class="drive-top drive-growth" id="growth" aria-labelledby="growth-title" hidden>
+        <h3 id="growth-title" class="drive-rules-title">growth since launch</h3>
+        <div class="drive-chart" data-history="${escapeHtml(JSON.stringify(data.history))}" role="slider" tabindex="0" aria-label="Blood Drive snapshot" aria-valuemin="1" aria-valuemax="${data.history.length}" aria-valuenow="${data.history.length}">
+          <svg width="100%" height="324" aria-hidden="true"></svg>
+          <div class="drive-tooltip" aria-hidden="true" hidden></div>
+        </div>
+        <p class="drive-label">hover, tap or use the arrow keys to compare counts. on dec 28, 2026 we removed 15 donors. on dec 29 we stopped counting generated and vendored code.</p>
+      </section>
     </section>
     ${END_MARKER}`;
 }
