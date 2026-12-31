@@ -156,6 +156,85 @@
       color: var(--foreground);
     }
 
+    /* Nav dropdowns (Writing, Contact): open on hover, or on click and keyboard via /assets/nav.js */
+    .nav-dropdown {
+      position: relative;
+      display: flex;
+    }
+
+    .nav-dropdown-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0;
+      border: 0;
+      background: none;
+      font: inherit;
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .nav-dropdown:hover .nav-dropdown-toggle,
+    .nav-dropdown.is-open .nav-dropdown-toggle {
+      color: var(--foreground);
+    }
+
+    .nav-dropdown-chevron {
+      width: 0.75rem;
+      height: 0.75rem;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-dropdown:hover .nav-dropdown-chevron,
+    .nav-dropdown.is-open .nav-dropdown-chevron {
+      transform: rotate(180deg);
+    }
+
+    .nav-dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 0.75rem);
+      right: 0;
+      min-width: 9rem;
+      padding: 0.375rem;
+      background-color: #1e1e22;
+      border: 1px solid var(--border);
+      border-radius: var(--radius, 0.5rem);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Bridges the gap under the toggle so the menu stays open while the pointer moves down */
+    .nav-dropdown-menu::before {
+      content: '';
+      position: absolute;
+      top: -0.75rem;
+      left: 0;
+      right: 0;
+      height: 0.75rem;
+    }
+
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown.is-open .nav-dropdown-menu {
+      display: block;
+    }
+
+    .nav-dropdown-link {
+      display: block;
+      padding: 0.375rem 0.75rem;
+      border-radius: 0.25rem;
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-dropdown-link:hover,
+    .nav-dropdown-link:focus-visible {
+      color: var(--foreground);
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+
     /* Blood Bank page */
     .bank {
       max-width: 40rem;
@@ -822,6 +901,7 @@
       color: var(--muted-foreground);
     }
   </style>
+  <script src="/assets/nav.js" defer></script>
 </head>
 <body>
   <!-- Navigation -->
@@ -833,11 +913,30 @@
       <div class="nav-links">
         <a href="/" class="nav-link">Home</a>
         <a href="/about/" class="nav-link">About</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-controls="nav-writing-menu">
+            Writing
+            <svg class="nav-dropdown-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" id="nav-writing-menu">
+            <a href="/#articles" class="nav-dropdown-link">Articles</a>
+            <a href="/blog/" class="nav-dropdown-link">Blog</a>
+            <a href="/tncc/" class="nav-dropdown-link">TNCC Archive</a>
+          </div>
+        </div>
         <a href="/resume" class="nav-link">Resume</a>
-        <a href="mailto:justindorfman+www-blood@gmail.com" class="nav-link">Contact</a>
-        <a href="https://x.com/jdorfman" target="_blank" rel="noopener noreferrer" class="nav-link">X</a>
-        <a href="https://github.com/jdorfman" target="_blank" rel="noopener noreferrer" class="nav-link">GitHub</a>
-        <a href="https://www.linkedin.com/in/justindorfman/" target="_blank" rel="noopener noreferrer" class="nav-link">LinkedIn</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-controls="nav-contact-menu">
+            Contact
+            <svg class="nav-dropdown-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" id="nav-contact-menu">
+            <a href="mailto:justindorfman+www-blood@gmail.com" class="nav-dropdown-link">Email</a>
+            <a href="https://x.com/jdorfman" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link">X</a>
+            <a href="https://github.com/jdorfman" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link">GitHub</a>
+            <a href="https://www.linkedin.com/in/justindorfman/" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link">LinkedIn</a>
+          </div>
+        </div>
       </div>
     </nav>
   </header>

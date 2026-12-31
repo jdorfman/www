@@ -7,6 +7,9 @@ export const TNCC_BODIES = path.join(ROOT, 'data', 'tncc');
 export const TNCC_DIR = path.join(ROOT, 'tncc');
 export const REDIRECTS_CSV = path.join(ROOT, 'data', 'tncc-redirects.csv');
 export const SITEMAP_XML = path.join(ROOT, 'sitemap.xml');
+export const BLOG_JSON = path.join(ROOT, 'data', 'blog.json');
+export const BLOG_BODIES = path.join(ROOT, 'data', 'blog');
+export const BLOG_DIR = path.join(ROOT, 'blog');
 
 const SITE = 'https://www.justindorfman.com';
 const NAME = 'The Non-Code Contributor';
@@ -20,6 +23,10 @@ export function readIssues() {
 
 export function readBody(slug) {
   return fs.readFileSync(path.join(TNCC_BODIES, `${slug}.html`), 'utf8');
+}
+
+export function readPosts() {
+  return JSON.parse(fs.readFileSync(BLOG_JSON, 'utf8'));
 }
 
 // Format an ISO timestamp the way Ghost showed it (site timezone was UTC)
@@ -63,11 +70,30 @@ function nav() {
       <div class="nav-links">
         <a href="/" class="nav-link">Home</a>
         <a href="/about/" class="nav-link">About</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-controls="nav-writing-menu">
+            Writing
+            <svg class="nav-dropdown-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" id="nav-writing-menu">
+            <a href="/#articles" class="nav-dropdown-link">Articles</a>
+            <a href="/blog/" class="nav-dropdown-link">Blog</a>
+            <a href="/tncc/" class="nav-dropdown-link">TNCC Archive</a>
+          </div>
+        </div>
         <a href="/resume" class="nav-link">Resume</a>
-        <a href="mailto:justindorfman+www-tncc@gmail.com" class="nav-link">Contact</a>
-        <a href="https://x.com/jdorfman" target="_blank" rel="noopener noreferrer" class="nav-link">X</a>
-        <a href="https://github.com/jdorfman" target="_blank" rel="noopener noreferrer" class="nav-link">GitHub</a>
-        <a href="https://www.linkedin.com/in/justindorfman/" target="_blank" rel="noopener noreferrer" class="nav-link">LinkedIn</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-controls="nav-contact-menu">
+            Contact
+            <svg class="nav-dropdown-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" id="nav-contact-menu">
+            <a href="mailto:justindorfman+www-tncc@gmail.com" class="nav-dropdown-link">Email</a>
+            <a href="https://x.com/jdorfman" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link">X</a>
+            <a href="https://github.com/jdorfman" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link">GitHub</a>
+            <a href="https://www.linkedin.com/in/justindorfman/" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link">LinkedIn</a>
+          </div>
+        </div>
       </div>
     </nav>
   </header>`;
@@ -128,7 +154,8 @@ function page({ title, description, url, image, type, main, jsonLd, script = '' 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/tncc.css">${structuredData}
+  <link rel="stylesheet" href="/assets/tncc.css">
+  <script src="/assets/nav.js" defer></script>${structuredData}
 </head>
 <body>
 ${nav()}
@@ -238,6 +265,79 @@ ${pager}
   });
 }
 
+const BLOG_NAME = 'Blog';
+const BLOG_INTRO = 'Notes on software, open source, and developer relations.';
+
+function renderBlogIndex(posts) {
+  const items = posts
+    .map(
+      (post) => `      <li class="tncc-list-item">
+        <a class="tncc-list-link" href="/blog/${post.slug}/">
+          <time class="tncc-list-date" datetime="${post.publishedAt}">${formatDate(post.publishedAt)}</time>
+          <span class="tncc-list-title">${escapeHtml(post.title)}</span>
+        </a>
+      </li>`
+    )
+    .join('\n');
+  return page({
+    title: `${BLOG_NAME} · Justin Dorfman`,
+    description: `Justin Dorfman's blog. ${BLOG_INTRO}`,
+    url: '/blog/',
+    type: 'website',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Blog',
+      '@id': `${SITE}/blog/#blog`,
+      name: `Justin Dorfman's ${BLOG_NAME}`,
+      description: BLOG_INTRO,
+      url: `${SITE}/blog/`,
+      author: AUTHOR,
+    },
+    main: `    <h1 class="tncc-title">${BLOG_NAME}</h1>
+    <p class="tncc-intro">${BLOG_INTRO}</p>
+    <ol class="tncc-list" reversed>
+${items}
+    </ol>`,
+  });
+}
+
+function blogPagerLink(post, rel, label) {
+  if (!post) return '';
+  return `      <a class="tncc-pager-${rel}" href="/blog/${post.slug}/" rel="${rel}"><span>${label}</span>${escapeHtml(post.title)}</a>`;
+}
+
+function renderPost(post, newer, older) {
+  const pager = [blogPagerLink(older, 'prev', '← Older'), blogPagerLink(newer, 'next', 'Newer →')].filter(Boolean).join('\n');
+  return page({
+    title: `${post.title} · Justin Dorfman`,
+    description: post.description,
+    url: `/blog/${post.slug}/`,
+    image: post.image,
+    type: 'article',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: post.title,
+      description: post.description,
+      datePublished: post.publishedAt,
+      url: `${SITE}/blog/${post.slug}/`,
+      image: SITE + (post.image || '/assets/og-image.jpg'),
+      author: AUTHOR,
+      isPartOf: { '@type': 'Blog', '@id': `${SITE}/blog/#blog`, url: `${SITE}/blog/` },
+    },
+    main: `    <a class="tncc-back" href="/blog/">← ${BLOG_NAME}</a>
+    <article>
+      <h1 class="tncc-title">${escapeHtml(post.title)}</h1>
+      <time class="tncc-date" datetime="${post.publishedAt}">${formatDate(post.publishedAt)}</time>
+      <div class="tncc-body">
+${fs.readFileSync(path.join(BLOG_BODIES, `${post.slug}.html`), 'utf8')}      </div>
+    </article>${pager ? `
+    <nav class="tncc-pager" aria-label="More posts">
+${pager}
+    </nav>` : ''}`,
+  });
+}
+
 // Cloudflare Bulk Redirects CSV (no header row). Most specific source wins, so "/" catches tags, authors, and RSS.
 function renderRedirects(issues) {
   const row = (from, to) => `tncc-newsletter.com/${from},${SITE}${to},301,TRUE,TRUE,TRUE,FALSE`;
@@ -245,12 +345,14 @@ function renderRedirects(issues) {
 }
 
 // Site-wide sitemap for search and answer engines; lives here because the newsletter issues are most of its URLs
-function renderSitemap(issues) {
+function renderSitemap(issues, posts) {
   const entry = (url, lastmod) =>
     `  <url><loc>${SITE}${url}</loc>${lastmod ? `<lastmod>${lastmod.slice(0, 10)}</lastmod>` : ''}</url>`;
   const urls = [
     entry('/'),
     entry('/about/'),
+    entry('/blog/', posts[0].publishedAt),
+    ...posts.map((post) => entry(`/blog/${post.slug}/`, post.publishedAt)),
     entry('/resume'),
     entry('/blood/'),
     entry('/tncc/', issues[0].publishedAt),
@@ -266,11 +368,16 @@ ${urls.join('\n')}
 // Every generated file, keyed by absolute path
 export function renderAll() {
   const issues = readIssues();
+  const posts = readPosts();
   const files = new Map([
     [path.join(TNCC_DIR, 'index.html'), renderIndex(issues)],
     [REDIRECTS_CSV, renderRedirects(issues)],
-    [SITEMAP_XML, renderSitemap(issues)],
+    [SITEMAP_XML, renderSitemap(issues, posts)],
+    [path.join(BLOG_DIR, 'index.html'), renderBlogIndex(posts)],
   ]);
+  posts.forEach((post, i) => {
+    files.set(path.join(BLOG_DIR, post.slug, 'index.html'), renderPost(post, posts[i - 1], posts[i + 1]));
+  });
   issues.forEach((issue, i) => {
     files.set(path.join(TNCC_DIR, issue.slug, 'index.html'), renderIssue(issue, issues[i - 1], issues[i + 1]));
   });

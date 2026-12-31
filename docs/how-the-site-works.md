@@ -74,3 +74,9 @@ For confirmed exceptions, add narrow, repository-relative Git patterns under the
 5. An old link such as `tncc-newsletter.com/issue-62-mikeal` gets a 301 to `justindorfman.com/tncc/issue-62-mikeal/`.
 
 `scripts/check.mjs` re-renders the archive and compares it with `tncc/`, so a hand edit, a missing image, or a leftover link to the old Ghost site fails the check.
+
+## Blog: posts are rendered by the same script as the newsletter archive
+
+1. Each post is an entry in `data/blog.json` plus its body in `data/blog/<slug>.html`.
+2. `node scripts/render-tncc.mjs` writes `blog/index.html` and `blog/<slug>/index.html` with the newsletter's page shell and styles, and adds both to `sitemap.xml`.
+3. `scripts/check.mjs` re-renders the blog with the archive, so a hand edit under `blog/` fails the check.

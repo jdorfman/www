@@ -45,7 +45,7 @@ for (const [, src] of html.matchAll(/src="\/(assets\/podcasts\/[^"]+)"/g)) {
 
 for (const [file, content] of tncc.renderAll()) {
   if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== content) {
-    errors.push(`${path.relative(articles.ROOT, file)} is out of sync with data/tncc*. Run \`node scripts/render-tncc.mjs\` and commit the result.`);
+    errors.push(`${path.relative(articles.ROOT, file)} is out of sync with data/tncc* or data/blog*. Run \`node scripts/render-tncc.mjs\` and commit the result.`);
   }
   for (const [, src] of content.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) {
     if (!fs.existsSync(path.join(articles.ROOT, decodeURI(src)))) {
@@ -76,4 +76,4 @@ if (errors.length) {
   errors.forEach((error) => console.error(`✗ ${error}`));
   process.exit(1);
 }
-console.log('✓ index.html, llms.txt, /tncc, and /blood in sync, all article and newsletter images present');
+console.log('✓ index.html, llms.txt, /tncc, /blog, and /blood in sync, all article and newsletter images present');

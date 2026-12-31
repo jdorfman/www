@@ -59,6 +59,12 @@ Always use `npx live-server` to serve the site locally (`/start-local-server` sk
 - **Re-render:** `node scripts/render-tncc.mjs` writes `tncc/index.html`, `tncc/<slug>/index.html`, `data/tncc-redirects.csv` (Cloudflare Bulk Redirects list for tncc-newsletter.com), and the site-wide `sitemap.xml` (add new top-level pages to `renderSitemap` in `scripts/tncc-lib.mjs`)
 - **Do not** edit files under `tncc/` by hand; change `scripts/tncc-lib.mjs` or `assets/tncc.css` and re-render
 
+## Blog (/blog)
+
+- **Source of truth:** `data/blog.json` (newest-first `{ slug, title, publishedAt, description, image? }`) and `data/blog/<slug>.html` (post body; sections are `<h2>`)
+- **Add a post:** add its entry to the top of `data/blog.json`, save its body as `data/blog/<slug>.html`, and run `node scripts/render-tncc.mjs`, which also writes `blog/index.html`, `blog/<slug>/index.html`, and the post's `sitemap.xml` entries. Update the Blog line in `llms.txt` to name the newest post
+- **Do not** edit files under `blog/` by hand; the renderer lives in `scripts/tncc-lib.mjs` and shares `assets/tncc.css`
+
 ## Blood Drive (/blood)
 
 - **Source of truth:** `data/blood-drive.json` (`bagSize`, `donateUrl`, the hand-curated `donors` list of GitHub `owner/repo`, and the generated `joined` dates, filled `bags`, and `counts`)
