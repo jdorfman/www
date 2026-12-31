@@ -27,4 +27,47 @@ function setupNavDropdown(dropdown) {
   });
 }
 
+// Phone menu: below 768px the hamburger shows the nav links; closes on Escape, a tap outside, or choosing a link.
+function setupNavMenu(nav) {
+  const toggle = nav.querySelector('.nav-menu-toggle');
+  if (!toggle) return;
+
+  function isOpen() {
+    return nav.classList.contains('is-menu-open');
+  }
+
+  function setOpen(open) {
+    nav.classList.toggle('is-menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  toggle.addEventListener('click', function () {
+    setOpen(!isOpen());
+  });
+
+  nav.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && isOpen()) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  // A link may point at the current page (/#articles), so close the panel after choosing one
+  nav.querySelector('.nav-links').addEventListener('click', function (event) {
+    if (event.target.closest('a')) setOpen(false);
+  });
+
+  // pointerdown, because iOS Safari sends no click for taps on plain page content
+  document.addEventListener('pointerdown', function (event) {
+    if (!nav.contains(event.target)) setOpen(false);
+  });
+  nav.addEventListener('focusout', function (event) {
+    if (event.relatedTarget && !nav.contains(event.relatedTarget)) setOpen(false);
+  });
+  window.matchMedia('(min-width: 768px)').addEventListener('change', function (event) {
+    if (event.matches) setOpen(false);
+  });
+}
+
 document.querySelectorAll('.nav-dropdown').forEach(setupNavDropdown);
+document.querySelectorAll('.nav').forEach(setupNavMenu);

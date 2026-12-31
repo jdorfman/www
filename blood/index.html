@@ -235,6 +235,118 @@
       background-color: rgba(255, 255, 255, 0.06);
     }
 
+    /* Phone menu: below 768px the hamburger shows the links as a panel under the bar (behavior in /assets/nav.js) */
+    .nav-menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      margin-right: -0.5rem;
+      padding: 0;
+      border: 0;
+      border-radius: var(--radius, 0.5rem);
+      background: none;
+      color: var(--muted-foreground);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .nav-menu-toggle:hover,
+    .nav.is-menu-open .nav-menu-toggle {
+      color: var(--foreground);
+    }
+
+    .nav-menu-icon {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    .nav-menu-icon-close,
+    .nav.is-menu-open .nav-menu-icon-open {
+      display: none;
+    }
+
+    .nav.is-menu-open .nav-menu-icon-close {
+      display: block;
+    }
+
+    @media (max-width: 767px) {
+      .nav-menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav.is-menu-open .nav-links {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        max-height: calc(100vh - 4rem);
+        overflow-y: auto;
+        padding: 0.5rem 1.5rem 1rem;
+        background-color: var(--background);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+      }
+
+      .nav-links .nav-link {
+        padding: 0.625rem 0;
+        font-size: 1rem;
+      }
+
+      .nav-links .nav-dropdown {
+        display: block;
+      }
+
+      /* Writing and Contact show their items under a label instead of a dropdown */
+      .nav-links .nav-dropdown-toggle {
+        display: none;
+      }
+
+      .nav-links .nav-dropdown-menu {
+        display: block;
+        position: static;
+        min-width: 0;
+        margin: 0.25rem 0;
+        padding: 0.5rem 0;
+        background: none;
+        border: 0;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .nav-links .nav-dropdown:last-child .nav-dropdown-menu {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+
+      .nav-links .nav-dropdown-menu::before {
+        content: attr(aria-label);
+        display: block;
+        position: static;
+        height: auto;
+        padding: 0.25rem 0;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted-foreground);
+      }
+
+      .nav-links .nav-dropdown-link {
+        margin: 0 -0.75rem;
+        padding: 0.625rem 0.75rem;
+        font-size: 1rem;
+      }
+    }
+
     /* Blood Bank page */
     .bank {
       max-width: 44rem;
@@ -908,7 +1020,11 @@
       <a href="/" class="nav-logo">
         <span class="nav-logo-bracket">{ </span><span class="nav-logo-key">"name"</span><span class="nav-logo-bracket">: </span><span class="nav-logo-value">"Justin Dorfman"</span><span class="nav-logo-bracket"> }</span>
       </a>
-      <div class="nav-links">
+      <button type="button" class="nav-menu-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
+        <svg class="nav-menu-icon nav-menu-icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg class="nav-menu-icon nav-menu-icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <div class="nav-links" id="nav-menu">
         <a href="/" class="nav-link">Home</a>
         <a href="/about/" class="nav-link">About</a>
         <div class="nav-dropdown">
@@ -916,7 +1032,7 @@
             Writing
             <svg class="nav-dropdown-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <div class="nav-dropdown-menu" id="nav-writing-menu">
+          <div class="nav-dropdown-menu" id="nav-writing-menu" role="group" aria-label="Writing">
             <a href="/#articles" class="nav-dropdown-link">Articles</a>
             <a href="/blog/" class="nav-dropdown-link">Blog</a>
             <a href="/tncc/" class="nav-dropdown-link">TNCC Archive</a>
@@ -928,7 +1044,7 @@
             Contact
             <svg class="nav-dropdown-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <div class="nav-dropdown-menu" id="nav-contact-menu">
+          <div class="nav-dropdown-menu" id="nav-contact-menu" role="group" aria-label="Contact">
             <a href="mailto:justindorfman+www-blood@gmail.com" class="nav-dropdown-link">Email</a>
             <a href="https://x.com/jdorfman" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link">X</a>
             <a href="https://github.com/jdorfman" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link">GitHub</a>

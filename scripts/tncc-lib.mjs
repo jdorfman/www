@@ -67,7 +67,11 @@ function nav() {
       <a href="/" class="nav-logo">
         <span class="nav-logo-bracket">{ </span><span class="nav-logo-key">"name"</span><span class="nav-logo-bracket">: </span><span class="nav-logo-value">"Justin Dorfman"</span><span class="nav-logo-bracket"> }</span>
       </a>
-      <div class="nav-links">
+      <button type="button" class="nav-menu-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
+        <svg class="nav-menu-icon nav-menu-icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg class="nav-menu-icon nav-menu-icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <div class="nav-links" id="nav-menu">
         <a href="/" class="nav-link">Home</a>
         <a href="/about/" class="nav-link">About</a>
         <div class="nav-dropdown">
@@ -75,7 +79,7 @@ function nav() {
             Writing
             <svg class="nav-dropdown-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <div class="nav-dropdown-menu" id="nav-writing-menu">
+          <div class="nav-dropdown-menu" id="nav-writing-menu" role="group" aria-label="Writing">
             <a href="/#articles" class="nav-dropdown-link">Articles</a>
             <a href="/blog/" class="nav-dropdown-link">Blog</a>
             <a href="/tncc/" class="nav-dropdown-link">TNCC Archive</a>
@@ -87,7 +91,7 @@ function nav() {
             Contact
             <svg class="nav-dropdown-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <div class="nav-dropdown-menu" id="nav-contact-menu">
+          <div class="nav-dropdown-menu" id="nav-contact-menu" role="group" aria-label="Contact">
             <a href="mailto:justindorfman+www-tncc@gmail.com" class="nav-dropdown-link">Email</a>
             <a href="https://x.com/jdorfman" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link">X</a>
             <a href="https://github.com/jdorfman" target="_blank" rel="noopener noreferrer" class="nav-dropdown-link">GitHub</a>
