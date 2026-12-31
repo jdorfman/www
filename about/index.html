@@ -119,6 +119,11 @@
       padding: 0;
     }
 
+    /* Keep in-page anchor targets below the fixed nav */
+    html {
+      scroll-padding-top: 4rem;
+    }
+
     body {
       font-family: var(--font-sans);
       background-color: var(--background);
@@ -532,6 +537,45 @@
       font-size: 0.8125rem;
     }
 
+    /* BootstrapCDN stats */
+    .stats {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background-color: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .stats {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stats li {
+      display: flex;
+      flex-direction: column;
+      padding: 0.75rem 1rem;
+      background-color: var(--background);
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: 0.8125rem;
+      line-height: 1.35;
+      color: var(--muted-foreground);
+    }
+
     /* Career */
     .timeline {
       list-style: none;
@@ -678,9 +722,27 @@
 
     <div class="about-bio">
       <p>I'm a Senior Developer Advocate at <a href="https://sourcegraph.com/" target="_blank" rel="noopener noreferrer">Sourcegraph</a>, based in Los Angeles. I script, film, and edit video demos and write guides that show engineering, platform, and security teams how to find and change code across all their repositories with code search, Deep Search, and Agentic Batch Changes.</p>
-      <p>I've worked in open source for 14 years. From 2012 to 2020 I co-founded and ran BootstrapCDN, which served 4.3 trillion requests and 108 PB of data. In 2016 I co-founded SustainOSS with Pia Mancini and Chad Whitaker. We ran the first Sustain summit in June 2017 at GitHub HQ in San Francisco, then London in 2018 and Brussels in 2020. I also hosted 99 episodes of the Sustain podcast and have served on the Open Source Collective board since 2018. From 2017 to 2020 I sat on the selection committee for <a href="https://www.mozilla.org/en-US/moss/" target="_blank" rel="noopener noreferrer">Mozilla Open Source Support (MOSS)</a>, reviewing grant budgets for open source projects.</p>
+      <p>I've worked in open source for 14 years. From 2012 to 2020 I co-founded and ran <a href="#bootstrapcdn">BootstrapCDN</a>. In 2016 I co-founded SustainOSS with Pia Mancini and Chad Whitaker. We ran the first Sustain summit in June 2017 at GitHub HQ in San Francisco, then London in 2018 and Brussels in 2020. I also hosted 99 episodes of the Sustain podcast and have served on the Open Source Collective board since 2018. From 2017 to 2020 I sat on the selection committee for <a href="https://www.mozilla.org/en-US/moss/" target="_blank" rel="noopener noreferrer">Mozilla Open Source Support (MOSS)</a>, reviewing grant budgets for open source projects.</p>
       <p>Before Sourcegraph I ran developer relations and open source programs at MaxCDN, Sticker Mule, StackShare, ConsenSys, and Reblaze. I also art-directed and raised the funding for the official GNU Bash and Zsh logos.</p>
     </div>
+
+    <section class="about-section" id="bootstrapcdn" aria-labelledby="bootstrapcdn-title">
+      <h2 id="bootstrapcdn-title" class="about-section-title">BootstrapCDN</h2>
+      <ul class="stats">
+        <li><strong class="stat-value">4.3 trillion</strong> <span class="stat-label">requests served</span></li>
+        <li><strong class="stat-value">108 PB</strong> <span class="stat-label">served for free</span></li>
+        <li><strong class="stat-value">7.3 million</strong> <span class="stat-label">live sites in 2020</span></li>
+        <li><strong class="stat-value">1 in 3</strong> <span class="stat-label">of top 10,000 sites</span></li>
+      </ul>
+      <p>I made BootstrapCDN's first commit on June 9, 2012, at MaxCDN, and started it with David Henzel so anyone could load Bootstrap from a fast, free CDN. Bootstrap's own docs sent new users to it, and it grew to serve Font Awesome and Bootswatch too. MaxCDN, and StackPath after it bought MaxCDN in 2016, donated the bandwidth, which CDNCalc priced at $5.4 million.</p>
+      <p>I maintained it for eight years with Joshua Mervine and XhmikosR and merged my last pull request in October 2020. jsDelivr took it over in 2021 and kept every old URL working; about 5.9 million live sites still load it.</p>
+      <p class="about-more">
+        <a href="https://x.com/jdorfman/status/1304821009803960320" target="_blank" rel="noopener noreferrer">2012–2020 stats</a> ·
+        <a href="https://www.bootstrapcdn.com/about/" target="_blank" rel="noopener noreferrer">bootstrapcdn.com</a> ·
+        <a href="https://www.jsdelivr.com/blog/jsdelivr-welcomes-bootstrapcdn" target="_blank" rel="noopener noreferrer">jsDelivr's announcement</a> ·
+        <a href="https://github.com/jsdelivr/bootstrapcdn" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </section>
 
     <section class="about-section" aria-labelledby="summits-title">
       <h2 id="summits-title" class="about-section-title">Sustain summits</h2>
