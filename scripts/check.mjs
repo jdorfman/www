@@ -10,6 +10,19 @@ import * as bloodDrive from './blood-drive-lib.mjs';
 const errors = [];
 const html = fs.readFileSync(videos.INDEX_HTML, 'utf8');
 
+// Cloudflare skips new top-level pages unless .assetsignore explicitly includes them.
+const assetRules = new Set(fs.readFileSync(path.join(articles.ROOT, '.assetsignore'), 'utf8').split(/\r?\n/));
+for (const entry of fs.readdirSync(articles.ROOT, { withFileTypes: true })) {
+  if (entry.name.startsWith('.') || entry.name === 'node_modules') continue;
+  const directory = entry.isDirectory();
+  const page = directory ? `${entry.name}/index.html` : entry.name;
+  if (!page.endsWith('.html') || !fs.existsSync(path.join(articles.ROOT, page))) continue;
+  const rule = `!/${entry.name}${directory ? '/' : ''}`;
+  if (!assetRules.has(rule)) {
+    errors.push(`Cloudflare will skip ${page}. Add \`${rule}\` to .assetsignore to publish it.`);
+  }
+}
+
 if (articles.renderIndexHtml(videos.renderIndexHtml(html)) !== html) {
   errors.push(
     'index.html is out of sync with data/*.json. Run `node scripts/render-videos.mjs && node scripts/render-articles.mjs` and commit the result (do not hand-edit generated blocks).'
