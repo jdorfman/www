@@ -8,6 +8,7 @@
     "0xCydral/blood-anything",
     "0xkernveil/BloodDB",
     "0xZKnw/trellis",
+    "23f3003492/splitcast",
     "47vigen/taarof",
     "4cecoder/bloodengine",
     "4dwaffle/bloody-teams",
@@ -16,7 +17,10 @@
     "aarushvan/Aorta",
     "abdelkareemkobo/hexengine",
     "acifani/vita",
+    "adetxt/bloodmark",
     "adiabatic/abbots-morton-spaceport",
+    "adirbenyossef/lovablood",
+    "Aditya-thesys/openui-blood",
     "Adolanium/bloody-boy",
     "Adolanium/regicide",
     "adonm/duckblood",
@@ -39,11 +43,12 @@
     "amontlabs/ravine",
     "amragaey/blust",
     "ananjaemin/bloodpack",
-    "anartz/Blood-Ide",
+    "anartz/Fleam-Code-Editor",
     "AndreaGriffiths11/blood-mcp",
     "anomalyco/bleed",
     "anveld-dev/bandage",
     "anxuanng/biopsy",
+    "anything-that-has-blood/blooddesign",
     "aperturerobotics/starpc",
     "apoorvdarshan/compilm",
     "arazorda/mbl-csvkit",
@@ -67,6 +72,8 @@
     "baenv/bp",
     "baronunread/blood-oath",
     "beichenmc/beichenmc",
+    "Belweave/duniya",
+    "benclmnt/BloodScore",
     "BenGFly/retina",
     "bentsignal/vial",
     "Bernardxu123/sudu",
@@ -78,8 +85,9 @@
     "bitblood/bridge",
     "bkase/gbxcule",
     "Blackcat-Informatics/gmeow-gts",
-    "blazee5/bloosu",
+    "blazee5/bloodbeat",
     "blood-client/blood-client",
+    "blood-labs/blood-dav",
     "bloodgres/bloodgres",
     "bona-sh/blood-vite",
     "bona-sh/bloodjs",
@@ -105,12 +113,13 @@
     "consolelabs/hemorrhage",
     "consolelabs/leech",
     "context-dot-dev/blood-browser",
+    "crimera/dexscope",
     "CtrlSpice/otel-desktop-viewer",
+    "Curious-being99/Kaspa-browser-",
     "CyR1en/ElevenLabsS4TS",
     "cyriltovena/leech",
     "D9theCoder/blood-dm",
     "Dachacho/bloodstream",
-    "Dachacho/ramen",
     "Dafenxz0/blooddesk",
     "dallas-ng/bsoup",
     "danielbuva/birdOS",
@@ -120,6 +129,7 @@
     "danjdewhurst/framewake",
     "danjdewhurst/redweft",
     "dark-builders/darq-twin",
+    "darkdepot/mono",
     "DarkevilPT/open-xCloud",
     "DarthBenro008/moskito",
     "datagutt/coven",
@@ -133,6 +143,7 @@
     "dazacode/bloodcn",
     "decocereus/blood-code",
     "Deepam02/bloodvm",
+    "DeepanshuMishraa/bloodmail",
     "desboisGIT/hematite",
     "designxdevelop/dxd-crimson",
     "devagrawal09/clots",
@@ -145,9 +156,11 @@
     "DonovanMontoya/OperaLibre",
     "donpimponnousacondom-afk/qooked",
     "doug-andrade/bloodparse",
+    "DreamyMemories/splack",
     "drj613/pathogen",
     "dsebban/bloodcharts",
     "DuoSRX/heme",
+    "duozokker/hermes-agent-blood",
     "dynodevv/BOOM",
     "dzmitrys-dev/kardio",
     "eduardozf/bloodshot",
@@ -169,9 +182,11 @@
     "everr-labs/everr",
     "evmts/guillotine",
     "ewgenius/cells",
+    "Exyons/Venator",
     "fahmiirsyadk/devour",
     "fancellu/bloodsalt",
     "fancellu/bloodwarden",
+    "Fankrits/SONA",
     "FarhanH141/vice-86",
     "fathiraz/bloopsub",
     "fcaravaca/hemocharts",
@@ -184,6 +199,8 @@
     "forktheseguys/blood-stt",
     "FrancescoXX/drawcula",
     "francogalfre/etch",
+    "frivol-io/plasma",
+    "funabab/jasm",
     "future-church-company/blood-note",
     "future-church-company/open-library",
     "G-man3207/Hemoglobin",
@@ -194,9 +211,12 @@
     "GatienBoquet/vein",
     "generaltranslation/gt",
     "getbloodfrost/bloodfrost",
+    "gilbertsahumada/pib",
     "Giton22/Bloody",
     "gl00mt1t4n/bloodspark",
     "golemcloud/blood-golem",
+    "grotadmorv/bloodana",
+    "guillemus/designobo",
     "guizmaii-opensource/blood-aws",
     "gusquadri/bloodym",
     "guychai/bode",
@@ -207,12 +227,15 @@
     "haruchankawaii/ortho",
     "hashgraph-online/blood-scanner",
     "Hebilicious/capnp-blood",
+    "heggemsnes/rivlet",
     "HelgeSverre/blood-dsp",
     "Heman10x-NGU/llama.blood",
+    "Heman10x-NGU/silero.blood",
     "Heman10x-NGU/whisper.blood",
     "henriquemeireles7/clot",
     "hensito701/espectral-client",
     "herefishyfish/nativescript-android-blood",
+    "herox215/flodd",
     "hex248/BloodFin",
     "Hona/taskmgr-blood",
     "http-arena/HttpArena",
@@ -226,8 +249,10 @@
     "ilyasakin/bloodywasm",
     "infinitytmbots/discord.blood",
     "infinitytmbots/mongo.blood",
+    "infumap/infumap",
     "inspirepan/klaude-code",
     "intentic/intentic",
+    "inuoshios/whyfy",
     "irlserver/bloodbond",
     "isbkch/bloodtv",
     "ismaelosuna7824/sanguina",
@@ -235,6 +260,7 @@
     "isturiz/brsync",
     "JackShort/PsychoEngine",
     "jacobabahn/bullpen",
+    "JalopyMusic/blood-orng",
     "jamesward/blood-githttp",
     "jamesward/blood-html",
     "jamesward/blood-in-blood",
@@ -260,6 +286,7 @@
     "juanpalopez/cardio",
     "just-be-dev/helm",
     "just-be-dev/telos",
+    "kazhiramatsu/wasm2blood",
     "kevintngo/izlune-town",
     "khromov/yue2-web",
     "kirianL/CraftedRecomp",
@@ -267,11 +294,14 @@
     "klownDEV/omarchy-blood",
     "KnightShadows/BloodPort",
     "komplexkonjugat/bloath",
+    "kool-dev/kooler",
+    "Krieg2065/bloodflow",
     "kulterryan/blood-rpc",
     "Kyza/blxl",
     "lalvarezt/workspace-launcher",
     "lambor590/Half-Sword-Enhancer",
     "lassejlv/blood-blender",
+    "leopardslab/dunner",
     "Levi1Queda/blood-wayland",
     "leviathofnoesia/blood-rain",
     "leviathofnoesia/tick",
@@ -280,6 +310,7 @@
     "LordEmonad/bloodsynth",
     "louishuyng/muoi",
     "lubluniky/berth",
+    "lucasew/bloody-apps",
     "lucasmarujo/blooder",
     "luciaans/Bloodforge",
     "luiscleto/bloodterm",
@@ -292,6 +323,7 @@
     "m7b-io/snav",
     "magimetal/magi-tokenizer",
     "Mail-0/BloodUI",
+    "mainza-ai/kubona",
     "Mamdouh66/bloodling",
     "maria-rcks/bernel",
     "maria-rcks/burl",
@@ -311,6 +343,7 @@
     "Microck/raft",
     "mikkelkrogsholm/kontur",
     "minpeter/batuin",
+    "MiraBuildsAI/capillary",
     "mizchi/idealis",
     "mizchi/jsimd",
     "mkecasewire/bloodline-daw",
@@ -323,11 +356,13 @@
     "monabji/blood-transfusion",
     "mormonnegro/blood-world",
     "mozayed007/Nano-Prayer",
+    "MuhammadSadiyev/heme",
     "mvanhorn/agent-tincan",
     "mweinbach/agent-coworker",
     "mweinbach/apple-silicon-port-factory",
     "mweinbach/blood-media",
     "mysbryce/oxy",
+    "Nachklang-io/kayato-stereo",
     "NachoOsella/bloodshell",
     "Nainish-Rai/galaxy-link",
     "natalie-o-perret/practice",
@@ -335,6 +370,7 @@
     "nathbns/ichor",
     "navinor/bloodsnap",
     "nearbycoder/node-pirate",
+    "needle-tools/blood-3d-formats",
     "needle-tools/bloodwork",
     "neethanwu/ferry",
     "neiii/awesome-blood",
@@ -349,18 +385,23 @@
     "NicolaSpadari/bolt",
     "nicosuave/iceblood",
     "niklasfp/bloodpad",
+    "no-phux/phux",
     "nodetool-ai/bloodrush",
     "nodetool-ai/retake",
+    "Noelithub77/bloodcast",
     "notationlabs/durable",
     "notationlabs/notation",
     "notes-supply/sharing-is-caring",
     "NovusEdge/hemo",
     "NovusEdge/serum",
     "nskier/blood-esp",
+    "Nsttt/vein",
     "nuggocto/bobine",
     "oae/yobu",
     "obselate/vkblood",
     "Offline-Protocol/offline-protocol-blood",
+    "og-response/motion-designer",
+    "ogentoai/bloodseo",
     "ohernandezdev/pdfblood",
     "oieduardorabelo/bloodgraph",
     "olostep-api/olostep-blood",
@@ -400,6 +441,7 @@
     "PunGrumpy/keyway",
     "QromaDigital/blood-anything",
     "QromaDigital/sculptis",
+    "quanliew28/CodeRed",
     "rahulchhabria/sentry-blood",
     "rakazobot/bloodbot",
     "rassul-red/napkin-canvas",
@@ -409,13 +451,16 @@
     "realAbitbol/MagSleep",
     "regueiroangel/arteria",
     "Renaus-FI/steam-auto-profiler",
+    "renggap/bloodrouter",
     "reylosql/reylo",
     "rezigned/aws-waf-simulator",
     "rfaturriza/bloodsim",
     "ricfulop/Glimmer15-Blood",
+    "RickyWanga/khorne",
     "rishabhx29/serumui",
     "robzilla1738/blood-computer-use",
     "robzilla1738/blood-transfusion",
+    "rselbach/onda",
     "rselbach/reel",
     "rtzll/sap",
     "rvcas/biopsy",
@@ -445,6 +490,7 @@
     "sdairs/bloodhouse",
     "sddamico/brigade",
     "sddamico/ctxctl",
+    "sebastienros/tachy",
     "sebday/evoshell",
     "Sequenzy/bloodmta",
     "sergiotapia/vrakhir",
@@ -457,8 +503,10 @@
     "sithtoast/bloodamp",
     "sithtoast/korotkoff",
     "Skeegan123/bloodspatial",
+    "smart-byte/imagefast",
     "smolcars/bloody-tsc",
     "smrdotgg/bdiff",
+    "smrdotgg/patch",
     "SnaetWarre/pulse",
     "sohaibt/bloodglass",
     "SolenesInc/attn",
@@ -469,6 +517,7 @@
     "spinualexandru/onnxrt-blood",
     "spinualexandru/phrasehook",
     "spinualexandru/raylib-blood",
+    "spinualexandru/raylib-blood-bindings",
     "spytheeuclidean-a11y/knoxmap",
     "square3ang/actuon",
     "ssebastianoo/bfps",
@@ -488,6 +537,7 @@
     "sxnzs/bloodborne",
     "sxnzs/necronomicon",
     "SyedMuzamilM/bgit",
+    "SyedMuzamilM/marrow",
     "SyedMuzamilM/vessel",
     "SylvanFranklin/bloodcirculation",
     "sylvanismm/hermes-blood",
@@ -505,8 +555,10 @@
     "Traves-Theberge/llama.blood",
     "Traves-Theberge/veintap",
     "treyorr/platelet",
+    "TrickRiggin/bloodling",
     "tripplyons/meshframe",
     "tryalan-ai/bpip",
+    "tsiresymila1/vein",
     "tuancookiez-hub/blood-bar",
     "tuancookiez-hub/bloodyframes",
     "tuancookiez-hub/bone-native",
@@ -514,14 +566,18 @@
     "UrosNikolic/bloodql",
     "v2nt/bleedability",
     "VampiricHQ/web",
+    "vaportown/vapor",
     "VedantAnand17/nounn",
+    "veschin/way-to-fancy",
     "VICTOREB13/Artery",
     "viktor-silakov/picoframe",
+    "vinimdocarmo/quackfs",
     "vjeux/stlaplus",
     "vkpdeveloper/earbleed",
     "vladskrypchenko/Blood-Launcher",
     "voidfab/bloodmagic",
     "voidfab/bloodstream",
+    "voltern-org/starling",
     "Walkercito/blood-core",
     "wevm/incur",
     "wheregmis/threadlane",
@@ -532,10 +588,13 @@
     "WolfieLeader/coding-kit",
     "YAN-XBT/bloodtrail",
     "yappologistic/Unmuze",
+    "yearsofabuse/bloodyfiles",
     "yoshi-taka/ci-perf-lint",
+    "youssuf-abdulaziz/bloody-code",
     "yuki-uchida/aortum",
     "yuseferi/blood-contrib",
     "yvescomputer/v8-blood",
+    "zazencodes/zazencodes-season-3",
     "zhabinskiy/blood-patch-six",
     "ZNZ-systems/boxcrane",
     "zombodb/aorta",
@@ -547,6 +606,7 @@
     "0xCydral/blood-anything": "2026-12-25",
     "0xkernveil/BloodDB": "2026-12-25",
     "0xZKnw/trellis": "2026-12-25",
+    "23f3003492/splitcast": "2027-01-01",
     "47vigen/taarof": "2026-12-29",
     "4cecoder/bloodengine": "2026-12-31",
     "4dwaffle/bloody-teams": "2026-12-29",
@@ -555,7 +615,10 @@
     "aarushvan/Aorta": "2026-12-29",
     "abdelkareemkobo/hexengine": "2026-12-26",
     "acifani/vita": "2026-12-29",
+    "adetxt/bloodmark": "2027-01-01",
     "adiabatic/abbots-morton-spaceport": "2026-12-25",
+    "adirbenyossef/lovablood": "2027-01-01",
+    "Aditya-thesys/openui-blood": "2027-01-01",
     "Adolanium/bloody-boy": "2026-12-29",
     "Adolanium/regicide": "2026-12-30",
     "adonm/duckblood": "2026-12-27",
@@ -578,11 +641,12 @@
     "amontlabs/ravine": "2026-12-29",
     "amragaey/blust": "2026-12-27",
     "ananjaemin/bloodpack": "2026-12-27",
-    "anartz/Blood-Ide": "2026-12-27",
+    "anartz/Fleam-Code-Editor": "2026-12-27",
     "AndreaGriffiths11/blood-mcp": "2026-12-25",
     "anomalyco/bleed": "2026-12-29",
     "anveld-dev/bandage": "2026-12-25",
     "anxuanng/biopsy": "2026-12-30",
+    "anything-that-has-blood/blooddesign": "2027-01-01",
     "aperturerobotics/starpc": "2026-12-25",
     "apoorvdarshan/compilm": "2026-12-25",
     "arazorda/mbl-csvkit": "2026-12-25",
@@ -606,6 +670,8 @@
     "baenv/bp": "2026-12-27",
     "baronunread/blood-oath": "2026-12-25",
     "beichenmc/beichenmc": "2026-12-26",
+    "Belweave/duniya": "2027-01-01",
+    "benclmnt/BloodScore": "2027-01-01",
     "BenGFly/retina": "2026-12-25",
     "bentsignal/vial": "2026-12-25",
     "Bernardxu123/sudu": "2026-12-25",
@@ -617,8 +683,9 @@
     "bitblood/bridge": "2026-12-31",
     "bkase/gbxcule": "2026-12-25",
     "Blackcat-Informatics/gmeow-gts": "2026-12-30",
-    "blazee5/bloosu": "2026-12-31",
+    "blazee5/bloodbeat": "2026-12-31",
     "blood-client/blood-client": "2026-12-31",
+    "blood-labs/blood-dav": "2027-01-01",
     "bloodgres/bloodgres": "2026-12-28",
     "bona-sh/blood-vite": "2026-12-29",
     "bona-sh/bloodjs": "2026-12-31",
@@ -644,12 +711,13 @@
     "consolelabs/hemorrhage": "2026-12-29",
     "consolelabs/leech": "2026-12-25",
     "context-dot-dev/blood-browser": "2026-12-26",
+    "crimera/dexscope": "2027-01-01",
     "CtrlSpice/otel-desktop-viewer": "2026-12-27",
+    "Curious-being99/Kaspa-browser-": "2027-01-01",
     "CyR1en/ElevenLabsS4TS": "2026-12-31",
     "cyriltovena/leech": "2026-12-25",
     "D9theCoder/blood-dm": "2026-12-30",
     "Dachacho/bloodstream": "2026-12-27",
-    "Dachacho/ramen": "2026-12-25",
     "Dafenxz0/blooddesk": "2026-12-29",
     "dallas-ng/bsoup": "2026-12-25",
     "danielbuva/birdOS": "2026-12-29",
@@ -659,6 +727,7 @@
     "danjdewhurst/framewake": "2026-12-30",
     "danjdewhurst/redweft": "2026-12-30",
     "dark-builders/darq-twin": "2026-12-31",
+    "darkdepot/mono": "2027-01-01",
     "DarkevilPT/open-xCloud": "2026-12-26",
     "DarthBenro008/moskito": "2026-12-30",
     "datagutt/coven": "2026-12-25",
@@ -672,6 +741,7 @@
     "dazacode/bloodcn": "2026-12-27",
     "decocereus/blood-code": "2026-12-30",
     "Deepam02/bloodvm": "2026-12-27",
+    "DeepanshuMishraa/bloodmail": "2027-01-01",
     "desboisGIT/hematite": "2026-12-31",
     "designxdevelop/dxd-crimson": "2026-12-27",
     "devagrawal09/clots": "2026-12-25",
@@ -684,9 +754,11 @@
     "DonovanMontoya/OperaLibre": "2026-12-27",
     "donpimponnousacondom-afk/qooked": "2026-12-31",
     "doug-andrade/bloodparse": "2026-12-31",
+    "DreamyMemories/splack": "2027-01-01",
     "drj613/pathogen": "2026-12-25",
     "dsebban/bloodcharts": "2026-12-25",
     "DuoSRX/heme": "2026-12-31",
+    "duozokker/hermes-agent-blood": "2027-01-01",
     "dynodevv/BOOM": "2026-12-25",
     "dzmitrys-dev/kardio": "2026-12-29",
     "eduardozf/bloodshot": "2026-12-26",
@@ -708,9 +780,11 @@
     "everr-labs/everr": "2026-12-27",
     "evmts/guillotine": "2026-12-25",
     "ewgenius/cells": "2026-12-27",
+    "Exyons/Venator": "2027-01-01",
     "fahmiirsyadk/devour": "2026-12-27",
     "fancellu/bloodsalt": "2026-12-31",
     "fancellu/bloodwarden": "2026-12-31",
+    "Fankrits/SONA": "2027-01-01",
     "FarhanH141/vice-86": "2026-12-25",
     "fathiraz/bloopsub": "2026-12-31",
     "fcaravaca/hemocharts": "2026-12-25",
@@ -723,6 +797,8 @@
     "forktheseguys/blood-stt": "2026-12-29",
     "FrancescoXX/drawcula": "2026-12-30",
     "francogalfre/etch": "2026-12-29",
+    "frivol-io/plasma": "2027-01-01",
+    "funabab/jasm": "2027-01-01",
     "future-church-company/blood-note": "2026-12-25",
     "future-church-company/open-library": "2026-12-25",
     "G-man3207/Hemoglobin": "2026-12-25",
@@ -733,9 +809,12 @@
     "GatienBoquet/vein": "2026-12-29",
     "generaltranslation/gt": "2026-12-31",
     "getbloodfrost/bloodfrost": "2026-12-30",
+    "gilbertsahumada/pib": "2027-01-01",
     "Giton22/Bloody": "2026-12-30",
     "gl00mt1t4n/bloodspark": "2026-12-30",
     "golemcloud/blood-golem": "2026-12-25",
+    "grotadmorv/bloodana": "2027-01-01",
+    "guillemus/designobo": "2027-01-01",
     "guizmaii-opensource/blood-aws": "2026-12-25",
     "gusquadri/bloodym": "2026-12-30",
     "guychai/bode": "2026-12-25",
@@ -746,12 +825,15 @@
     "haruchankawaii/ortho": "2026-12-30",
     "hashgraph-online/blood-scanner": "2026-12-26",
     "Hebilicious/capnp-blood": "2026-12-25",
+    "heggemsnes/rivlet": "2027-01-01",
     "HelgeSverre/blood-dsp": "2026-12-31",
     "Heman10x-NGU/llama.blood": "2026-12-26",
+    "Heman10x-NGU/silero.blood": "2027-01-01",
     "Heman10x-NGU/whisper.blood": "2026-12-30",
     "henriquemeireles7/clot": "2026-12-30",
     "hensito701/espectral-client": "2026-12-25",
     "herefishyfish/nativescript-android-blood": "2026-12-27",
+    "herox215/flodd": "2027-01-01",
     "hex248/BloodFin": "2026-12-30",
     "Hona/taskmgr-blood": "2026-12-26",
     "http-arena/HttpArena": "2026-12-27",
@@ -765,8 +847,10 @@
     "ilyasakin/bloodywasm": "2026-12-30",
     "infinitytmbots/discord.blood": "2026-12-25",
     "infinitytmbots/mongo.blood": "2026-12-27",
+    "infumap/infumap": "2027-01-01",
     "inspirepan/klaude-code": "2026-12-30",
     "intentic/intentic": "2026-12-25",
+    "inuoshios/whyfy": "2027-01-01",
     "irlserver/bloodbond": "2026-12-25",
     "isbkch/bloodtv": "2026-12-27",
     "ismaelosuna7824/sanguina": "2026-12-29",
@@ -774,6 +858,7 @@
     "isturiz/brsync": "2026-12-29",
     "JackShort/PsychoEngine": "2026-12-30",
     "jacobabahn/bullpen": "2026-12-25",
+    "JalopyMusic/blood-orng": "2027-01-01",
     "jamesward/blood-githttp": "2026-12-27",
     "jamesward/blood-html": "2026-12-25",
     "jamesward/blood-in-blood": "2026-12-30",
@@ -799,6 +884,7 @@
     "juanpalopez/cardio": "2026-12-31",
     "just-be-dev/helm": "2026-12-27",
     "just-be-dev/telos": "2026-12-25",
+    "kazhiramatsu/wasm2blood": "2027-01-01",
     "kevintngo/izlune-town": "2026-12-31",
     "khromov/yue2-web": "2026-12-25",
     "kirianL/CraftedRecomp": "2026-12-25",
@@ -806,11 +892,14 @@
     "klownDEV/omarchy-blood": "2026-12-29",
     "KnightShadows/BloodPort": "2026-12-31",
     "komplexkonjugat/bloath": "2026-12-26",
+    "kool-dev/kooler": "2027-01-01",
+    "Krieg2065/bloodflow": "2027-01-01",
     "kulterryan/blood-rpc": "2026-12-27",
     "Kyza/blxl": "2026-12-26",
     "lalvarezt/workspace-launcher": "2026-12-29",
     "lambor590/Half-Sword-Enhancer": "2026-12-29",
     "lassejlv/blood-blender": "2026-12-26",
+    "leopardslab/dunner": "2027-01-01",
     "Levi1Queda/blood-wayland": "2026-12-29",
     "leviathofnoesia/blood-rain": "2026-12-27",
     "leviathofnoesia/tick": "2026-12-29",
@@ -819,6 +908,7 @@
     "LordEmonad/bloodsynth": "2026-12-29",
     "louishuyng/muoi": "2026-12-27",
     "lubluniky/berth": "2026-12-30",
+    "lucasew/bloody-apps": "2027-01-01",
     "lucasmarujo/blooder": "2026-12-31",
     "luciaans/Bloodforge": "2026-12-27",
     "luiscleto/bloodterm": "2026-12-27",
@@ -831,6 +921,7 @@
     "m7b-io/snav": "2026-12-27",
     "magimetal/magi-tokenizer": "2026-12-25",
     "Mail-0/BloodUI": "2026-12-27",
+    "mainza-ai/kubona": "2027-01-01",
     "Mamdouh66/bloodling": "2026-12-29",
     "maria-rcks/bernel": "2026-12-25",
     "maria-rcks/burl": "2026-12-29",
@@ -850,6 +941,7 @@
     "Microck/raft": "2026-12-30",
     "mikkelkrogsholm/kontur": "2026-12-29",
     "minpeter/batuin": "2026-12-27",
+    "MiraBuildsAI/capillary": "2027-01-01",
     "mizchi/idealis": "2026-12-25",
     "mizchi/jsimd": "2026-12-25",
     "mkecasewire/bloodline-daw": "2026-12-31",
@@ -862,11 +954,13 @@
     "monabji/blood-transfusion": "2026-12-31",
     "mormonnegro/blood-world": "2026-12-30",
     "mozayed007/Nano-Prayer": "2026-12-26",
+    "MuhammadSadiyev/heme": "2027-01-01",
     "mvanhorn/agent-tincan": "2026-12-25",
     "mweinbach/agent-coworker": "2026-12-25",
     "mweinbach/apple-silicon-port-factory": "2026-12-29",
     "mweinbach/blood-media": "2026-12-29",
     "mysbryce/oxy": "2026-12-25",
+    "Nachklang-io/kayato-stereo": "2027-01-01",
     "NachoOsella/bloodshell": "2026-12-30",
     "Nainish-Rai/galaxy-link": "2026-12-29",
     "natalie-o-perret/practice": "2026-12-26",
@@ -874,6 +968,7 @@
     "nathbns/ichor": "2026-12-29",
     "navinor/bloodsnap": "2026-12-26",
     "nearbycoder/node-pirate": "2026-12-25",
+    "needle-tools/blood-3d-formats": "2027-01-01",
     "needle-tools/bloodwork": "2026-12-25",
     "neethanwu/ferry": "2026-12-30",
     "neiii/awesome-blood": "2026-12-30",
@@ -888,18 +983,23 @@
     "NicolaSpadari/bolt": "2026-12-30",
     "nicosuave/iceblood": "2026-12-25",
     "niklasfp/bloodpad": "2026-12-31",
+    "no-phux/phux": "2027-01-01",
     "nodetool-ai/bloodrush": "2026-12-31",
     "nodetool-ai/retake": "2026-12-27",
+    "Noelithub77/bloodcast": "2027-01-01",
     "notationlabs/durable": "2026-12-27",
     "notationlabs/notation": "2026-12-27",
     "notes-supply/sharing-is-caring": "2026-12-27",
     "NovusEdge/hemo": "2026-12-27",
     "NovusEdge/serum": "2026-12-27",
     "nskier/blood-esp": "2026-12-31",
+    "Nsttt/vein": "2027-01-01",
     "nuggocto/bobine": "2026-12-30",
     "oae/yobu": "2026-12-31",
     "obselate/vkblood": "2026-12-29",
     "Offline-Protocol/offline-protocol-blood": "2026-12-27",
+    "og-response/motion-designer": "2027-01-01",
+    "ogentoai/bloodseo": "2027-01-01",
     "ohernandezdev/pdfblood": "2026-12-30",
     "oieduardorabelo/bloodgraph": "2026-12-25",
     "olostep-api/olostep-blood": "2026-12-30",
@@ -939,6 +1039,7 @@
     "PunGrumpy/keyway": "2026-12-27",
     "QromaDigital/blood-anything": "2026-12-25",
     "QromaDigital/sculptis": "2026-12-31",
+    "quanliew28/CodeRed": "2027-01-01",
     "rahulchhabria/sentry-blood": "2026-12-25",
     "rakazobot/bloodbot": "2026-12-31",
     "rassul-red/napkin-canvas": "2026-12-25",
@@ -948,13 +1049,16 @@
     "realAbitbol/MagSleep": "2026-12-29",
     "regueiroangel/arteria": "2026-12-25",
     "Renaus-FI/steam-auto-profiler": "2026-12-27",
+    "renggap/bloodrouter": "2027-01-01",
     "reylosql/reylo": "2026-12-30",
     "rezigned/aws-waf-simulator": "2026-12-31",
     "rfaturriza/bloodsim": "2026-12-31",
     "ricfulop/Glimmer15-Blood": "2026-12-27",
+    "RickyWanga/khorne": "2027-01-01",
     "rishabhx29/serumui": "2026-12-29",
     "robzilla1738/blood-computer-use": "2026-12-25",
     "robzilla1738/blood-transfusion": "2026-12-25",
+    "rselbach/onda": "2027-01-01",
     "rselbach/reel": "2026-12-30",
     "rtzll/sap": "2026-12-29",
     "rvcas/biopsy": "2026-12-27",
@@ -984,6 +1088,7 @@
     "sdairs/bloodhouse": "2026-12-25",
     "sddamico/brigade": "2026-12-25",
     "sddamico/ctxctl": "2026-12-31",
+    "sebastienros/tachy": "2027-01-01",
     "sebday/evoshell": "2026-12-25",
     "Sequenzy/bloodmta": "2026-12-30",
     "sergiotapia/vrakhir": "2026-12-27",
@@ -996,8 +1101,10 @@
     "sithtoast/bloodamp": "2026-12-29",
     "sithtoast/korotkoff": "2026-12-31",
     "Skeegan123/bloodspatial": "2026-12-29",
+    "smart-byte/imagefast": "2027-01-01",
     "smolcars/bloody-tsc": "2026-12-25",
     "smrdotgg/bdiff": "2026-12-27",
+    "smrdotgg/patch": "2027-01-01",
     "SnaetWarre/pulse": "2026-12-25",
     "sohaibt/bloodglass": "2026-12-30",
     "SolenesInc/attn": "2026-12-29",
@@ -1008,6 +1115,7 @@
     "spinualexandru/onnxrt-blood": "2026-12-25",
     "spinualexandru/phrasehook": "2026-12-31",
     "spinualexandru/raylib-blood": "2026-12-25",
+    "spinualexandru/raylib-blood-bindings": "2027-01-01",
     "spytheeuclidean-a11y/knoxmap": "2026-12-31",
     "square3ang/actuon": "2026-12-29",
     "ssebastianoo/bfps": "2026-12-29",
@@ -1027,6 +1135,7 @@
     "sxnzs/bloodborne": "2026-12-25",
     "sxnzs/necronomicon": "2026-12-25",
     "SyedMuzamilM/bgit": "2026-12-30",
+    "SyedMuzamilM/marrow": "2027-01-01",
     "SyedMuzamilM/vessel": "2026-12-30",
     "SylvanFranklin/bloodcirculation": "2026-12-29",
     "sylvanismm/hermes-blood": "2026-12-27",
@@ -1044,8 +1153,10 @@
     "Traves-Theberge/llama.blood": "2026-12-25",
     "Traves-Theberge/veintap": "2026-12-30",
     "treyorr/platelet": "2026-12-27",
+    "TrickRiggin/bloodling": "2027-01-01",
     "tripplyons/meshframe": "2026-12-25",
     "tryalan-ai/bpip": "2026-12-25",
+    "tsiresymila1/vein": "2027-01-01",
     "tuancookiez-hub/blood-bar": "2026-12-27",
     "tuancookiez-hub/bloodyframes": "2026-12-25",
     "tuancookiez-hub/bone-native": "2026-12-26",
@@ -1053,14 +1164,18 @@
     "UrosNikolic/bloodql": "2026-12-25",
     "v2nt/bleedability": "2026-12-30",
     "VampiricHQ/web": "2026-12-29",
+    "vaportown/vapor": "2027-01-01",
     "VedantAnand17/nounn": "2026-12-30",
+    "veschin/way-to-fancy": "2027-01-01",
     "VICTOREB13/Artery": "2026-12-29",
     "viktor-silakov/picoframe": "2026-12-31",
+    "vinimdocarmo/quackfs": "2027-01-01",
     "vjeux/stlaplus": "2026-12-25",
     "vkpdeveloper/earbleed": "2026-12-29",
     "vladskrypchenko/Blood-Launcher": "2026-12-27",
     "voidfab/bloodmagic": "2026-12-25",
     "voidfab/bloodstream": "2026-12-29",
+    "voltern-org/starling": "2027-01-01",
     "Walkercito/blood-core": "2026-12-27",
     "wevm/incur": "2026-12-30",
     "wheregmis/threadlane": "2026-12-29",
@@ -1071,59 +1186,62 @@
     "WolfieLeader/coding-kit": "2026-12-25",
     "YAN-XBT/bloodtrail": "2026-12-30",
     "yappologistic/Unmuze": "2026-12-27",
+    "yearsofabuse/bloodyfiles": "2027-01-01",
     "yoshi-taka/ci-perf-lint": "2026-12-27",
+    "youssuf-abdulaziz/bloody-code": "2027-01-01",
     "yuki-uchida/aortum": "2026-12-31",
     "yuseferi/blood-contrib": "2026-12-30",
     "yvescomputer/v8-blood": "2026-12-26",
+    "zazencodes/zazencodes-season-3": "2027-01-01",
     "zhabinskiy/blood-patch-six": "2026-12-25",
     "ZNZ-systems/boxcrane": "2026-12-27",
     "zombodb/aorta": "2026-12-25",
     "Zozi96/spoor": "2026-12-31"
   },
   "counts": {
-    "donors": 537,
-    "files": 151132,
-    "lines": 46238470,
+    "donors": 596,
+    "files": 173986,
+    "lines": 51544657,
     "repos": [
       {
         "repo": "mweinbach/apple-silicon-port-factory",
-        "files": 5836,
-        "lines": 3933849
-      },
-      {
-        "repo": "JackShort/PsychoEngine",
-        "files": 4728,
-        "lines": 1761900
+        "files": 5837,
+        "lines": 3952670
       },
       {
         "repo": "voidfab/bloodmagic",
-        "files": 5335,
-        "lines": 1741729
+        "files": 6158,
+        "lines": 1845273
+      },
+      {
+        "repo": "JackShort/PsychoEngine",
+        "files": 4903,
+        "lines": 1780793
       },
       {
         "repo": "MarrowMC/marrow",
-        "files": 1156,
-        "lines": 1490441
+        "files": 1160,
+        "lines": 1496458
       },
       {
         "repo": "vjeux/stlaplus",
         "files": 1597,
-        "lines": 1352789
+        "lines": 1354103
       },
       {
         "repo": "ericjuta/omb",
-        "files": 4711,
-        "lines": 1091623
+        "files": 5076,
+        "lines": 1181185
       },
       {
         "repo": "aarushvan/Aorta",
-        "files": 1517,
-        "lines": 1033264
+        "files": 1545,
+        "lines": 1056351
       },
       {
         "repo": "voidfab/bloodstream",
-        "files": 1274,
-        "lines": 983205
+        "files": 1287,
+        "lines": 989759
       },
       {
         "repo": "beichenmc/beichenmc",
@@ -1132,23 +1250,33 @@
       },
       {
         "repo": "Porabuild/Poracode",
-        "files": 4333,
-        "lines": 822008
+        "files": 4605,
+        "lines": 862655
+      },
+      {
+        "repo": "anomalyco/bleed",
+        "files": 491,
+        "lines": 847872
       },
       {
         "repo": "mweinbach/blood-media",
-        "files": 1018,
-        "lines": 736844
+        "files": 1036,
+        "lines": 771762
       },
       {
         "repo": "mweinbach/agent-coworker",
-        "files": 3436,
-        "lines": 731801
+        "files": 3490,
+        "lines": 745885
       },
       {
         "repo": "adonm/duckblood",
-        "files": 867,
-        "lines": 594877
+        "files": 930,
+        "lines": 626376
+      },
+      {
+        "repo": "sdairs/bloodhouse",
+        "files": 335,
+        "lines": 583788
       },
       {
         "repo": "cinderflaer/octopus",
@@ -1156,9 +1284,14 @@
         "lines": 583281
       },
       {
-        "repo": "sdairs/bloodhouse",
-        "files": 335,
-        "lines": 574497
+        "repo": "mkecasewire/bloodline-daw",
+        "files": 2641,
+        "lines": 566524
+      },
+      {
+        "repo": "G-man3207/Hemoglobin",
+        "files": 1223,
+        "lines": 521922
       },
       {
         "repo": "spacemandev-git/bones-games-engine",
@@ -1166,9 +1299,14 @@
         "lines": 516642
       },
       {
-        "repo": "G-man3207/Hemoglobin",
-        "files": 1213,
-        "lines": 512325
+        "repo": "duozokker/hermes-agent-blood",
+        "files": 2868,
+        "lines": 500171
+      },
+      {
+        "repo": "Stephanvs/gutted",
+        "files": 3627,
+        "lines": 492981
       },
       {
         "repo": "lassejlv/blood-blender",
@@ -1176,44 +1314,39 @@
         "lines": 489331
       },
       {
-        "repo": "Stephanvs/gutted",
-        "files": 3478,
-        "lines": 470457
+        "repo": "nicosuave/iceblood",
+        "files": 2018,
+        "lines": 486374
       },
       {
-        "repo": "nicosuave/iceblood",
-        "files": 1948,
-        "lines": 463549
+        "repo": "blood-client/blood-client",
+        "files": 661,
+        "lines": 482747
       },
       {
         "repo": "BackplaneWorks/Backplane-eCAD",
-        "files": 1025,
-        "lines": 417846
-      },
-      {
-        "repo": "mkecasewire/bloodline-daw",
-        "files": 1996,
-        "lines": 406475
-      },
-      {
-        "repo": "StringNick/zrowui",
-        "files": 1239,
-        "lines": 393161
+        "files": 1063,
+        "lines": 434666
       },
       {
         "repo": "bona-sh/bloodjs",
-        "files": 574,
-        "lines": 380950
+        "files": 616,
+        "lines": 420917
       },
       {
-        "repo": "adonm/vixen",
-        "files": 285,
-        "lines": 357139
+        "repo": "benclmnt/BloodScore",
+        "files": 1327,
+        "lines": 401186
+      },
+      {
+        "repo": "StringNick/zrowui",
+        "files": 1229,
+        "lines": 392380
       },
       {
         "repo": "intentic/intentic",
-        "files": 2092,
-        "lines": 353442
+        "files": 2162,
+        "lines": 368741
       },
       {
         "repo": "4dwaffle/bloody-teams",
@@ -1221,19 +1354,19 @@
         "lines": 352277
       },
       {
-        "repo": "anomalyco/bleed",
-        "files": 209,
-        "lines": 331838
+        "repo": "LordEmonad/bloodsynth",
+        "files": 1530,
+        "lines": 348922
       },
       {
         "repo": "devteapot/bloody",
-        "files": 474,
-        "lines": 319002
+        "files": 497,
+        "lines": 342509
       },
       {
         "repo": "context-dot-dev/blood-browser",
-        "files": 1710,
-        "lines": 317567
+        "files": 1753,
+        "lines": 340762
       },
       {
         "repo": "atresnjo/vein",
@@ -1252,8 +1385,8 @@
       },
       {
         "repo": "sidpremkumar/clawban",
-        "files": 1522,
-        "lines": 294193
+        "files": 1531,
+        "lines": 295197
       },
       {
         "repo": "pondpilot/flowscope",
@@ -1262,8 +1395,13 @@
       },
       {
         "repo": "AZGDO/flex",
-        "files": 299,
-        "lines": 243474
+        "files": 310,
+        "lines": 252207
+      },
+      {
+        "repo": "sickerine/sic",
+        "files": 799,
+        "lines": 242561
       },
       {
         "repo": "tinrab/bitey",
@@ -1278,7 +1416,7 @@
       {
         "repo": "rassul-red/napkin-canvas",
         "files": 724,
-        "lines": 223416
+        "lines": 223620
       },
       {
         "repo": "cinderflaer/Vogelleiche",
@@ -1291,24 +1429,24 @@
         "lines": 213912
       },
       {
-        "repo": "sickerine/sic",
-        "files": 719,
-        "lines": 213440
-      },
-      {
         "repo": "jonathanperis/fletch",
         "files": 211,
-        "lines": 212591
+        "lines": 212693
       },
       {
         "repo": "ryuzcorp/bless",
         "files": 311,
-        "lines": 210292
+        "lines": 210304
       },
       {
         "repo": "jgarzik/bpython",
-        "files": 271,
-        "lines": 205198
+        "files": 287,
+        "lines": 209669
+      },
+      {
+        "repo": "alecharmon/smear",
+        "files": 810,
+        "lines": 203596
       },
       {
         "repo": "ShareX/ShareX-Blood",
@@ -1316,9 +1454,9 @@
         "lines": 201936
       },
       {
-        "repo": "alecharmon/smear",
-        "files": 800,
-        "lines": 201725
+        "repo": "New1Direction/marrow",
+        "files": 266,
+        "lines": 200078
       },
       {
         "repo": "jlucaso1/whatsvein",
@@ -1326,19 +1464,29 @@
         "lines": 199502
       },
       {
+        "repo": "ohernandezdev/pdfblood",
+        "files": 307,
+        "lines": 198267
+      },
+      {
         "repo": "primeformlabs/clearnc",
         "files": 190,
         "lines": 194187
       },
       {
-        "repo": "ohernandezdev/pdfblood",
-        "files": 294,
-        "lines": 184798
+        "repo": "guychai/bode",
+        "files": 306,
+        "lines": 189746
       },
       {
-        "repo": "New1Direction/marrow",
-        "files": 262,
-        "lines": 184634
+        "repo": "MoizIbnYousaf/marketing-cli",
+        "files": 1067,
+        "lines": 189150
+      },
+      {
+        "repo": "Belweave/duniya",
+        "files": 1205,
+        "lines": 188832
       },
       {
         "repo": "pc-style/tsb",
@@ -1346,24 +1494,14 @@
         "lines": 184257
       },
       {
-        "repo": "guychai/bode",
-        "files": 301,
-        "lines": 180923
-      },
-      {
         "repo": "theopenco/llmgateway",
         "files": 563,
-        "lines": 176030
+        "lines": 176078
       },
       {
         "repo": "0xZKnw/trellis",
         "files": 435,
         "lines": 174354
-      },
-      {
-        "repo": "MoizIbnYousaf/marketing-cli",
-        "files": 997,
-        "lines": 173705
       },
       {
         "repo": "yvescomputer/v8-blood",
@@ -1381,14 +1519,19 @@
         "lines": 166169
       },
       {
-        "repo": "Joseluk/bgpu",
-        "files": 928,
-        "lines": 161820
+        "repo": "adiabatic/abbots-morton-spaceport",
+        "files": 581,
+        "lines": 165312
       },
       {
-        "repo": "adiabatic/abbots-morton-spaceport",
-        "files": 545,
-        "lines": 157346
+        "repo": "Joseluk/bgpu",
+        "files": 929,
+        "lines": 162265
+      },
+      {
+        "repo": "decocereus/blood-code",
+        "files": 678,
+        "lines": 158304
       },
       {
         "repo": "pauldix/blood_sql",
@@ -1396,24 +1539,34 @@
         "lines": 157271
       },
       {
-        "repo": "decocereus/blood-code",
-        "files": 670,
-        "lines": 154578
-      },
-      {
         "repo": "Steven-N/vampire-tap",
         "files": 490,
         "lines": 154497
       },
       {
+        "repo": "nuggocto/bobine",
+        "files": 351,
+        "lines": 150225
+      },
+      {
         "repo": "sebday/evoshell",
-        "files": 452,
-        "lines": 150022
+        "files": 450,
+        "lines": 149109
       },
       {
         "repo": "IKatsuba/chord",
-        "files": 978,
-        "lines": 147958
+        "files": 984,
+        "lines": 148053
+      },
+      {
+        "repo": "doug-andrade/bloodparse",
+        "files": 519,
+        "lines": 147757
+      },
+      {
+        "repo": "4cecoder/bloodengine",
+        "files": 862,
+        "lines": 146618
       },
       {
         "repo": "nexxeln/btorrent",
@@ -1421,44 +1574,34 @@
         "lines": 146153
       },
       {
-        "repo": "LordEmonad/bloodsynth",
-        "files": 1052,
-        "lines": 145357
-      },
-      {
-        "repo": "nuggocto/bobine",
-        "files": 335,
-        "lines": 143898
+        "repo": "ilyasakin/bloodpdf",
+        "files": 45,
+        "lines": 143590
       },
       {
         "repo": "guizmaii-opensource/blood-aws",
         "files": 318,
-        "lines": 143232
-      },
-      {
-        "repo": "4cecoder/bloodengine",
-        "files": 761,
-        "lines": 142551
+        "lines": 143256
       },
       {
         "repo": "stevepryde/sgl-blood",
         "files": 829,
-        "lines": 140756
+        "lines": 140772
       },
       {
-        "repo": "doug-andrade/bloodparse",
-        "files": 500,
-        "lines": 139411
+        "repo": "frivol-io/plasma",
+        "files": 652,
+        "lines": 140130
       },
       {
         "repo": "jacobabahn/bullpen",
         "files": 711,
-        "lines": 139204
+        "lines": 139216
       },
       {
         "repo": "ThreeNativeHQ/threeblood",
-        "files": 603,
-        "lines": 136880
+        "files": 660,
+        "lines": 139173
       },
       {
         "repo": "IgorWarzocha/zelda-blood-recomp",
@@ -1467,28 +1610,48 @@
       },
       {
         "repo": "bitblood/bridge",
-        "files": 210,
-        "lines": 125555
+        "files": 214,
+        "lines": 131592
       },
       {
-        "repo": "ilyasakin/bloodpdf",
-        "files": 44,
-        "lines": 120235
+        "repo": "Thimorrow/bloodtest",
+        "files": 307,
+        "lines": 129640
+      },
+      {
+        "repo": "guillemus/designobo",
+        "files": 487,
+        "lines": 123849
+      },
+      {
+        "repo": "Skeegan123/bloodspatial",
+        "files": 823,
+        "lines": 119238
+      },
+      {
+        "repo": "smart-byte/imagefast",
+        "files": 805,
+        "lines": 118817
       },
       {
         "repo": "bloodgres/bloodgres",
-        "files": 122,
-        "lines": 115753
+        "files": 125,
+        "lines": 116501
       },
       {
         "repo": "just-be-dev/telos",
-        "files": 480,
-        "lines": 113076
+        "files": 481,
+        "lines": 113123
       },
       {
-        "repo": "blood-client/blood-client",
-        "files": 235,
-        "lines": 109958
+        "repo": "designxdevelop/dxd-crimson",
+        "files": 298,
+        "lines": 111009
+      },
+      {
+        "repo": "no-phux/phux",
+        "files": 843,
+        "lines": 109882
       },
       {
         "repo": "Sequenzy/bloodmta",
@@ -1496,24 +1659,24 @@
         "lines": 108281
       },
       {
-        "repo": "designxdevelop/dxd-crimson",
-        "files": 294,
-        "lines": 108184
-      },
-      {
-        "repo": "Skeegan123/bloodspatial",
-        "files": 745,
-        "lines": 107714
-      },
-      {
-        "repo": "UrosNikolic/bloodql",
-        "files": 319,
-        "lines": 106845
+        "repo": "danjdewhurst/framewake",
+        "files": 1065,
+        "lines": 107443
       },
       {
         "repo": "nodetool-ai/retake",
+        "files": 334,
+        "lines": 107362
+      },
+      {
+        "repo": "UrosNikolic/bloodql",
+        "files": 320,
+        "lines": 106984
+      },
+      {
+        "repo": "codepawl/marrow",
         "files": 329,
-        "lines": 106527
+        "lines": 106326
       },
       {
         "repo": "s4wave/BloodJS",
@@ -1521,14 +1684,24 @@
         "lines": 105537
       },
       {
+        "repo": "gambit-agent/Gambit",
+        "files": 501,
+        "lines": 105353
+      },
+      {
         "repo": "Schniz/tailvein",
         "files": 205,
         "lines": 102932
       },
       {
+        "repo": "dzmitrys-dev/kardio",
+        "files": 238,
+        "lines": 101493
+      },
+      {
         "repo": "tripplyons/meshframe",
-        "files": 326,
-        "lines": 100022
+        "files": 327,
+        "lines": 100557
       },
       {
         "repo": "sbking/forkscript",
@@ -1536,19 +1709,24 @@
         "lines": 99908
       },
       {
-        "repo": "Thimorrow/bloodtest",
-        "files": 244,
-        "lines": 99083
-      },
-      {
-        "repo": "gambit-agent/Gambit",
-        "files": 480,
-        "lines": 98570
-      },
-      {
         "repo": "DuoSRX/heme",
-        "files": 229,
-        "lines": 97979
+        "files": 234,
+        "lines": 99618
+      },
+      {
+        "repo": "escherize/drip",
+        "files": 269,
+        "lines": 98951
+      },
+      {
+        "repo": "kevintngo/izlune-town",
+        "files": 307,
+        "lines": 98309
+      },
+      {
+        "repo": "anartz/Fleam-Code-Editor",
+        "files": 297,
+        "lines": 97978
       },
       {
         "repo": "Kyza/blxl",
@@ -1556,19 +1734,19 @@
         "lines": 97157
       },
       {
-        "repo": "adonm/lark",
-        "files": 188,
-        "lines": 96361
-      },
-      {
         "repo": "henriquemeireles7/clot",
         "files": 372,
         "lines": 95568
       },
       {
-        "repo": "codepawl/marrow",
-        "files": 324,
-        "lines": 95501
+        "repo": "ayoubboto/discord-blood",
+        "files": 299,
+        "lines": 94841
+      },
+      {
+        "repo": "DeepanshuMishraa/bloodmail",
+        "files": 565,
+        "lines": 94805
       },
       {
         "repo": "nexxeln/torrential",
@@ -1576,34 +1754,24 @@
         "lines": 92719
       },
       {
-        "repo": "anartz/Blood-Ide",
-        "files": 289,
-        "lines": 91862
+        "repo": "ChloeVPin/Bloodcast",
+        "files": 389,
+        "lines": 92460
       },
       {
-        "repo": "dzmitrys-dev/kardio",
-        "files": 207,
-        "lines": 91595
-      },
-      {
-        "repo": "kevintngo/izlune-town",
-        "files": 290,
-        "lines": 90237
-      },
-      {
-        "repo": "escherize/drip",
-        "files": 240,
-        "lines": 89049
-      },
-      {
-        "repo": "danjdewhurst/framewake",
-        "files": 884,
-        "lines": 88058
+        "repo": "ewgenius/cells",
+        "files": 186,
+        "lines": 91640
       },
       {
         "repo": "tuancookiez-hub/bone-native",
-        "files": 483,
-        "lines": 88045
+        "files": 504,
+        "lines": 90297
+      },
+      {
+        "repo": "wheregmis/threadlane",
+        "files": 210,
+        "lines": 88469
       },
       {
         "repo": "alexeira/bloodcast",
@@ -1611,14 +1779,24 @@
         "lines": 87353
       },
       {
+        "repo": "hensito701/espectral-client",
+        "files": 125,
+        "lines": 87138
+      },
+      {
+        "repo": "CtrlSpice/otel-desktop-viewer",
+        "files": 128,
+        "lines": 86484
+      },
+      {
         "repo": "Blackcat-Informatics/gmeow-gts",
         "files": 389,
         "lines": 85737
       },
       {
-        "repo": "hensito701/espectral-client",
-        "files": 125,
-        "lines": 85539
+        "repo": "MiraBuildsAI/capillary",
+        "files": 378,
+        "lines": 85672
       },
       {
         "repo": "Giton22/Bloody",
@@ -1626,9 +1804,9 @@
         "lines": 85131
       },
       {
-        "repo": "ewgenius/cells",
-        "files": 171,
-        "lines": 85093
+        "repo": "quanliew28/CodeRed",
+        "files": 330,
+        "lines": 84949
       },
       {
         "repo": "amontlabs/ravine",
@@ -1641,14 +1819,19 @@
         "lines": 84112
       },
       {
+        "repo": "herox215/flodd",
+        "files": 596,
+        "lines": 83366
+      },
+      {
         "repo": "SnaetWarre/pulse",
         "files": 157,
         "lines": 83022
       },
       {
-        "repo": "ChloeVPin/Bloodcast",
-        "files": 348,
-        "lines": 81785
+        "repo": "Traves-Theberge/veintap",
+        "files": 698,
+        "lines": 81958
       },
       {
         "repo": "starplatium1129-stack/huiyu",
@@ -1658,12 +1841,22 @@
       {
         "repo": "anveld-dev/bandage",
         "files": 177,
-        "lines": 80927
+        "lines": 80949
+      },
+      {
+        "repo": "VampiricHQ/web",
+        "files": 914,
+        "lines": 80811
       },
       {
         "repo": "dl-alexandre/bloom",
         "files": 373,
         "lines": 80505
+      },
+      {
+        "repo": "DreamyMemories/splack",
+        "files": 223,
+        "lines": 80152
       },
       {
         "repo": "wlkr-si/bgit",
@@ -1676,6 +1869,11 @@
         "lines": 78410
       },
       {
+        "repo": "louishuyng/muoi",
+        "files": 314,
+        "lines": 78002
+      },
+      {
         "repo": "DanielOu1208/ocb",
         "files": 309,
         "lines": 77910
@@ -1684,6 +1882,16 @@
         "repo": "luiscleto/shepherdr",
         "files": 434,
         "lines": 77592
+      },
+      {
+        "repo": "Nsttt/vein",
+        "files": 333,
+        "lines": 77241
+      },
+      {
+        "repo": "Zozi96/spoor",
+        "files": 135,
+        "lines": 77159
       },
       {
         "repo": "donpimponnousacondom-afk/qooked",
@@ -1696,19 +1904,34 @@
         "lines": 75499
       },
       {
+        "repo": "sampler321/drawslop-app",
+        "files": 279,
+        "lines": 75176
+      },
+      {
         "repo": "datagutt/coven",
         "files": 433,
         "lines": 75042
       },
       {
-        "repo": "Zozi96/spoor",
-        "files": 133,
-        "lines": 74921
+        "repo": "RickyWanga/khorne",
+        "files": 201,
+        "lines": 74729
       },
       {
-        "repo": "sampler321/drawslop-app",
-        "files": 278,
-        "lines": 74430
+        "repo": "monabji/blood-transfusion",
+        "files": 157,
+        "lines": 70778
+      },
+      {
+        "repo": "ScriptedAlchemy/tracedecay",
+        "files": 491,
+        "lines": 69940
+      },
+      {
+        "repo": "collective-sw/bloodwright",
+        "files": 364,
+        "lines": 69617
       },
       {
         "repo": "yuki-uchida/aortum",
@@ -1716,14 +1939,9 @@
         "lines": 69607
       },
       {
-        "repo": "collective-sw/bloodwright",
-        "files": 364,
-        "lines": 69596
-      },
-      {
-        "repo": "monabji/blood-transfusion",
-        "files": 155,
-        "lines": 69522
+        "repo": "JalopyMusic/blood-orng",
+        "files": 681,
+        "lines": 69019
       },
       {
         "repo": "needle-tools/bloodwork",
@@ -1741,9 +1959,14 @@
         "lines": 68603
       },
       {
-        "repo": "ScriptedAlchemy/tracedecay",
-        "files": 479,
-        "lines": 67574
+        "repo": "smrdotgg/patch",
+        "files": 131,
+        "lines": 67944
+      },
+      {
+        "repo": "nodetool-ai/bloodrush",
+        "files": 298,
+        "lines": 67753
       },
       {
         "repo": "mormonnegro/blood-world",
@@ -1751,19 +1974,34 @@
         "lines": 66995
       },
       {
+        "repo": "TheOrcDev/orc-blood",
+        "files": 337,
+        "lines": 66928
+      },
+      {
         "repo": "zombodb/aorta",
         "files": 574,
         "lines": 66631
       },
       {
-        "repo": "CtrlSpice/otel-desktop-viewer",
-        "files": 91,
-        "lines": 65040
+        "repo": "aikhe/bloodterm",
+        "files": 103,
+        "lines": 66285
       },
       {
-        "repo": "aikhe/bloodterm",
-        "files": 102,
-        "lines": 64095
+        "repo": "inspirepan/klaude-code",
+        "files": 448,
+        "lines": 65630
+      },
+      {
+        "repo": "komplexkonjugat/bloath",
+        "files": 461,
+        "lines": 64497
+      },
+      {
+        "repo": "gilbertsahumada/pib",
+        "files": 200,
+        "lines": 63970
       },
       {
         "repo": "Traves-Theberge/llama.blood",
@@ -1771,19 +2009,9 @@
         "lines": 63291
       },
       {
-        "repo": "louishuyng/muoi",
-        "files": 260,
-        "lines": 62761
-      },
-      {
         "repo": "just-be-dev/helm",
-        "files": 357,
-        "lines": 62083
-      },
-      {
-        "repo": "inspirepan/klaude-code",
-        "files": 428,
-        "lines": 61671
+        "files": 358,
+        "lines": 62969
       },
       {
         "repo": "niklasfp/bloodpad",
@@ -1793,7 +2021,12 @@
       {
         "repo": "D9theCoder/blood-dm",
         "files": 291,
-        "lines": 60850
+        "lines": 60864
+      },
+      {
+        "repo": "grotadmorv/bloodana",
+        "files": 601,
+        "lines": 60700
       },
       {
         "repo": "fahmiirsyadk/devour",
@@ -1801,13 +2034,13 @@
         "lines": 59615
       },
       {
-        "repo": "BrimVeyn/aimux",
-        "files": 268,
-        "lines": 58667
-      },
-      {
         "repo": "GatienBoquet/vein",
         "files": 200,
+        "lines": 58673
+      },
+      {
+        "repo": "BrimVeyn/aimux",
+        "files": 268,
         "lines": 58667
       },
       {
@@ -1821,24 +2054,14 @@
         "lines": 57247
       },
       {
-        "repo": "wheregmis/threadlane",
-        "files": 155,
-        "lines": 57094
-      },
-      {
-        "repo": "nodetool-ai/bloodrush",
-        "files": 218,
-        "lines": 57086
-      },
-      {
-        "repo": "ayoubboto/discord-blood",
-        "files": 201,
-        "lines": 56547
-      },
-      {
         "repo": "ryanmiville/bloodtype",
         "files": 362,
         "lines": 56072
+      },
+      {
+        "repo": "Ataraxy-Labs/bloodykernel",
+        "files": 138,
+        "lines": 55806
       },
       {
         "repo": "artisan-build/php-blood",
@@ -1846,19 +2069,19 @@
         "lines": 55331
       },
       {
-        "repo": "Ataraxy-Labs/bloodykernel",
-        "files": 137,
-        "lines": 55266
-      },
-      {
-        "repo": "TheOrcDev/orc-blood",
-        "files": 287,
-        "lines": 55236
-      },
-      {
         "repo": "stevepryde/thirtyfour-blood",
         "files": 148,
-        "lines": 54942
+        "lines": 54958
+      },
+      {
+        "repo": "danjdewhurst/redweft",
+        "files": 437,
+        "lines": 54825
+      },
+      {
+        "repo": "orbistry/nash",
+        "files": 51,
+        "lines": 54802
       },
       {
         "repo": "minpeter/batuin",
@@ -1871,19 +2094,14 @@
         "lines": 53966
       },
       {
-        "repo": "Dachacho/ramen",
-        "files": 132,
-        "lines": 53696
+        "repo": "needle-tools/blood-3d-formats",
+        "files": 245,
+        "lines": 53722
       },
       {
-        "repo": "orbistry/nash",
-        "files": 49,
-        "lines": 53660
-      },
-      {
-        "repo": "Traves-Theberge/veintap",
-        "files": 456,
-        "lines": 52138
+        "repo": "pondpilot/pondpilot",
+        "files": 165,
+        "lines": 52844
       },
       {
         "repo": "bikinmotion/bloodmotion",
@@ -1896,14 +2114,14 @@
         "lines": 51845
       },
       {
+        "repo": "gl00mt1t4n/bloodspark",
+        "files": 93,
+        "lines": 51708
+      },
+      {
         "repo": "baronunread/blood-oath",
         "files": 334,
         "lines": 50778
-      },
-      {
-        "repo": "pondpilot/pondpilot",
-        "files": 157,
-        "lines": 50133
       },
       {
         "repo": "infinitytmbots/discord.blood",
@@ -1916,14 +2134,19 @@
         "lines": 49741
       },
       {
-        "repo": "danjdewhurst/redweft",
-        "files": 417,
-        "lines": 49462
+        "repo": "notationlabs/notation",
+        "files": 325,
+        "lines": 49442
       },
       {
-        "repo": "notationlabs/notation",
-        "files": 319,
-        "lines": 48604
+        "repo": "maria-rcks/bernel",
+        "files": 117,
+        "lines": 49362
+      },
+      {
+        "repo": "Sstobo/bloodlathe",
+        "files": 283,
+        "lines": 48390
       },
       {
         "repo": "erik-kroon/bloodstream",
@@ -1936,14 +2159,19 @@
         "lines": 47984
       },
       {
+        "repo": "joshp123/stebe",
+        "files": 72,
+        "lines": 47671
+      },
+      {
         "repo": "QromaDigital/sculptis",
         "files": 48,
         "lines": 47249
       },
       {
-        "repo": "gl00mt1t4n/bloodspark",
-        "files": 78,
-        "lines": 46814
+        "repo": "OxFrancesco/scar",
+        "files": 205,
+        "lines": 46794
       },
       {
         "repo": "natalie-o-perret/practice",
@@ -1951,9 +2179,9 @@
         "lines": 46478
       },
       {
-        "repo": "maria-rcks/bernel",
-        "files": 115,
-        "lines": 46474
+        "repo": "veschin/way-to-fancy",
+        "files": 84,
+        "lines": 45992
       },
       {
         "repo": "AxxzyWasTaken/enclave-messages",
@@ -1961,9 +2189,19 @@
         "lines": 45924
       },
       {
+        "repo": "crimera/dexscope",
+        "files": 166,
+        "lines": 45164
+      },
+      {
+        "repo": "blazee5/bloodbeat",
+        "files": 237,
+        "lines": 44806
+      },
+      {
         "repo": "ferdiunal/vein",
         "files": 177,
-        "lines": 44766
+        "lines": 44767
       },
       {
         "repo": "FernandoX7/blood-i18n",
@@ -1976,9 +2214,14 @@
         "lines": 43579
       },
       {
+        "repo": "jondot/dripsynth",
+        "files": 125,
+        "lines": 43468
+      },
+      {
         "repo": "sddamico/brigade",
         "files": 222,
-        "lines": 43275
+        "lines": 43284
       },
       {
         "repo": "juancgarza/khartoum",
@@ -1986,14 +2229,9 @@
         "lines": 43125
       },
       {
-        "repo": "OxFrancesco/scar",
-        "files": 192,
-        "lines": 43043
-      },
-      {
         "repo": "galfrevn/typ0",
         "files": 100,
-        "lines": 42886
+        "lines": 42875
       },
       {
         "repo": "0x00-sys/discordblood",
@@ -2006,14 +2244,14 @@
         "lines": 42218
       },
       {
-        "repo": "joshp123/stebe",
-        "files": 52,
-        "lines": 42033
-      },
-      {
         "repo": "luisfelipeluis49/blood-pdf",
         "files": 32,
         "lines": 42001
+      },
+      {
+        "repo": "davutac/blooddesk",
+        "files": 97,
+        "lines": 41870
       },
       {
         "repo": "notationlabs/durable",
@@ -2021,9 +2259,24 @@
         "lines": 41729
       },
       {
+        "repo": "tunnckoCoreHQ/hyper-blood",
+        "files": 289,
+        "lines": 41422
+      },
+      {
         "repo": "phall1/phig",
         "files": 115,
         "lines": 41048
+      },
+      {
+        "repo": "opengeos/terrio-blood",
+        "files": 65,
+        "lines": 40819
+      },
+      {
+        "repo": "anything-that-has-blood/blooddesign",
+        "files": 178,
+        "lines": 40200
       },
       {
         "repo": "natevick/bramley",
@@ -2031,14 +2284,14 @@
         "lines": 39926
       },
       {
+        "repo": "square3ang/actuon",
+        "files": 168,
+        "lines": 39743
+      },
+      {
         "repo": "AfkaraLP/bloodcurdling",
         "files": 214,
         "lines": 39644
-      },
-      {
-        "repo": "tunnckoCoreHQ/hyper-blood",
-        "files": 276,
-        "lines": 39485
       },
       {
         "repo": "jimmystridh/agent-fx-blood",
@@ -2046,29 +2299,14 @@
         "lines": 39383
       },
       {
+        "repo": "ilyasakin/bloodkit",
+        "files": 32,
+        "lines": 39156
+      },
+      {
         "repo": "fcaravaca/hemocharts",
         "files": 130,
         "lines": 38967
-      },
-      {
-        "repo": "ilyasakin/bloodkit",
-        "files": 31,
-        "lines": 38944
-      },
-      {
-        "repo": "square3ang/actuon",
-        "files": 168,
-        "lines": 38760
-      },
-      {
-        "repo": "Sstobo/bloodlathe",
-        "files": 236,
-        "lines": 38545
-      },
-      {
-        "repo": "komplexkonjugat/bloath",
-        "files": 257,
-        "lines": 38123
       },
       {
         "repo": "SyedMuzamilM/bgit",
@@ -2076,14 +2314,14 @@
         "lines": 37759
       },
       {
+        "repo": "awesamarth/bloodify",
+        "files": 163,
+        "lines": 37708
+      },
+      {
         "repo": "Thimorrow/bloodwright",
         "files": 94,
         "lines": 37506
-      },
-      {
-        "repo": "awesamarth/bloodify",
-        "files": 163,
-        "lines": 37467
       },
       {
         "repo": "NicolaSpadari/bolt",
@@ -2101,9 +2339,19 @@
         "lines": 37147
       },
       {
-        "repo": "VampiricHQ/web",
-        "files": 443,
-        "lines": 36904
+        "repo": "youssuf-abdulaziz/bloody-code",
+        "files": 156,
+        "lines": 36680
+      },
+      {
+        "repo": "ryuzcorp/blade",
+        "files": 198,
+        "lines": 36482
+      },
+      {
+        "repo": "Krieg2065/bloodflow",
+        "files": 303,
+        "lines": 36423
       },
       {
         "repo": "Porabuild/PoraUI",
@@ -2111,9 +2359,29 @@
         "lines": 35856
       },
       {
+        "repo": "devagrawal09/clots",
+        "files": 191,
+        "lines": 35743
+      },
+      {
+        "repo": "desboisGIT/hematite",
+        "files": 208,
+        "lines": 35414
+      },
+      {
+        "repo": "BenGFly/retina",
+        "files": 204,
+        "lines": 34975
+      },
+      {
         "repo": "parthchilwerwar/Scarlet",
         "files": 146,
         "lines": 34868
+      },
+      {
+        "repo": "adirbenyossef/lovablood",
+        "files": 225,
+        "lines": 34649
       },
       {
         "repo": "isopen/ton-ai-core",
@@ -2126,19 +2394,9 @@
         "lines": 34453
       },
       {
-        "repo": "ryuzcorp/blade",
-        "files": 190,
-        "lines": 34436
-      },
-      {
-        "repo": "devagrawal09/clots",
-        "files": 161,
-        "lines": 34329
-      },
-      {
         "repo": "sithtoast/angiogram",
         "files": 113,
-        "lines": 33949
+        "lines": 34037
       },
       {
         "repo": "bona-sh/blood-vite",
@@ -2166,9 +2424,19 @@
         "lines": 32837
       },
       {
-        "repo": "opengeos/terrio-blood",
-        "files": 54,
-        "lines": 32565
+        "repo": "adonm/lark",
+        "files": 144,
+        "lines": 32811
+      },
+      {
+        "repo": "MuhammadSadiyev/heme",
+        "files": 175,
+        "lines": 32401
+      },
+      {
+        "repo": "kazhiramatsu/wasm2blood",
+        "files": 109,
+        "lines": 32384
       },
       {
         "repo": "boxxy-dev/boxxy-mini",
@@ -2183,7 +2451,7 @@
       {
         "repo": "arxhr007/blood-bank",
         "files": 1172,
-        "lines": 32069
+        "lines": 32074
       },
       {
         "repo": "MoizIbnYousaf/ai-agent-skills",
@@ -2206,6 +2474,11 @@
         "lines": 31076
       },
       {
+        "repo": "amitabhsh/makoslicer",
+        "files": 160,
+        "lines": 30963
+      },
+      {
         "repo": "Microck/raft",
         "files": 15,
         "lines": 30752
@@ -2214,11 +2487,6 @@
         "repo": "Renaus-FI/steam-auto-profiler",
         "files": 67,
         "lines": 30618
-      },
-      {
-        "repo": "davutac/blooddesk",
-        "files": 75,
-        "lines": 30520
       },
       {
         "repo": "EkuboProtocol/indexer",
@@ -2242,8 +2510,8 @@
       },
       {
         "repo": "fancellu/bloodsalt",
-        "files": 99,
-        "lines": 30041
+        "files": 100,
+        "lines": 30048
       },
       {
         "repo": "afomera/fullbleed",
@@ -2253,7 +2521,7 @@
       {
         "repo": "davidfowl/wirelab",
         "files": 186,
-        "lines": 29815
+        "lines": 29900
       },
       {
         "repo": "mmh3-org/mmh3",
@@ -2281,19 +2549,19 @@
         "lines": 28471
       },
       {
-        "repo": "amitabhsh/makoslicer",
-        "files": 157,
-        "lines": 28469
-      },
-      {
         "repo": "rakazobot/bloodbot",
         "files": 160,
         "lines": 28287
       },
       {
-        "repo": "jondot/dripsynth",
-        "files": 86,
-        "lines": 27603
+        "repo": "getbloodfrost/bloodfrost",
+        "files": 46,
+        "lines": 27641
+      },
+      {
+        "repo": "Noelithub77/bloodcast",
+        "files": 147,
+        "lines": 27580
       },
       {
         "repo": "sylvanismm/hermes-blood",
@@ -2306,14 +2574,24 @@
         "lines": 27225
       },
       {
-        "repo": "haruchankawaii/ortho",
-        "files": 56,
-        "lines": 26852
+        "repo": "s-kris/transfuse",
+        "files": 118,
+        "lines": 27132
       },
       {
-        "repo": "BenGFly/retina",
-        "files": 135,
-        "lines": 26788
+        "repo": "v2nt/bleedability",
+        "files": 47,
+        "lines": 26952
+      },
+      {
+        "repo": "haruchankawaii/ortho",
+        "files": 56,
+        "lines": 26928
+      },
+      {
+        "repo": "adetxt/bloodmark",
+        "files": 110,
+        "lines": 26580
       },
       {
         "repo": "edxeth/ai-dictation",
@@ -2331,9 +2609,29 @@
         "lines": 26166
       },
       {
-        "repo": "v2nt/bleedability",
-        "files": 47,
-        "lines": 25583
+        "repo": "VedantAnand17/nounn",
+        "files": 221,
+        "lines": 25777
+      },
+      {
+        "repo": "dynodevv/BOOM",
+        "files": 26,
+        "lines": 25735
+      },
+      {
+        "repo": "Deepam02/bloodvm",
+        "files": 210,
+        "lines": 25642
+      },
+      {
+        "repo": "funabab/jasm",
+        "files": 79,
+        "lines": 25590
+      },
+      {
+        "repo": "lucasew/bloody-apps",
+        "files": 125,
+        "lines": 25388
       },
       {
         "repo": "AidenGeunGeun/Vein",
@@ -2344,6 +2642,11 @@
         "repo": "herefishyfish/nativescript-android-blood",
         "files": 46,
         "lines": 25190
+      },
+      {
+        "repo": "tuancookiez-hub/blood-bar",
+        "files": 124,
+        "lines": 25167
       },
       {
         "repo": "danielbuva/birdOS",
@@ -2359,11 +2662,6 @@
         "repo": "butttons/dora",
         "files": 50,
         "lines": 24683
-      },
-      {
-        "repo": "getbloodfrost/bloodfrost",
-        "files": 35,
-        "lines": 24608
       },
       {
         "repo": "sergiotapia/vrakhir",
@@ -2386,6 +2684,11 @@
         "lines": 23695
       },
       {
+        "repo": "erkamyaman/blood-native",
+        "files": 204,
+        "lines": 23587
+      },
+      {
         "repo": "samar-58/venule",
         "files": 99,
         "lines": 23438
@@ -2396,19 +2699,24 @@
         "lines": 23346
       },
       {
-        "repo": "VedantAnand17/nounn",
-        "files": 210,
-        "lines": 22814
-      },
-      {
         "repo": "Steven-N/bmd",
         "files": 42,
         "lines": 22634
       },
       {
+        "repo": "tsiresymila1/vein",
+        "files": 242,
+        "lines": 22439
+      },
+      {
         "repo": "AliNaghiNezhad/Rastin-RTL",
         "files": 74,
         "lines": 22409
+      },
+      {
+        "repo": "hashgraph-online/blood-scanner",
+        "files": 146,
+        "lines": 22404
       },
       {
         "repo": "Firgeis/raylib-bl",
@@ -2426,11 +2734,6 @@
         "lines": 22313
       },
       {
-        "repo": "erkamyaman/blood-native",
-        "files": 182,
-        "lines": 22287
-      },
-      {
         "repo": "Levi1Queda/blood-wayland",
         "files": 224,
         "lines": 22148
@@ -2439,6 +2742,11 @@
         "repo": "tryalan-ai/bpip",
         "files": 28,
         "lines": 22102
+      },
+      {
+        "repo": "adonm/vixen",
+        "files": 49,
+        "lines": 22085
       },
       {
         "repo": "nicknisi/sessions",
@@ -2451,19 +2759,9 @@
         "lines": 21648
       },
       {
-        "repo": "desboisGIT/hematite",
-        "files": 152,
-        "lines": 21583
-      },
-      {
-        "repo": "hashgraph-online/blood-scanner",
-        "files": 144,
-        "lines": 21565
-      },
-      {
-        "repo": "s-kris/transfuse",
-        "files": 97,
-        "lines": 21350
+        "repo": "Fankrits/SONA",
+        "files": 100,
+        "lines": 21263
       },
       {
         "repo": "sxnzs/necronomicon",
@@ -2471,29 +2769,34 @@
         "lines": 20671
       },
       {
+        "repo": "sithtoast/bloodamp",
+        "files": 82,
+        "lines": 20648
+      },
+      {
         "repo": "WhizzleWhizzle/whizzler",
         "files": 406,
         "lines": 20597
       },
       {
-        "repo": "Deepam02/bloodvm",
-        "files": 170,
-        "lines": 20596
-      },
-      {
-        "repo": "sithtoast/bloodamp",
-        "files": 80,
-        "lines": 20253
+        "repo": "gusquadri/bloodym",
+        "files": 118,
+        "lines": 20164
       },
       {
         "repo": "s1mply-parad0x1cal/paradox-harness",
         "files": 133,
-        "lines": 20068
+        "lines": 20132
       },
       {
-        "repo": "tuancookiez-hub/blood-bar",
-        "files": 117,
-        "lines": 19850
+        "repo": "isbkch/bloodtv",
+        "files": 76,
+        "lines": 20060
+      },
+      {
+        "repo": "LumaryLabsLLC/namblood",
+        "files": 16,
+        "lines": 19855
       },
       {
         "repo": "pruthivithejan/r10n",
@@ -2508,7 +2811,7 @@
       {
         "repo": "rishabhx29/serumui",
         "files": 181,
-        "lines": 19668
+        "lines": 19680
       },
       {
         "repo": "Dachacho/bloodstream",
@@ -2518,7 +2821,7 @@
       {
         "repo": "saboorsarem/Blood-Office",
         "files": 70,
-        "lines": 19497
+        "lines": 19522
       },
       {
         "repo": "planetaryescape/mxr",
@@ -2531,14 +2834,19 @@
         "lines": 19274
       },
       {
+        "repo": "Nachklang-io/kayato-stereo",
+        "files": 86,
+        "lines": 19149
+      },
+      {
         "repo": "ilyasakin/blooddoom",
         "files": 20,
-        "lines": 18912
+        "lines": 18913
       },
       {
         "repo": "DevModee/BloodVault",
         "files": 55,
-        "lines": 18836
+        "lines": 18912
       },
       {
         "repo": "evacchi/bloody-wasm",
@@ -2576,9 +2884,14 @@
         "lines": 17922
       },
       {
+        "repo": "thesammykins/ptv_cli",
+        "files": 110,
+        "lines": 17906
+      },
+      {
         "repo": "francogalfre/etch",
         "files": 393,
-        "lines": 17792
+        "lines": 17836
       },
       {
         "repo": "davedbase/plasma",
@@ -2586,19 +2899,34 @@
         "lines": 17774
       },
       {
-        "repo": "thesammykins/ptv_cli",
-        "files": 109,
-        "lines": 17763
+        "repo": "notes-supply/sharing-is-caring",
+        "files": 175,
+        "lines": 17730
       },
       {
         "repo": "Dafenxz0/blooddesk",
         "files": 28,
-        "lines": 17518
+        "lines": 17713
+      },
+      {
+        "repo": "kool-dev/kooler",
+        "files": 117,
+        "lines": 17478
+      },
+      {
+        "repo": "fathiraz/bloopsub",
+        "files": 102,
+        "lines": 17361
       },
       {
         "repo": "spinualexandru/raylib-blood",
         "files": 126,
         "lines": 17262
+      },
+      {
+        "repo": "withden/blood-ui",
+        "files": 222,
+        "lines": 17254
       },
       {
         "repo": "supamakers/convert.sh",
@@ -2608,17 +2936,12 @@
       {
         "repo": "isturiz/brsync",
         "files": 58,
-        "lines": 17183
+        "lines": 17214
       },
       {
-        "repo": "withden/blood-ui",
-        "files": 221,
-        "lines": 17159
-      },
-      {
-        "repo": "notes-supply/sharing-is-caring",
-        "files": 170,
-        "lines": 17086
+        "repo": "ianEstrada/blippy",
+        "files": 52,
+        "lines": 16984
       },
       {
         "repo": "Psycarlo/bloodstone",
@@ -2626,14 +2949,14 @@
         "lines": 16957
       },
       {
+        "repo": "sddamico/ctxctl",
+        "files": 129,
+        "lines": 16894
+      },
+      {
         "repo": "lambor590/Half-Sword-Enhancer",
         "files": 144,
         "lines": 16843
-      },
-      {
-        "repo": "isbkch/bloodtv",
-        "files": 67,
-        "lines": 16805
       },
       {
         "repo": "WolfieLeader/coding-kit",
@@ -2641,14 +2964,24 @@
         "lines": 16767
       },
       {
-        "repo": "sddamico/ctxctl",
-        "files": 127,
-        "lines": 16724
+        "repo": "og-response/motion-designer",
+        "files": 56,
+        "lines": 16620
+      },
+      {
+        "repo": "VICTOREB13/Artery",
+        "files": 125,
+        "lines": 16498
       },
       {
         "repo": "bharathvaj-ganesan/bloodnote",
         "files": 65,
-        "lines": 16504
+        "lines": 16495
+      },
+      {
+        "repo": "IchoTolotos/capillary",
+        "files": 38,
+        "lines": 16414
       },
       {
         "repo": "Adolanium/regicide",
@@ -2656,14 +2989,14 @@
         "lines": 16345
       },
       {
+        "repo": "forktheseguys/blood-stt",
+        "files": 68,
+        "lines": 16270
+      },
+      {
         "repo": "michidk/pulse",
         "files": 135,
         "lines": 16041
-      },
-      {
-        "repo": "fathiraz/bloopsub",
-        "files": 102,
-        "lines": 15925
       },
       {
         "repo": "mozayed007/Nano-Prayer",
@@ -2671,29 +3004,19 @@
         "lines": 15909
       },
       {
+        "repo": "awsifying/win32-blood",
+        "files": 94,
+        "lines": 15870
+      },
+      {
         "repo": "saeedvaziry/bloodline",
         "files": 125,
         "lines": 15820
       },
       {
-        "repo": "IchoTolotos/capillary",
-        "files": 38,
-        "lines": 15734
-      },
-      {
-        "repo": "gusquadri/bloodym",
-        "files": 104,
-        "lines": 15723
-      },
-      {
         "repo": "paralin/s2replay",
         "files": 157,
-        "lines": 15647
-      },
-      {
-        "repo": "juanpalopez/cardio",
-        "files": 82,
-        "lines": 15603
+        "lines": 15662
       },
       {
         "repo": "jayleaton/qwen4-blood-spark",
@@ -2711,6 +3034,11 @@
         "lines": 15510
       },
       {
+        "repo": "mainza-ai/kubona",
+        "files": 105,
+        "lines": 15479
+      },
+      {
         "repo": "obselate/vkblood",
         "files": 39,
         "lines": 15348
@@ -2719,6 +3047,11 @@
         "repo": "mvanhorn/agent-tincan",
         "files": 92,
         "lines": 15343
+      },
+      {
+        "repo": "sebastienros/tachy",
+        "files": 20,
+        "lines": 15314
       },
       {
         "repo": "mysbryce/oxy",
@@ -2738,7 +3071,7 @@
       {
         "repo": "carlosxfelipe/heme",
         "files": 50,
-        "lines": 14880
+        "lines": 14890
       },
       {
         "repo": "sithtoast/korotkoff",
@@ -2748,7 +3081,7 @@
       {
         "repo": "jamesward/blood-mcp",
         "files": 57,
-        "lines": 14753
+        "lines": 14741
       },
       {
         "repo": "Solvely-Colin/blooddrop",
@@ -2776,11 +3109,6 @@
         "lines": 14301
       },
       {
-        "repo": "VICTOREB13/Artery",
-        "files": 114,
-        "lines": 14268
-      },
-      {
         "repo": "PunGrumpy/keyway",
         "files": 64,
         "lines": 14239
@@ -2806,9 +3134,14 @@
         "lines": 13980
       },
       {
-        "repo": "awsifying/win32-blood",
-        "files": 92,
-        "lines": 13880
+        "repo": "eduardozf/bloodshot",
+        "files": 53,
+        "lines": 13806
+      },
+      {
+        "repo": "nskier/blood-esp",
+        "files": 39,
+        "lines": 13628
       },
       {
         "repo": "leviathofnoesia/blood-rain",
@@ -2836,14 +3169,29 @@
         "lines": 13419
       },
       {
+        "repo": "ogentoai/bloodseo",
+        "files": 50,
+        "lines": 13418
+      },
+      {
         "repo": "vladskrypchenko/Blood-Launcher",
         "files": 72,
         "lines": 13317
       },
       {
+        "repo": "juanpalopez/cardio",
+        "files": 69,
+        "lines": 13150
+      },
+      {
         "repo": "CyR1en/ElevenLabsS4TS",
         "files": 87,
         "lines": 13095
+      },
+      {
+        "repo": "osbyrne/macclean",
+        "files": 27,
+        "lines": 13071
       },
       {
         "repo": "clavia-labs/tardigrade",
@@ -2871,19 +3219,14 @@
         "lines": 12742
       },
       {
-        "repo": "forktheseguys/blood-stt",
-        "files": 57,
-        "lines": 12694
-      },
-      {
         "repo": "ricfulop/Glimmer15-Blood",
         "files": 29,
         "lines": 12667
       },
       {
-        "repo": "eduardozf/bloodshot",
-        "files": 50,
-        "lines": 12588
+        "repo": "yearsofabuse/bloodyfiles",
+        "files": 23,
+        "lines": 12604
       },
       {
         "repo": "MedoShinwa/Autopsy",
@@ -2896,24 +3239,14 @@
         "lines": 12305
       },
       {
-        "repo": "osbyrne/macclean",
-        "files": 27,
-        "lines": 12247
-      },
-      {
-        "repo": "nskier/blood-esp",
-        "files": 38,
-        "lines": 12128
-      },
-      {
         "repo": "SylvanFranklin/bloodcirculation",
         "files": 93,
         "lines": 11833
       },
       {
-        "repo": "realAbitbol/MagSleep",
-        "files": 58,
-        "lines": 11825
+        "repo": "maria-rcks/burl",
+        "files": 30,
+        "lines": 11673
       },
       {
         "repo": "Psycarlo/hematite",
@@ -2931,6 +3264,16 @@
         "lines": 11472
       },
       {
+        "repo": "Exyons/Venator",
+        "files": 48,
+        "lines": 11442
+      },
+      {
+        "repo": "mikkelkrogsholm/kontur",
+        "files": 58,
+        "lines": 11404
+      },
+      {
         "repo": "consolelabs/deadvein",
         "files": 43,
         "lines": 11384
@@ -2946,19 +3289,24 @@
         "lines": 11264
       },
       {
-        "repo": "mikkelkrogsholm/kontur",
-        "files": 57,
-        "lines": 11240
+        "repo": "realAbitbol/MagSleep",
+        "files": 58,
+        "lines": 11250
       },
       {
-        "repo": "blazee5/bloosu",
-        "files": 52,
-        "lines": 11016
+        "repo": "rtzll/sap",
+        "files": 57,
+        "lines": 11168
       },
       {
         "repo": "spinualexandru/onnxrt-blood",
         "files": 71,
         "lines": 10840
+      },
+      {
+        "repo": "voltern-org/starling",
+        "files": 89,
+        "lines": 10732
       },
       {
         "repo": "elianiva/jisho-lens",
@@ -2971,11 +3319,6 @@
         "lines": 10624
       },
       {
-        "repo": "dynodevv/BOOM",
-        "files": 14,
-        "lines": 10588
-      },
-      {
         "repo": "yappologistic/Unmuze",
         "files": 47,
         "lines": 10534
@@ -2986,9 +3329,14 @@
         "lines": 10402
       },
       {
-        "repo": "rtzll/sap",
-        "files": 54,
-        "lines": 10398
+        "repo": "rselbach/onda",
+        "files": 38,
+        "lines": 10339
+      },
+      {
+        "repo": "infinitytmbots/mongo.blood",
+        "files": 48,
+        "lines": 10212
       },
       {
         "repo": "joshp123/reframe360",
@@ -3001,9 +3349,9 @@
         "lines": 10050
       },
       {
-        "repo": "infinitytmbots/mongo.blood",
-        "files": 47,
-        "lines": 9989
+        "repo": "TrickRiggin/bloodling",
+        "files": 48,
+        "lines": 10016
       },
       {
         "repo": "anxuanng/biopsy",
@@ -3018,7 +3366,7 @@
       {
         "repo": "0xkernveil/BloodDB",
         "files": 67,
-        "lines": 9862
+        "lines": 9929
       },
       {
         "repo": "apoorvdarshan/compilm",
@@ -3031,11 +3379,6 @@
         "lines": 9843
       },
       {
-        "repo": "LumaryLabsLLC/namblood",
-        "files": 11,
-        "lines": 9750
-      },
-      {
         "repo": "DonovanMontoya/OperaLibre",
         "files": 44,
         "lines": 9669
@@ -3046,9 +3389,9 @@
         "lines": 9640
       },
       {
-        "repo": "ianEstrada/blippy",
-        "files": 38,
-        "lines": 9540
+        "repo": "vinimdocarmo/quackfs",
+        "files": 54,
+        "lines": 9544
       },
       {
         "repo": "nathbns/ichor",
@@ -3066,14 +3409,14 @@
         "lines": 9387
       },
       {
+        "repo": "marodriguezd/SRT4U-Subtitle-Processor",
+        "files": 51,
+        "lines": 9199
+      },
+      {
         "repo": "Bernardxu123/sudu",
         "files": 21,
         "lines": 9180
-      },
-      {
-        "repo": "maria-rcks/burl",
-        "files": 26,
-        "lines": 9132
       },
       {
         "repo": "ashfromsky/bloodyfast",
@@ -3103,12 +3446,17 @@
       {
         "repo": "fmktech/blood-native",
         "files": 53,
-        "lines": 8742
+        "lines": 8764
       },
       {
         "repo": "lubluniky/berth",
         "files": 38,
         "lines": 8605
+      },
+      {
+        "repo": "juanibiapina/gob",
+        "files": 62,
+        "lines": 8575
       },
       {
         "repo": "hex248/BloodFin",
@@ -3121,14 +3469,9 @@
         "lines": 8507
       },
       {
-        "repo": "juanibiapina/gob",
-        "files": 62,
-        "lines": 8494
-      },
-      {
         "repo": "PaperMC/papercut",
         "files": 55,
-        "lines": 8475
+        "lines": 8503
       },
       {
         "repo": "nearbycoder/node-pirate",
@@ -3136,9 +3479,19 @@
         "lines": 8348
       },
       {
+        "repo": "cmdr-chara/blood-anything",
+        "files": 42,
+        "lines": 8346
+      },
+      {
         "repo": "NovusEdge/hemo",
         "files": 53,
         "lines": 8336
+      },
+      {
+        "repo": "fancellu/bloodwarden",
+        "files": 44,
+        "lines": 8283
       },
       {
         "repo": "smolcars/bloody-tsc",
@@ -3146,9 +3499,9 @@
         "lines": 8282
       },
       {
-        "repo": "fancellu/bloodwarden",
-        "files": 44,
-        "lines": 8278
+        "repo": "blood-labs/blood-dav",
+        "files": 76,
+        "lines": 8254
       },
       {
         "repo": "nickytonline/clawcut",
@@ -3171,6 +3524,11 @@
         "lines": 8021
       },
       {
+        "repo": "paralin/bruit",
+        "files": 69,
+        "lines": 7927
+      },
+      {
         "repo": "mcncl/bloodlings",
         "files": 164,
         "lines": 7678
@@ -3179,6 +3537,11 @@
         "repo": "lusor-ai/lusor",
         "files": 20,
         "lines": 7665
+      },
+      {
+        "repo": "ssebastianoo/bfps",
+        "files": 25,
+        "lines": 7623
       },
       {
         "repo": "davidsmorais/vein",
@@ -3196,11 +3559,6 @@
         "lines": 7532
       },
       {
-        "repo": "cmdr-chara/blood-anything",
-        "files": 29,
-        "lines": 7523
-      },
-      {
         "repo": "joshp123/bloodshot-fusion",
         "files": 38,
         "lines": 7487
@@ -3213,12 +3571,17 @@
       {
         "repo": "adonm/zuko",
         "files": 21,
-        "lines": 7355
+        "lines": 7450
       },
       {
         "repo": "zhabinskiy/blood-patch-six",
         "files": 29,
         "lines": 7152
+      },
+      {
+        "repo": "DarkevilPT/open-xCloud",
+        "files": 9,
+        "lines": 7133
       },
       {
         "repo": "akshat-OwO/bloodbath",
@@ -3229,6 +3592,16 @@
         "repo": "baenv/bp",
         "files": 40,
         "lines": 7010
+      },
+      {
+        "repo": "SyedMuzamilM/marrow",
+        "files": 34,
+        "lines": 6978
+      },
+      {
+        "repo": "renggap/bloodrouter",
+        "files": 29,
+        "lines": 6914
       },
       {
         "repo": "scttcper/mxblood",
@@ -3246,9 +3619,14 @@
         "lines": 6730
       },
       {
-        "repo": "DarkevilPT/open-xCloud",
-        "files": 9,
-        "lines": 6656
+        "repo": "heggemsnes/rivlet",
+        "files": 36,
+        "lines": 6664
+      },
+      {
+        "repo": "YAN-XBT/bloodtrail",
+        "files": 36,
+        "lines": 6631
       },
       {
         "repo": "hamitaksln/pluck",
@@ -3264,11 +3642,6 @@
         "repo": "wieslawsoltes/FerroUI",
         "files": 33,
         "lines": 6417
-      },
-      {
-        "repo": "YAN-XBT/bloodtrail",
-        "files": 36,
-        "lines": 6401
       },
       {
         "repo": "joshp123/bloodshot-track",
@@ -3288,7 +3661,7 @@
       {
         "repo": "jamesward/blood-open-responses",
         "files": 31,
-        "lines": 6304
+        "lines": 6312
       },
       {
         "repo": "Hebilicious/capnp-blood",
@@ -3296,19 +3669,14 @@
         "lines": 6250
       },
       {
+        "repo": "SolenesInc/attn",
+        "files": 68,
+        "lines": 6081
+      },
+      {
         "repo": "erentaskiran/orkestra",
         "files": 17,
         "lines": 6070
-      },
-      {
-        "repo": "SolenesInc/attn",
-        "files": 67,
-        "lines": 6037
-      },
-      {
-        "repo": "ssebastianoo/bfps",
-        "files": 23,
-        "lines": 5968
       },
       {
         "repo": "TibixDev/blooddisk",
@@ -3316,9 +3684,9 @@
         "lines": 5929
       },
       {
-        "repo": "paralin/bruit",
-        "files": 57,
-        "lines": 5889
+        "repo": "inuoshios/whyfy",
+        "files": 21,
+        "lines": 5873
       },
       {
         "repo": "47vigen/taarof",
@@ -3386,6 +3754,11 @@
         "lines": 5044
       },
       {
+        "repo": "Aditya-thesys/openui-blood",
+        "files": 25,
+        "lines": 5025
+      },
+      {
         "repo": "TheLinuxITGuy/Toolbox",
         "files": 28,
         "lines": 5016
@@ -3451,9 +3824,14 @@
         "lines": 4375
       },
       {
-        "repo": "marodriguezd/SRT4U-Subtitle-Processor",
-        "files": 25,
-        "lines": 4336
+        "repo": "9tykeshav/ember",
+        "files": 32,
+        "lines": 4286
+      },
+      {
+        "repo": "com-vitthalmirji/blood-spark",
+        "files": 46,
+        "lines": 4224
       },
       {
         "repo": "RazoBeckett/bloodwarden",
@@ -3461,14 +3839,24 @@
         "lines": 4152
       },
       {
+        "repo": "23f3003492/splitcast",
+        "files": 25,
+        "lines": 4133
+      },
+      {
+        "repo": "astahmer/NOTREcode",
+        "files": 5,
+        "lines": 4112
+      },
+      {
         "repo": "pottekkat/macml-blood",
         "files": 31,
         "lines": 4111
       },
       {
-        "repo": "astahmer/NOTREcode",
-        "files": 5,
-        "lines": 4078
+        "repo": "ethan-tyler/delta-blood",
+        "files": 25,
+        "lines": 4059
       },
       {
         "repo": "olostep-api/olostep-blood",
@@ -3506,14 +3894,19 @@
         "lines": 3654
       },
       {
+        "repo": "rastreus/bloodkit",
+        "files": 35,
+        "lines": 3632
+      },
+      {
         "repo": "oorestisime/type-o",
         "files": 32,
         "lines": 3598
       },
       {
-        "repo": "ethan-tyler/delta-blood",
-        "files": 22,
-        "lines": 3549
+        "repo": "leopardslab/dunner",
+        "files": 30,
+        "lines": 3552
       },
       {
         "repo": "QromaDigital/blood-anything",
@@ -3521,19 +3914,14 @@
         "lines": 3532
       },
       {
-        "repo": "com-vitthalmirji/blood-spark",
-        "files": 39,
-        "lines": 3455
-      },
-      {
-        "repo": "9tykeshav/ember",
-        "files": 27,
-        "lines": 3454
-      },
-      {
         "repo": "jonathansigg/larp-launcher",
         "files": 45,
         "lines": 3334
+      },
+      {
+        "repo": "handotdev/vessel",
+        "files": 29,
+        "lines": 3221
       },
       {
         "repo": "AndreaGriffiths11/blood-mcp",
@@ -3541,9 +3929,9 @@
         "lines": 3179
       },
       {
-        "repo": "handotdev/vessel",
-        "files": 29,
-        "lines": 3166
+        "repo": "spinualexandru/raylib-blood-bindings",
+        "files": 28,
+        "lines": 3162
       },
       {
         "repo": "robzilla1738/blood-computer-use",
@@ -3558,12 +3946,12 @@
       {
         "repo": "amragaey/blust",
         "files": 89,
-        "lines": 3105
+        "lines": 3117
       },
       {
-        "repo": "rastreus/bloodkit",
-        "files": 31,
-        "lines": 3084
+        "repo": "Curious-being99/Kaspa-browser-",
+        "files": 10,
+        "lines": 3091
       },
       {
         "repo": "Heman10x-NGU/whisper.blood",
@@ -3646,6 +4034,11 @@
         "lines": 2511
       },
       {
+        "repo": "darkdepot/mono",
+        "files": 14,
+        "lines": 2425
+      },
+      {
         "repo": "davidamunga/blood-playground",
         "files": 18,
         "lines": 2425
@@ -3661,9 +4054,14 @@
         "lines": 2300
       },
       {
+        "repo": "vaportown/vapor",
+        "files": 32,
+        "lines": 2185
+      },
+      {
         "repo": "dmmulroy/counterscroll",
-        "files": 22,
-        "lines": 2159
+        "files": 24,
+        "lines": 2169
       },
       {
         "repo": "acifani/vita",
@@ -3673,7 +4071,7 @@
       {
         "repo": "reylosql/reylo",
         "files": 12,
-        "lines": 2000
+        "lines": 2004
       },
       {
         "repo": "luciaans/Bloodforge",
@@ -3688,7 +4086,7 @@
       {
         "repo": "hardbyte/awa",
         "files": 15,
-        "lines": 1945
+        "lines": 1961
       },
       {
         "repo": "aperturerobotics/starpc",
@@ -3698,12 +4096,17 @@
       {
         "repo": "jamesward/blood-in-blood",
         "files": 31,
-        "lines": 1910
+        "lines": 1907
       },
       {
         "repo": "Mentioum/decision-mcp",
         "files": 16,
         "lines": 1875
+      },
+      {
+        "repo": "infumap/infumap",
+        "files": 23,
+        "lines": 1812
       },
       {
         "repo": "mizchi/jsimd",
@@ -3724,6 +4127,16 @@
         "repo": "metalsharp/mast",
         "files": 13,
         "lines": 1658
+      },
+      {
+        "repo": "Heman10x-NGU/silero.blood",
+        "files": 16,
+        "lines": 1557
+      },
+      {
+        "repo": "zazencodes/zazencodes-season-3",
+        "files": 6,
+        "lines": 1496
       },
       {
         "repo": "lw-xiong/blood-anything",
@@ -3771,7 +4184,7 @@
         "lines": 14
       }
     ],
-    "updatedAt": "2026-12-31"
+    "updatedAt": "2027-01-01"
   },
   "bags": [
     {
@@ -3967,7 +4380,7 @@
         "alexeira/bloodcast",
         "amragaey/blust",
         "ananjaemin/bloodpack",
-        "anartz/Blood-Ide",
+        "anartz/Fleam-Code-Editor",
         "arhen/pi-blood",
         "avariiiiiiiiii/second-display",
         "AZGDO/PROJECTNORTH",
@@ -4078,6 +4491,311 @@
         "com-vitthalmirji/blood-spark",
         "consolelabs/hemorrhage"
       ]
+    },
+    {
+      "filledAt": "2027-01-01",
+      "donors": [
+        "anomalyco/bleed",
+        "Dafenxz0/blooddesk",
+        "danielbuva/birdOS",
+        "davidsmorais/vein",
+        "DevModee/BloodVault",
+        "dl-alexandre/bloom",
+        "dmmulroy/counterscroll",
+        "dzmitrys-dev/kardio",
+        "edxeth/ai-dictation",
+        "elianiva/jisho-lens",
+        "elie222/blood-mail",
+        "Ennyw/bloodrawr",
+        "evacchi/bloody-wasm",
+        "finitecomputer/fragment",
+        "fmktech/blood-native",
+        "forktheseguys/blood-stt",
+        "francogalfre/etch",
+        "GatienBoquet/vein",
+        "IKatsuba/chord",
+        "ilyasakin/bloodpdf",
+        "ismaelosuna7824/sanguina",
+        "isopen/ton-ai-core",
+        "isturiz/brsync",
+        "jamesward/blood-open-responses",
+        "jgarzik/bpython",
+        "jimmystridh/agent-fx-blood",
+        "joshp123/bloodshot-fusion",
+        "joshp123/stebe",
+        "klownDEV/omarchy-blood",
+        "lalvarezt/workspace-launcher",
+        "lambor590/Half-Sword-Enhancer",
+        "Levi1Queda/blood-wayland",
+        "leviathofnoesia/tick",
+        "LordEmonad/bloodsynth",
+        "lw-xiong/blood-anything",
+        "Mamdouh66/bloodling",
+        "maria-rcks/burl",
+        "marodriguezd/SRT4U-Subtitle-Processor",
+        "mattmartinez/Vial",
+        "Maty910/hemogram",
+        "mikkelkrogsholm/kontur",
+        "mmh3-org/mmh3",
+        "moinulmoin/oneg",
+        "mweinbach/apple-silicon-port-factory",
+        "mweinbach/blood-media",
+        "Nainish-Rai/galaxy-link",
+        "nathbns/ichor",
+        "nicknisi/fleet",
+        "nicknisi/sessions",
+        "nickytonline/mcp-blood-template",
+        "obselate/vkblood",
+        "PaperMC/papercut",
+        "phnx-labs/agi-cli",
+        "Psycarlo/bloodstone",
+        "rastreus/bloodkit",
+        "RazoBeckett/bloodwarden",
+        "realAbitbol/MagSleep",
+        "rishabhx29/serumui",
+        "rtzll/sap",
+        "ryuzcorp/bxum",
+        "sampler321/drawslop-app",
+        "santoshtanugula/clarity-open-tools",
+        "sithtoast/bloodamp",
+        "Skeegan123/bloodspatial",
+        "SolenesInc/attn",
+        "square3ang/actuon",
+        "ssebastianoo/bfps",
+        "starplatium1129-stack/huiyu",
+        "StringNick/zrowui",
+        "supamakers/convert.sh",
+        "SylvanFranklin/bloodcirculation",
+        "TheOrcDev/orc-blood",
+        "Thimorrow/bloodtest",
+        "ThreeNativeHQ/threeblood",
+        "tinrab/bitey",
+        "tonychang04/bloodbox",
+        "VampiricHQ/web",
+        "VICTOREB13/Artery",
+        "vkpdeveloper/earbleed",
+        "voidfab/bloodstream",
+        "wheregmis/threadlane",
+        "withden/blood-ui",
+        "wlkr-si/bgit",
+        "Adolanium/regicide",
+        "agluszak/rules_blood",
+        "aikhe/bloodterm",
+        "alecharmon/smear",
+        "anxuanng/biopsy",
+        "ayoubboto/discord-blood",
+        "bharathvaj-ganesan/bloodnote",
+        "Blackcat-Informatics/gmeow-gts",
+        "calionauta/datastar.blood",
+        "Charled1/marrow",
+        "consolelabs/deadvein",
+        "D9theCoder/blood-dm",
+        "danjdewhurst/framewake",
+        "danjdewhurst/redweft",
+        "DarthBenro008/moskito",
+        "davedbase/plasma",
+        "davutac/blooddesk",
+        "decocereus/blood-code",
+        "didntchooseaname/focus",
+        "efrizalde/koko",
+        "ericclemmons/ericclemmons",
+        "ethan-tyler/delta-blood",
+        "FrancescoXX/drawcula",
+        "gakonst/dsengine-blood",
+        "gambit-agent/Gambit",
+        "getbloodfrost/bloodfrost",
+        "Giton22/Bloody",
+        "gl00mt1t4n/bloodspark",
+        "gusquadri/bloodym",
+        "hardbyte/awa",
+        "haruchankawaii/ortho",
+        "Heman10x-NGU/whisper.blood",
+        "henriquemeireles7/clot",
+        "hex248/BloodFin",
+        "ilyasakin/bloodywasm",
+        "inspirepan/klaude-code",
+        "JackShort/PsychoEngine",
+        "jamesward/blood-in-blood",
+        "jean-humann/docs-to-pdf",
+        "jlucaso1/whatsvein",
+        "jonathansigg/larp-launcher",
+        "joshp123/bloodshot-track",
+        "juanibiapina/gob",
+        "lubluniky/berth",
+        "LumaryLabsLLC/namblood",
+        "Microck/raft",
+        "MoizIbnYousaf/ai-agent-skills",
+        "mormonnegro/blood-world",
+        "NachoOsella/bloodshell",
+        "neethanwu/ferry",
+        "neiii/awesome-blood",
+        "NicolaSpadari/bolt",
+        "nuggocto/bobine",
+        "ohernandezdev/pdfblood",
+        "olostep-api/olostep-blood",
+        "parthchilwerwar/Scarlet",
+        "phall1/phig",
+        "pruthivithejan/r10n",
+        "reylosql/reylo",
+        "rselbach/reel",
+        "s-kris/transfuse",
+        "s-smits/qwen4-blood-ring",
+        "s4wave/BloodJS",
+        "Schniz/tailvein",
+        "scttcper/mxblood",
+        "Sequenzy/bloodmta",
+        "ShareX/ShareX-Blood",
+        "sickerine/sic",
+        "sohaibt/bloodglass",
+        "Steven-N/bmd",
+        "Steven-N/vampire-tap",
+        "StringNick/zrowui-material",
+        "sw1ftin/sangui",
+        "SyedMuzamilM/bgit",
+        "SyedMuzamilM/vessel",
+        "TheLinuxITGuy/Toolbox",
+        "Traves-Theberge/veintap",
+        "v2nt/bleedability",
+        "VedantAnand17/nounn",
+        "wevm/incur",
+        "YAN-XBT/bloodtrail",
+        "yuseferi/blood-contrib",
+        "0xBreadguy/blueblood",
+        "4cecoder/bloodengine",
+        "AliNaghiNezhad/Rastin-RTL",
+        "amitabhsh/makoslicer",
+        "Ataraxy-Labs/bloodykernel",
+        "awsifying/win32-blood",
+        "AxxzyWasTaken/enclave-messages",
+        "bigwhite/experiments",
+        "bitblood/bridge",
+        "blazee5/bloodbeat",
+        "blood-client/blood-client",
+        "bona-sh/bloodjs",
+        "boxxy-dev/boxxy-mini",
+        "cinderflaer/Vogelleiche",
+        "collective-sw/bloodwright",
+        "CyR1en/ElevenLabsS4TS",
+        "DanielOu1208/ocb",
+        "dark-builders/darq-twin",
+        "desboisGIT/hematite",
+        "donpimponnousacondom-afk/qooked",
+        "doug-andrade/bloodparse",
+        "DuoSRX/heme",
+        "fancellu/bloodsalt",
+        "fancellu/bloodwarden",
+        "fathiraz/bloopsub",
+        "FernandoX7/blood-i18n",
+        "Firgeis/raylib-bl",
+        "fjooord/gamecube-decomp-harness",
+        "generaltranslation/gt",
+        "hamitaksln/pluck",
+        "HelgeSverre/blood-dsp",
+        "ianEstrada/blippy",
+        "IchoTolotos/capillary",
+        "ilyasakin/blooddoom",
+        "ilyasakin/bloodkit",
+        "jondot/dripsynth",
+        "juanpalopez/cardio",
+        "kevintngo/izlune-town",
+        "KnightShadows/BloodPort",
+        "LfJohnVo/bloodproof",
+        "lucasmarujo/blooder",
+        "medlabib/bloodanything",
+        "Mentioum/decision-mcp",
+        "mkecasewire/bloodline-daw",
+        "monabji/blood-transfusion",
+        "New1Direction/marrow",
+        "nickytonline/clawcut",
+        "niklasfp/bloodpad",
+        "nodetool-ai/bloodrush",
+        "nskier/blood-esp",
+        "oae/yobu",
+        "opengeos/terrio-blood",
+        "OthmaneBlial/droidless",
+        "outcrop-labs/collective",
+        "paralin/bruit",
+        "Pi-in-Go/PiG",
+        "pondpilot/pondpilot",
+        "QromaDigital/sculptis",
+        "rakazobot/bloodbot",
+        "rezigned/aws-waf-simulator",
+        "rfaturriza/bloodsim",
+        "s1mply-parad0x1cal/paradox-harness",
+        "ScriptedAlchemy/tracedecay",
+        "sddamico/ctxctl",
+        "sithtoast/angiogram",
+        "sithtoast/korotkoff",
+        "Solvely-Colin/blooddrop",
+        "sonnes/september",
+        "spinualexandru/phrasehook",
+        "spytheeuclidean-a11y/knoxmap",
+        "Sstobo/bloodlathe",
+        "StevenPG/DemosAndArticleContent",
+        "viktor-silakov/picoframe",
+        "yuki-uchida/aortum",
+        "Zozi96/spoor",
+        "23f3003492/splitcast",
+        "adetxt/bloodmark",
+        "adirbenyossef/lovablood",
+        "Aditya-thesys/openui-blood",
+        "anything-that-has-blood/blooddesign",
+        "Belweave/duniya",
+        "benclmnt/BloodScore",
+        "blood-labs/blood-dav",
+        "crimera/dexscope",
+        "Curious-being99/Kaspa-browser-",
+        "darkdepot/mono",
+        "DeepanshuMishraa/bloodmail",
+        "DreamyMemories/splack",
+        "duozokker/hermes-agent-blood",
+        "Exyons/Venator",
+        "Fankrits/SONA",
+        "frivol-io/plasma",
+        "funabab/jasm",
+        "gilbertsahumada/pib",
+        "grotadmorv/bloodana",
+        "guillemus/designobo",
+        "heggemsnes/rivlet",
+        "Heman10x-NGU/silero.blood",
+        "herox215/flodd",
+        "infumap/infumap",
+        "inuoshios/whyfy",
+        "JalopyMusic/blood-orng",
+        "kazhiramatsu/wasm2blood",
+        "kool-dev/kooler",
+        "Krieg2065/bloodflow",
+        "leopardslab/dunner",
+        "lucasew/bloody-apps",
+        "mainza-ai/kubona",
+        "MiraBuildsAI/capillary",
+        "MuhammadSadiyev/heme",
+        "Nachklang-io/kayato-stereo",
+        "needle-tools/blood-3d-formats",
+        "no-phux/phux",
+        "Noelithub77/bloodcast",
+        "Nsttt/vein",
+        "og-response/motion-designer",
+        "ogentoai/bloodseo",
+        "quanliew28/CodeRed",
+        "renggap/bloodrouter",
+        "RickyWanga/khorne",
+        "rselbach/onda",
+        "sebastienros/tachy",
+        "smart-byte/imagefast",
+        "smrdotgg/patch",
+        "spinualexandru/raylib-blood-bindings",
+        "SyedMuzamilM/marrow",
+        "TrickRiggin/bloodling",
+        "tsiresymila1/vein",
+        "vaportown/vapor",
+        "veschin/way-to-fancy",
+        "vinimdocarmo/quackfs",
+        "voltern-org/starling",
+        "yearsofabuse/bloodyfiles",
+        "youssuf-abdulaziz/bloody-code",
+        "zazencodes/zazencodes-season-3"
+      ]
     }
   ],
   "indexOnly": [
@@ -4091,8 +4809,15 @@
     "hu553in/garrote",
     "lcodes-dev/scritto.app",
     "MatWunder/bchess",
+    "netshlabs/bloodstream",
     "omnibuf/omnibuf-blood",
+    "rselbach/hemoglobin",
+    "Sergiom16sb/decant",
     "UpToNathan/red-well",
+    "VampiricHQ/blood_highlight",
+    "VampiricHQ/cli",
+    "VampiricHQ/hemocortex",
+    "VampiricHQ/jb-blood",
     "Willydur/bloodcode",
     "z23/blood-acs",
     "z23/blood-net",
@@ -4194,6 +4919,12 @@
       "donors": 537,
       "files": 151132,
       "lines": 46238470
+    },
+    {
+      "at": "2027-01-01T17:36:34.531Z",
+      "donors": 596,
+      "files": 173986,
+      "lines": 51544657
     }
   ]
 }

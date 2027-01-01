@@ -657,8 +657,8 @@ function renderHalftoneBag(fill, attrs = '') {
           <rect x="10" y="${top}" width="68" height="${height}" rx="14" fill="url(#drive-glass)" mask="url(#drive-screen)"/>
           <g clip-path="url(#drive-bag-clip)">
             <rect x="10" y="${level}" width="68" height="${depth}" fill="url(#drive-blood)" mask="url(#drive-screen-fine)"/>
-            <rect x="10" y="${level}" width="68" height="${depth}" fill="url(#drive-blood)" opacity="0.35"/>
-            ${fill > 0.02 ? `<rect x="10" y="${level}" width="68" height="2" fill="#ff7c83" mask="url(#drive-screen-fine)"/>` : ''}
+            <rect x="10" y="${level}" width="68" height="${depth}" fill="url(#drive-blood)" opacity="0.35"/>${fill > 0.02 ? `
+            <rect x="10" y="${level}" width="68" height="2" fill="#ff7c83" mask="url(#drive-screen-fine)"/>` : ''}
             <ellipse cx="24" cy="${top + 26}" rx="5" ry="16" fill="#fff" opacity="0.75" mask="url(#drive-screen)"/>
           </g>
           <line x1="44" y1="${top + height}" x2="44" y2="150" class="bag-line"/>
