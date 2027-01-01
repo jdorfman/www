@@ -132,7 +132,7 @@ function footer() {
 // Points at the Person defined in the homepage JSON-LD
 const AUTHOR = { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Justin Dorfman', url: `${SITE}/` };
 
-function page({ title, description, url, image, type, main, jsonLd, script = '' }) {
+function page({ title, description, url, image, type, main, jsonLd, script = '', copyPage = false }) {
   const imageUrl = SITE + (image || '/assets/og-image.jpg');
   // "<\/" keeps a title containing "</script>" from closing the JSON-LD block early
   const structuredData = jsonLd
@@ -159,7 +159,9 @@ function page({ title, description, url, image, type, main, jsonLd, script = '' 
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/tncc.css">
-  <script src="/assets/nav.js" defer></script>${structuredData}
+  <script src="/assets/nav.js" defer></script>${copyPage ? `
+  <link rel="stylesheet" href="/assets/copy-page.css">
+  <script src="/assets/copy-page.js" defer></script>` : ''}${structuredData}
 </head>
 <body>
 ${nav()}
@@ -222,6 +224,7 @@ function renderIssue(issue, newer, older) {
     url: `/tncc/${issue.slug}/`,
     image: issue.image,
     type: 'article',
+    copyPage: true,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
@@ -235,7 +238,10 @@ function renderIssue(issue, newer, older) {
     },
     main: `    <a class="tncc-back" href="/tncc/">← ${NAME}</a>
     <article>
-      <h1 class="tncc-title">${escapeHtml(issue.title)}</h1>
+      <div class="page-head">
+        <h1 class="tncc-title">${escapeHtml(issue.title)}</h1>
+        <div class="copy-page" data-copy-root="article"></div>
+      </div>
       <time class="tncc-date" datetime="${issue.publishedAt}">${date}</time>
       <p class="tncc-origin">Originally published in <a href="/tncc/">${NAME}</a> on ${date}.</p>
       <div class="tncc-body">
@@ -318,6 +324,7 @@ function renderPost(post, newer, older) {
     url: `/blog/${post.slug}/`,
     image: post.image,
     type: 'article',
+    copyPage: true,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
@@ -331,7 +338,10 @@ function renderPost(post, newer, older) {
     },
     main: `    <a class="tncc-back" href="/blog/">← ${BLOG_NAME}</a>
     <article>
-      <h1 class="tncc-title">${escapeHtml(post.title)}</h1>
+      <div class="page-head">
+        <h1 class="tncc-title">${escapeHtml(post.title)}</h1>
+        <div class="copy-page" data-copy-root="article"></div>
+      </div>
       <time class="tncc-date" datetime="${post.publishedAt}">${formatDate(post.publishedAt)}</time>
       <div class="tncc-body">
 ${fs.readFileSync(path.join(BLOG_BODIES, `${post.slug}.html`), 'utf8')}      </div>

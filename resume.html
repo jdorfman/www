@@ -356,6 +356,22 @@
       border-bottom: 1px solid var(--border);
     }
 
+    /* Copy page menu: beside Download PDF, at the same height (the centered name leaves no room top right) */
+    .resume-header .copy-page {
+      margin: 1.5rem 0 0 0.5rem;
+      vertical-align: top;
+    }
+
+    /* Download PDF's height: one line of 0.875rem text at line-height 1.6, plus padding and border */
+    .resume-header .copy-page-main,
+    .resume-header .copy-page-toggle {
+      height: calc(0.875rem * 1.6 + 1.25rem + 2px);
+    }
+
+    .resume-header .copy-page-toggle {
+      width: calc(0.875rem * 1.6 + 1.25rem + 2px);
+    }
+
     .resume-name {
       font-size: clamp(2rem, 4vw, 3rem);
       font-weight: 600;
@@ -895,6 +911,8 @@
     }
   </style>
   <script src="/assets/nav.js" defer></script>
+  <link rel="stylesheet" href="/assets/copy-page.css">
+  <script src="/assets/copy-page.js" defer></script>
 </head>
 <body>
   <!-- Navigation -->
@@ -963,12 +981,13 @@
           justindorfman.com
         </a>
       </div>
-      <a href="resume.pdf" download="Justin_Dorfman_Resume.pdf" class="download-button">
+      <a href="resume.pdf" download="Justin_Dorfman_Resume.pdf" class="download-button" data-copy-skip>
         <svg class="download-icon" viewBox="0 0 24 24">
           <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
         </svg>
         Download PDF
       </a>
+      <div class="copy-page" data-copy-root="main"></div>
     </header>
 
     <!-- Summary -->

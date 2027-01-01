@@ -413,6 +413,33 @@
       gap: 1.5rem;
     }
 
+    .about-header .copy-page {
+      margin-left: auto;
+    }
+
+    /* Phones: the copy page menu sits under the title, beside the photo */
+    @media (max-width: 639px) {
+      .about-header {
+        display: grid;
+        grid-template-columns: 6rem 1fr;
+        gap: 0.75rem 1.25rem;
+      }
+
+      .about-photo {
+        grid-row: span 2;
+      }
+
+      .about-title {
+        align-self: end;
+      }
+
+      .about-header .copy-page {
+        align-self: start;
+        justify-self: start;
+        margin-left: 0;
+      }
+    }
+
     .about-photo {
       width: 6rem;
       height: 6rem;
@@ -671,6 +698,8 @@
     }
   </style>
   <script src="/assets/nav.js" defer></script>
+  <link rel="stylesheet" href="/assets/copy-page.css">
+  <script src="/assets/copy-page.js" defer></script>
 </head>
 <body>
   <!-- Navigation -->
@@ -718,6 +747,7 @@
     <header class="about-header">
       <img class="about-photo" src="/assets/headshot.jpg" width="480" height="480" alt="Justin Dorfman smiling, wearing a black flat cap, dark-rimmed glasses, and a blue T-shirt">
       <h1 class="about-title">About Justin Dorfman</h1>
+      <div class="copy-page" data-copy-root="main"></div>
     </header>
 
     <div class="about-bio">

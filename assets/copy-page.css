@@ -1,0 +1,181 @@
+/* Copy page menu (behavior in /assets/copy-page.js). Pages place an empty .copy-page where it belongs. */
+.copy-page {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  min-height: 2.25rem;
+  font-family: var(--font-sans, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+  font-size: 0.875rem;
+  line-height: 1;
+  text-align: left;
+}
+
+.copy-page-main,
+.copy-page-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  border: 1px solid var(--border, #2a2a30);
+  background-color: var(--card, #1e1e22);
+  color: var(--foreground, #f0f0f0);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.copy-page-main {
+  padding: 0 0.875rem 0 0.75rem;
+  border-radius: var(--radius, 0.5rem) 0 0 var(--radius, 0.5rem);
+}
+
+.copy-page-toggle {
+  justify-content: center;
+  width: 2.25rem;
+  margin-left: -1px;
+  border-radius: 0 var(--radius, 0.5rem) var(--radius, 0.5rem) 0;
+  color: var(--muted-foreground, #8b8b8b);
+}
+
+.copy-page-main:hover,
+.copy-page-toggle:hover,
+.copy-page.is-open .copy-page-toggle {
+  background-color: #26262b;
+  border-color: #3a3a42;
+  color: var(--foreground, #f0f0f0);
+  position: relative;
+}
+
+.copy-page-main:focus-visible,
+.copy-page-toggle:focus-visible,
+.copy-page-item:focus-visible {
+  outline: 2px solid var(--accent, #9DCBFF);
+  outline-offset: 2px;
+  position: relative;
+}
+
+.copy-page svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.copy-page-main svg {
+  color: var(--muted-foreground, #8b8b8b);
+}
+
+.copy-page-main.is-copied svg {
+  color: var(--accent, #9DCBFF);
+}
+
+.copy-page-menu {
+  position: absolute;
+  top: calc(100% + 0.375rem);
+  right: 0;
+  z-index: 20;
+  min-width: 13rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border, #2a2a30);
+  border-radius: var(--radius, 0.5rem);
+  background-color: var(--card, #1e1e22);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.copy-page-menu.is-flipped {
+  right: auto;
+  left: 0;
+}
+
+.copy-page-menu[hidden] {
+  display: none;
+}
+
+.copy-page-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  padding: 0.625rem 0.625rem;
+  border: 0;
+  border-radius: calc(var(--radius, 0.5rem) - 0.125rem);
+  background: none;
+  color: var(--foreground, #f0f0f0);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.copy-page-item svg {
+  color: var(--muted-foreground, #8b8b8b);
+}
+
+.copy-page-item:hover,
+.copy-page-item:focus-visible {
+  background-color: #2a2a30;
+}
+
+.copy-page-item:hover svg,
+.copy-page-item:focus-visible svg {
+  color: var(--foreground, #f0f0f0);
+}
+
+.copy-page-divider {
+  margin: 0.25rem 0.375rem;
+  border-top: 1px dashed var(--border, #2a2a30);
+}
+
+.copy-page-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Smaller on phones, where pages drop it under the title */
+@media (max-width: 639px) {
+  .copy-page {
+    min-height: 2rem;
+    font-size: 0.8125rem;
+  }
+
+  .copy-page-main,
+  .copy-page-toggle {
+    height: 2rem;
+  }
+
+  .copy-page-toggle {
+    width: 2rem;
+  }
+}
+
+/* Title row shared by blog posts and newsletter issues: title left, menu right */
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.page-head .copy-page {
+  margin-top: 1.125rem;
+}
+
+@media (max-width: 639px) {
+  .page-head {
+    flex-direction: column;
+  }
+
+  .page-head .copy-page {
+    margin-top: 0;
+  }
+}
+
+@media print {
+  .copy-page {
+    display: none;
+  }
+}
