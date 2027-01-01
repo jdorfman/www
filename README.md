@@ -63,7 +63,7 @@ node scripts/render-videos.mjs   # re-render only, after editing data/videos.jso
 | Small Card 3 | ← Previous Small Card 2 |
 | More Section | ← Previous Small Card 3 (archived) |
 
-**Skill location:** `.cursor/skills/add-video/SKILL.md`
+**Skill location:** `.agents/skills/add-video/SKILL.md`
 
 ### `/add-article` - Add a New External Article
 
@@ -110,7 +110,7 @@ node scripts/render-articles.mjs   # re-render only, after editing data/articles
 
 Articles with `"archived": true` in `data/articles.json` always go to the More section.
 
-**Skill location:** `.cursor/skills/add-article/SKILL.md`
+**Skill location:** `.agents/skills/add-article/SKILL.md`
 
 ### `/resume` - Regenerate the Resume PDF
 
@@ -127,7 +127,7 @@ Checks whether `resume.pdf` is stale, then regenerates it from `resume.html`.
 3. Reuses the existing local server when available, or starts a temporary one
 4. Verifies the generated PDF file
 
-**Skill location:** `.cursor/skills/resume/SKILL.md`
+**Skill location:** `.agents/skills/resume/SKILL.md`
 
 ### `/start-local-server` - Preview the Site Locally
 
@@ -138,7 +138,7 @@ Starts `live-server` on `http://127.0.0.1:8080/`, or reports that it is already 
 /start-local-server
 ```
 
-**Skill location:** `.cursor/skills/start-local-server/SKILL.md`
+**Skill location:** `.agents/skills/start-local-server/SKILL.md`
 
 ### `/git` - Stage, Commit, Push & Open a PR
 
