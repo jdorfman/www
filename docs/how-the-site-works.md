@@ -8,13 +8,13 @@ The interactive version of this chart is the [How the site works](https://ampcod
 
 1. Push to `main` on GitHub.
 2. Cloudflare Workers Builds runs `wrangler deploy` for the `www` Worker.
-3. `wrangler.jsonc` publishes the whole repo folder as static assets. `.assetsignore` leaves out `.git`, whose history file is far over the limit.
+3. `wrangler.jsonc` uses the repo root as the asset directory. `.assetsignore` allows only the public pages, assets, and listed root files. Add new top-level pages or directories there before deploying.
 4. Cloudflare uploads each remaining file. **It refuses any single file over 25 MiB.** One oversized file fails the whole deploy, and the previous version keeps serving.
 5. The new version is live on justindorfman.com.
 
 Alongside the deploy, GitHub runs `node scripts/check.mjs` (the "Check" workflow) and a GitHub Pages build. Neither one blocks Cloudflare's deploy. The check fails if `index.html` doesn't match the data files, if an article image or podcast MP3 the page links to is missing, or if the `/tncc` archive is out of sync.
 
-Everything in the repo folder except `.git` and `_redirects` is public, including this file, `README.md`, and `AGENTS.md`. Cloudflare reads `_redirects` instead of serving it: it sends removed pages, such as `/man`, to their replacements.
+Cloudflare reads `_redirects` to send removed pages such as `/man` to their replacements. The public GitHub repo still exposes all tracked files, including docs, scripts, and source data. Git and Wrangler apply their ignore rules independently.
 
 ## Podcast episodes: pressing play streams the MP3 from Cloudflare
 

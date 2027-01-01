@@ -179,7 +179,7 @@ It rebuilds `tncc/`, `sitemap.xml`, and `data/tncc-redirects.csv` (the Cloudflar
 
 ## Deployment
 
-This site is deployed on [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) as static assets. Every push to `main` triggers Workers Builds, which runs `wrangler deploy` for the `www` Worker. `wrangler.jsonc` publishes the repo folder, and `.assetsignore` leaves out `.git`. Cloudflare rejects any single file over 25 MiB. Redirects for removed pages go in `_redirects`. See [How the site works](docs/how-the-site-works.md) for details.
+This site is deployed on [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) as static assets. Every push to `main` triggers Workers Builds, which runs `wrangler deploy` for the `www` Worker. `wrangler.jsonc` uses the repo root, and `.assetsignore` lists the public files and directories. Cloudflare rejects any single file over 25 MiB. Redirects for removed pages go in `_redirects`. See [How the site works](docs/how-the-site-works.md) for details.
 
 The "Check" workflow runs `node scripts/check.mjs` on every push and pull request. It fails if `index.html` or `tncc/` is out of sync with the data files, or if a linked image or podcast MP3 is missing. Run it locally before pushing.
 

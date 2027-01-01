@@ -1,2 +1,26 @@
-# Files Cloudflare must not publish from the assets directory (the repo root)
-.git
+# Publish only the website. Wrangler reads _redirects separately.
+/*
+!/about/
+!/assets/
+!/blog/
+!/blood/
+!/tncc/
+!/favicon.ico
+!/index.html
+!/llms.txt
+!/resume.html
+!/resume.pdf
+!/robots.txt
+!/sitemap.xml
+
+# Keep local files out of public directories too.
+.*
+node_modules/
+*.env
+*.log
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ed25519

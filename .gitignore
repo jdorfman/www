@@ -1,9 +1,32 @@
 .DS_Store
 node_modules/
 .tmp/
+*.log
+
+# Local credentials and Wrangler state
+.env*
+*.env
+.dev.vars
+.dev.vars.*
+.wrangler/
+.npmrc
+.aws/
+.ssh/
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ed25519
 
 # Editor / local tooling
 .cursor/
+.conductor/
+.claude/settings.local.json
+/.entire/*
+!/.entire/.gitignore
+!/.entire/agent-guide.md
+!/.entire/settings.json
 
 # Amp orb portal manifests (generated per orb)
 .amp/portals/*
