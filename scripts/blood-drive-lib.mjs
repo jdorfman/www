@@ -390,62 +390,15 @@ export function fillBags(data, today = new Date().toISOString().slice(0, 10)) {
   return JSON.stringify([data.joined, data.bags]) !== before;
 }
 
-// Whole days from one ISO date to another
-function daysBetween(from, to) {
-  return Math.round((Date.parse(to) - Date.parse(from)) / 864e5);
-}
-
-// The bag being filled and the stats of each filled bag, from the saved bags and the latest counts
-function bagProgress({ bagSize, bags = [], joined = {}, donors, counts }) {
-  const byRepo = new Map(counts.repos.map((r) => [r.repo, r]));
-  const bagged = new Set(bags.flatMap((bag) => bag.donors));
-  const filled = bags.map((bag, i) => {
-    const repos = bag.donors.map((repo) => byRepo.get(repo)).filter(Boolean);
-    const startedAt = i ? bags[i - 1].filledAt : bag.donors.map((repo) => joined[repo]).filter(Boolean).sort()[0] ?? bag.filledAt;
-    return {
-      number: i + 1,
-      filledAt: bag.filledAt,
-      days: daysBetween(startedAt, bag.filledAt),
-      donors: bag.donors.length,
-      files: repos.reduce((sum, r) => sum + r.files, 0),
-      lines: repos.reduce((sum, r) => sum + r.lines, 0),
-      biggest: repos.reduce((top, r) => (r.lines > top.lines ? r : top), repos[0]),
-      filledBy: bag.donors.at(-1),
-    };
-  });
-  return { bagSize, filled, number: bags.length + 1, inBag: donors.filter((repo) => !bagged.has(repo)).length };
-}
-
-// Progress copy shared by the widget and the landscape social card.
-function progressText({ bagSize, inBag, number }) {
-  const remaining = bagSize - inBag;
-  return number === 1
-    ? `${remaining} more public Blood ${remaining === 1 ? 'repo' : 'repos'} to fill bag 1.`
-    : `${remaining} more to fill bag ${number}.`;
-}
-
 // X caches page metadata and images separately. Version both from the final PNG.
 function shareUrls(page, png) {
   const version = createHash('sha256').update(fs.readFileSync(png)).digest('hex').slice(0, 12);
+  const download = `/assets/${path.basename(png)}?v=${version}`;
   return {
     url: `${page}?v=${version}`,
-    image: new URL(`/assets/${path.basename(png)}?v=${version}`, page).href,
+    image: new URL(download, page).href,
+    download,
   };
-}
-
-// Text for the Share on X button; X unfurls the page URL into the share card
-function shareText(data) {
-  const { counts } = data;
-  const { bagSize, filled, number, inBag } = bagProgress(data);
-  const remaining = bagSize - inBag;
-  const bag = filled.length ? `bag ${number}` : 'the bag';
-  const full = filled.length ? `${filled.length === 1 ? 'Bag 1 is' : `${filled.length} bags are`} full. ` : '';
-  return `${counts.donors}${filled.length ? '' : ` of ${bagSize}`} donors and ${counts.lines.toLocaleString('en-US')} lines of Blood so far, counted with @sourcegraph. ${full}${remaining} more ${remaining === 1 ? 'repo fills' : 'repos fill'} ${bag} 🩸`;
-}
-
-// Text for a filled bag's Share on X button
-function bagShareText(bag) {
-  return `Bag ${bag.number} of the Blood Drive is full: ${bag.donors} public Blood repos and ${bag.lines.toLocaleString('en-US')} lines of Blood, filled in ${bag.days} ${bag.days === 1 ? 'day' : 'days'}. Biggest donor: ${bag.biggest.repo} 🩸`;
 }
 
 // Text for the top donors' Share on X button; X unfurls /blood/top/ into the leaderboard card
@@ -480,26 +433,19 @@ function renderCardFrame(body) {
 `;
 }
 
-// The download's landscape counterpart: one row of totals leaves room for the logo.
+// The PNG download and social preview share one row of totals.
 export function renderCardSvg(data) {
   const { counts } = data;
-  const progress = bagProgress(data);
-  const { bagSize, number, inBag } = progress;
   const font = (file) => fs.readFileSync(path.join(ROOT, 'assets', 'fonts', file)).toString('base64');
   const stat = (x, value, label) =>
-    `<text x="${x}" y="523" class="head" font-size="54">${value.toLocaleString('en-US')}</text><text x="${x}" y="563">${label}</text>`;
+    `<text x="${x}" y="420" class="head" font-size="72">${value.toLocaleString('en-US')}</text><text x="${x}" y="475" font-size="26">${label}</text>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Kinky" font-size="22" fill="#aaa">
   <style>
     @font-face { font-family: Anton; src: url(data:font/woff2;base64,${font('anton.woff2')}); }
     @font-face { font-family: Cond; src: url(data:font/woff2;base64,${font('openmono-cond-500.woff2')}); }
     @font-face { font-family: Kinky; src: url(data:font/woff2;base64,${font('openmono-kinky-400.woff2')}); }
     .head { font-family: Cond; fill: #f0f0f0; }
-    .bag-rim { fill: none; stroke: #edece7; stroke-width: 1.5; }
-    .bag-body { fill: #0a0a0a; }
-    .bag-tick { stroke: white; stroke-width: 1.2; }
-    .bag-line { stroke: #dc1f3a; stroke-width: 2; }
   </style>
-  ${WIDGET_DEFS}
   <rect width="1200" height="630" fill="#151518"/>
   <g fill="#dc1f3a">
     <path d="M 494.75 307.36 A 20 20 0 0 1 529.25 307.36 L 648.24 510 A 158 158 0 1 1 375.76 510 Z" transform="translate(378 26) scale(${73 / 450.54}) translate(-354 -297.48)"/>
@@ -508,13 +454,10 @@ export function renderCardSvg(data) {
   <rect x="40" y="126" width="1120" height="474" rx="18" fill="#0a0a0a" stroke="#303030" stroke-width="2"/>
   <text x="82" y="190" class="head" font-size="46"><tspan fill="#dc1f3a">blood</tspan> drive</text>
   <text x="1118" y="190" text-anchor="end" font-size="24">last change ${formatDate(counts.updatedAt).toLowerCase()} · checked nightly</text>
-  <path d="M82 220H1118 M318 453H1118" stroke="#303030" stroke-width="2"/>
-  ${renderHalftoneBag(inBag / bagSize, ' x="76" y="240" width="211.2" height="360"')}
-  <text x="318" y="352"><tspan class="head" font-size="128">${inBag}</tspan><tspan dx="24" font-size="36">of ${bagSize} in bag ${number}</tspan></text>
-  <text x="318" y="414" font-size="28">${progressText(progress)}</text>
-  ${stat(318, counts.donors, 'donors (repos)')}
-  ${stat(532, counts.files, 'units (.blood files)')}
-  ${stat(826, counts.lines, 'lines of Blood')}
+  <path d="M82 220H1118" stroke="#303030" stroke-width="2"/>
+  ${stat(82, counts.donors, 'active donors')}
+  ${stat(360, counts.files, 'units (.blood files)')}
+  ${stat(714, counts.lines, 'lines of Blood')}
 </svg>`;
 }
 
@@ -628,110 +571,29 @@ export function renderCards(data = readData()) {
   fs.rmSync(dir, { recursive: true, force: true });
 }
 
-// Shared SVG definitions for the widget: the ink edge on red underlines, the halftone screens, and the bag's gradients
-const WIDGET_DEFS = `<svg class="drive-defs" aria-hidden="true" width="0" height="0">
-        <defs>
-          <filter id="drive-ink" x="-12%" y="-25%" width="124%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.055 0.085" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/></filter>
-          <pattern id="drive-dots" width="2.6" height="2.6" patternUnits="userSpaceOnUse"><circle cx="1.3" cy="1.3" r="1" fill="#fff"/></pattern>
-          <pattern id="drive-dots-fine" width="1.7" height="1.7" patternUnits="userSpaceOnUse"><circle cx="0.85" cy="0.85" r="0.8" fill="#fff"/></pattern>
-          <mask id="drive-screen" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="200"><rect x="-20" y="-20" width="140" height="200" fill="url(#drive-dots)"/></mask>
-          <mask id="drive-screen-fine" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="200"><rect x="-20" y="-20" width="140" height="200" fill="url(#drive-dots-fine)"/></mask>
-          <linearGradient id="drive-glass" x1="0" x2="1" y1="0" y2="0.3"><stop offset="0" stop-color="#8a8a8a"/><stop offset="0.25" stop-color="#3a3a3a"/><stop offset="1" stop-color="#151515"/></linearGradient>
-          <radialGradient id="drive-blood" cx="0.3" cy="0.15" r="0.95"><stop offset="0" stop-color="#ff93ae"/><stop offset="0.22" stop-color="#ff1739"/><stop offset="0.6" stop-color="#dc1f3a"/><stop offset="1" stop-color="#5a0216"/></radialGradient>
-          <radialGradient id="drive-gloss" cx="0.32" cy="0.3" r="0.75"><stop offset="0" stop-color="#fff3ec"/><stop offset="0.14" stop-color="#ff7c83"/><stop offset="0.45" stop-color="#ff1739"/><stop offset="0.8" stop-color="#b0102c"/><stop offset="1" stop-color="#5a0216"/></radialGradient>
-          <clipPath id="drive-bag-clip"><rect x="10" y="28" width="68" height="96" rx="14"/></clipPath>
-        </defs>
-      </svg>`;
-
-// The widget's IV bag: halftone glass and dithered, glossy blood filled to fill (0 to 1)
-function renderHalftoneBag(fill, attrs = '') {
-  const top = 28;
-  const height = 96;
-  const level = (top + height * (1 - fill)).toFixed(1);
-  const depth = (top + height - level).toFixed(1);
-  const ticks = [0.25, 0.5, 0.75].map((t) => `<line x1="62" x2="72" y1="${top + height * t}" y2="${top + height * t}" class="bag-tick"/>`).join('');
-  return `<svg class="drive-bag" viewBox="0 0 88 150"${attrs}>
-          <rect x="36" y="2" width="16" height="14" rx="3" class="bag-rim"/>
-          <line x1="44" y1="16" x2="44" y2="${top}" class="bag-rim"/>
-          <rect x="10" y="${top}" width="68" height="${height}" rx="14" class="bag-body"/>
-          <rect x="10" y="${top}" width="68" height="${height}" rx="14" fill="url(#drive-glass)" mask="url(#drive-screen)"/>
-          <g clip-path="url(#drive-bag-clip)">
-            <rect x="10" y="${level}" width="68" height="${depth}" fill="url(#drive-blood)" mask="url(#drive-screen-fine)"/>
-            <rect x="10" y="${level}" width="68" height="${depth}" fill="url(#drive-blood)" opacity="0.35"/>${fill > 0.02 ? `
-            <rect x="10" y="${level}" width="68" height="2" fill="#ff7c83" mask="url(#drive-screen-fine)"/>` : ''}
-            <ellipse cx="24" cy="${top + 26}" rx="5" ry="16" fill="#fff" opacity="0.75" mask="url(#drive-screen)"/>
-          </g>
-          <line x1="44" y1="${top + height}" x2="44" y2="150" class="bag-line"/>
-          <rect x="10" y="${top}" width="68" height="${height}" rx="14" class="bag-rim"/>
-          ${ticks}
-        </svg>`;
-}
-
-// A filled bag on the shelf: a small glossy red bag that opens its stats
-function renderShelfBag(bag, open) {
-  return `<button type="button" class="drive-mini" aria-expanded="${open}" aria-controls="drive-bag-${bag.number}">
-            <svg viewBox="0 0 88 128" aria-hidden="true"><rect x="36" y="2" width="16" height="14" rx="3" class="bag-rim" stroke-width="4"/><line x1="44" y1="16" x2="44" y2="28" class="bag-rim" stroke-width="4"/><rect x="10" y="28" width="68" height="96" rx="16" fill="url(#drive-gloss)"/><ellipse cx="28" cy="50" rx="7" ry="11" fill="#fff" opacity="0.85"/></svg>
-            <span class="drive-mini-stem"></span><span class="drive-mini-num">${bag.number}</span><span class="sr-only">Bag ${bag.number} stats</span>
-          </button>`;
-}
-
-// A filled bag's stats, shown when its shelf bag is pressed
-function renderBagStats(bag, open, shareUrl) {
-  const n = (value) => value.toLocaleString('en-US');
-  return `<div class="drive-bagcard" id="drive-bag-${bag.number}" role="region" aria-label="Bag ${bag.number} stats"${open ? '' : ' hidden'}>
-        <div class="drive-bagcard-head"><h3 class="drive-bagcard-title"><span>bag ${bag.number}</span> · full</h3><button type="button" class="drive-bagcard-close" aria-label="Close bag ${bag.number} stats">close</button></div>
-        <dl class="drive-bagcard-stats">
-          <div><dt>donors</dt><dd>${bag.donors}</dd></div>
-          <div><dt>filled</dt><dd>${formatDate(bag.filledAt).replace(/, \d+$/, '').toLowerCase()}</dd></div>
-          <div><dt>days to fill</dt><dd>${bag.days}</dd></div>
-          <div><dt>.blood files</dt><dd>${n(bag.files)}</dd></div>
-          <div><dt>lines of Blood</dt><dd>${shortCount(bag.lines)}</dd></div>
-        </dl>
-        <p class="drive-label">biggest donor <a class="drive-repo" href="${escapeHtml(repoUrl(bag.biggest.repo))}" target="_blank" rel="noopener noreferrer">${escapeHtml(bag.biggest.repo)}</a>, ${n(bag.biggest.lines)} lines. filled by <a class="drive-repo" href="${escapeHtml(repoUrl(bag.filledBy))}" target="_blank" rel="noopener noreferrer">${escapeHtml(bag.filledBy)}</a>.</p>
-        <a class="drive-share" href="https://x.com/intent/post?text=${encodeURIComponent(bagShareText(bag))}&amp;url=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener noreferrer">share bag ${bag.number}</a>
-      </div>`;
-}
-
 export function renderBlock(data) {
   const { counts, donateUrl, searchUrl } = data;
-  const { url } = shareUrls(PAGE_URL, CARD_PNG);
-  const bag = bagProgress(data);
-  const { bagSize, filled, number, inBag } = bag;
-  const done = filled.length === 0 ? '' : filled.length === 1 ? '<b>bag 1 is full.</b> ' : `<b>${filled.length} bags filled.</b> `;
-  const progress = `${done}${progressText(bag)}${filled.length ? ' tap a full bag for its stats.' : ''}`;
   const n = (value) => value.toLocaleString('en-US');
-  // The newest full bag starts open
-  const newest = filled.at(-1);
-  const shelf = filled.length
-    ? `<div class="drive-shelf" role="group" aria-label="Filled bags">
-          ${filled.map((bag) => renderShelfBag(bag, bag === newest)).join('\n          ')}
-        </div>`
-    : '';
   return `${START_MARKER}
+    <div class="bank-intro">
+      <p>A pulse on the <a href="https://blood-lang.org/" target="_blank" rel="noopener noreferrer">Blood</a> ecosystem.</p>
+      <p class="bank-actions">
+        <a href="${escapeHtml(searchUrl)}" target="_blank" rel="noopener noreferrer">Search the code on Sourcegraph</a>
+        <span aria-hidden="true">•</span>
+        <a href="${escapeHtml(donateUrl)}" target="_blank" rel="noopener noreferrer">Add your repo</a>
+      </p>
+    </div>
     <section class="drive" aria-labelledby="drive-title">
-      ${WIDGET_DEFS}
       <div class="drive-head">
         <h2 id="drive-title" class="drive-title"><span>blood</span> drive</h2>
-        <button type="button" class="drive-download" aria-label="Download PNG" hidden>
+        <a class="drive-download" href="${shareUrls(PAGE_URL, CARD_PNG).download}" download="blood-bank.png" aria-label="Download PNG">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg>
           PNG
-        </button>
+        </a>
         <p class="drive-updated">last change ${formatDate(counts.updatedAt).toLowerCase()} · checked nightly</p>
       </div>
-      <div class="drive-iv">
-        ${shelf}
-        <div class="drive-bagcol" aria-hidden="true">
-          ${renderHalftoneBag(inBag / bagSize)}
-          <div class="drive-tube"></div>
-        </div>
-      </div>
-      <div class="drive-goal">
-        <p><span class="drive-big">${inBag}</span> <span class="drive-of">of ${bagSize} in bag ${number}</span></p>
-        <p class="drive-copy">${progress}</p>
-        ${filled.map((bag) => renderBagStats(bag, bag === newest, url)).join('\n        ')}
-      </div>
       <dl class="drive-stats">
-        <div><dt>donors (repos)</dt><dd><a class="drive-link" href="${escapeHtml(searchUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Search the ${counts.donors} donor repos on Sourcegraph">${n(counts.donors)}</a></dd></div>
+        <div><dt>active donors</dt><dd><a class="drive-link" href="${escapeHtml(searchUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Search the ${counts.donors} active donor repos on Sourcegraph">${n(counts.donors)}</a></dd></div>
         <div><dt>units (.blood files)</dt><dd>${n(counts.files)}</dd></div>
         <div><dt>lines of Blood</dt><dd>${n(counts.lines)}</dd></div>
       </dl>
@@ -744,6 +606,7 @@ export function renderBlock(data) {
           ${topDonors(counts).map((r) => `<li><a class="drive-top-repo" href="${escapeHtml(repoUrl(r.repo))}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.repo)}</a><span class="drive-top-lines">${n(r.lines)}</span></li>`).join('\n          ')}
         </ol>
         <p class="drive-label">ranked by lines of Blood. updated with the nightly count.</p>
+        <p class="drive-label">built something in Blood? <a class="drive-link" href="${escapeHtml(donateUrl)}" target="_blank" rel="noopener noreferrer">add your repo</a>.</p>
       </section>
       <section class="drive-top" id="every-drop" aria-labelledby="every-drop-title">
         <div class="drive-top-head">
@@ -756,6 +619,14 @@ export function renderBlock(data) {
         </figure>
         <p class="drive-label">each block is a donor repo, sized by lines of Blood. the top ${TOP_SIZE} hold ${topShare(counts)}%. click or tap a block to open the repo on Sourcegraph.</p>
       </section>
+      <section class="drive-top" id="growth" aria-labelledby="growth-title" hidden>
+        <h3 id="growth-title" class="drive-rules-title">growth since launch</h3>
+        <div class="drive-chart" data-history="${escapeHtml(JSON.stringify(data.history))}" role="slider" tabindex="0" aria-label="Blood Drive snapshot" aria-valuemin="1" aria-valuemax="${data.history.length}" aria-valuenow="${data.history.length}">
+          <svg width="100%" height="324" aria-hidden="true"></svg>
+          <div class="drive-tooltip" aria-hidden="true" hidden></div>
+        </div>
+        <p class="drive-label">hover, tap or use the arrow keys to compare counts. on dec 28, 2026 we removed 15 donors. on dec 29 we stopped counting generated and vendored code.</p>
+      </section>
       <div class="drive-rules">
         <h3 class="drive-rules-title">what counts</h3>
         <ul class="drive-rules-list">
@@ -767,29 +638,15 @@ export function renderBlock(data) {
         <p class="drive-label">file and line totals include tests and skip vendored and generated code.</p>
         <p class="drive-label">forks, copies, dotfiles, Nix configs, other languages named Blood, and SHA-256 repos don't count.</p>
       </div>
-      <div class="drive-donate">
-        <a class="drive-button" href="${escapeHtml(donateUrl)}" target="_blank" rel="noopener noreferrer">donate .blood</a>
-        <p class="drive-label">built something in Blood? <a class="drive-link" href="${escapeHtml(donateUrl)}" target="_blank" rel="noopener noreferrer">add your repo</a>.</p>
-        <a class="drive-share" href="https://x.com/intent/post?text=${encodeURIComponent(shareText(data))}&amp;url=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer">share on x</a>
-      </div>
-      <section class="drive-top drive-growth" id="growth" aria-labelledby="growth-title" hidden>
-        <h3 id="growth-title" class="drive-rules-title">growth since launch</h3>
-        <div class="drive-chart" data-history="${escapeHtml(JSON.stringify(data.history))}" role="slider" tabindex="0" aria-label="Blood Drive snapshot" aria-valuemin="1" aria-valuemax="${data.history.length}" aria-valuenow="${data.history.length}">
-          <svg width="100%" height="324" aria-hidden="true"></svg>
-          <div class="drive-tooltip" aria-hidden="true" hidden></div>
-        </div>
-        <p class="drive-label">hover, tap or use the arrow keys to compare counts. on dec 28, 2026 we removed 15 donors. on dec 29 we stopped counting generated and vendored code.</p>
-      </section>
     </section>
     ${END_MARKER}`;
 }
 
-// Match the social metadata to the share button, leaving the SEO canonical URL clean.
+// Match the social metadata to the download, leaving the SEO canonical URL clean.
 function renderShareMeta(html, data) {
   const { counts } = data;
-  const { bagSize, number, inBag } = bagProgress(data);
   const { url, image } = shareUrls(PAGE_URL, CARD_PNG);
-  const alt = escapeHtml(`Blood Drive: ${inBag} of ${bagSize} in bag ${number}. ${counts.donors} donors, ${counts.files.toLocaleString('en-US')} .blood files, ${counts.lines.toLocaleString('en-US')} lines of Blood.`);
+  const alt = escapeHtml(`Blood Drive: ${counts.donors} active donors, ${counts.files.toLocaleString('en-US')} .blood files, ${counts.lines.toLocaleString('en-US')} lines of Blood.`);
   const set = (text, pattern, tag) => {
     if (!pattern.test(text)) throw new Error(`Missing ${tag} in blood/index.html`);
     return text.replace(pattern, tag);
